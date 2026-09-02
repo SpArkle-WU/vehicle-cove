@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="http://www.activiti.org/processdef">
+  <process id="leaveRequestProcess" name="病假申请流程" isExecutable="true">
+    <startEvent id="sid-start" name="发起申请"/>
+    <sequenceFlow id="sid-flow-startToManager" sourceRef="sid-start" targetRef="sid-managerApprove"/>
+    <userTask id="sid-managerApprove" name="部门经理审批" activiti:assignee="${managerUserId}"/>
+    <exclusiveGateway id="sid-approveGateway" name="审批判断"/>
+    <sequenceFlow id="sid-flow-toGateway" sourceRef="sid-managerApprove" targetRef="sid-approveGateway"/>
+    <sequenceFlow id="sid-flow-pass" sourceRef="sid-approveGateway" targetRef="sid-endApproved" name="审核通过">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${shopOwner == true}]]></conditionExpression>
+    </sequenceFlow>
+    <endEvent id="sid-endApproved" name="审核通过"/>
+    <sequenceFlow id="sid-flow-reject" sourceRef="sid-approveGateway" targetRef="sid-endRejected" name="审核拒绝">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${shopOwner == false}]]></conditionExpression>
+    </sequenceFlow>
+    <endEvent id="sid-endRejected" name="审核拒绝"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_leaveRequestProcess">
+    <bpmndi:BPMNPlane bpmnElement="leaveRequestProcess" id="BPMNPlane_leaveRequestProcess">
+      <bpmndi:BPMNShape id="shape-start" bpmnElement="sid-start">
+        <omgdc:Bounds x="100.0" y="100.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-startToManager" bpmnElement="sid-flow-startToManager">
+        <omgdi:waypoint x="130.0" y="115.0"/>
+        <omgdi:waypoint x="200.0" y="115.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-managerApprove" bpmnElement="sid-managerApprove">
+        <omgdc:Bounds x="200.0" y="75.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-toGateway" bpmnElement="sid-flow-toGateway">
+        <omgdi:waypoint x="300.0" y="115.0"/>
+        <omgdi:waypoint x="370.0" y="115.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-approveGateway" bpmnElement="sid-approveGateway">
+        <omgdc:Bounds x="370.0" y="95.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-endApproved" bpmnElement="sid-endApproved">
+        <omgdc:Bounds x="500.0" y="50.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-pass" bpmnElement="sid-flow-pass">
+        <omgdi:waypoint x="410.0" y="105.0"/>
+        <omgdi:waypoint x="500.0" y="65.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shape-endRejected" bpmnElement="sid-endRejected">
+        <omgdc:Bounds x="500.0" y="150.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-reject" bpmnElement="sid-flow-reject">
+        <omgdi:waypoint x="410.0" y="125.0"/>
+        <omgdi:waypoint x="500.0" y="165.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

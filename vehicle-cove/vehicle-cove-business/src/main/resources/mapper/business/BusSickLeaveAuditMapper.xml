@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.wolfcode.business.mapper.BusSickLeaveAuditMapper">
+
+    <resultMap id="BusSickLeaveAuditResult" type="BusSickLeaveAudit">
+        <result property="id" column="id"></result>
+        <result property="sickLeaveId" column="sick_leave_id"></result>
+        <result property="sickLeaveNo" column="sick_leave_no"></result>
+        <result property="instanceId" column="instance_id"></result>
+        <result property="status" column="status"></result>
+        <result property="createBy" column="create_by"></result>
+        <result property="createTime" column="create_time"></result>
+        <result property="updateBy" column="update_by"></result>
+        <result property="updateTime" column="update_time"></result>
+        <result property="remark" column="remark"></result>
+    </resultMap>
+
+    <sql id="BusSickLeaveAuditVo">
+        select id,
+               sick_leave_id,
+               sick_leave_no,
+               instance_id,
+               status,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark
+        from bus_sick_leave_audit
+    </sql>
+
+    <!-- 根据病假单id查询审核记录 -->
+    <select id="selectBySickLeaveId" resultMap="BusSickLeaveAuditResult">
+        <include refid="BusSickLeaveAuditVo"/>
+        where sick_leave_id = #{sickLeaveId}
+        order by create_time desc
+        limit 1
+    </select>
+
+</mapper>

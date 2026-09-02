@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.activiti.org/processdef">
+  <process id="bus_car_package" name="服务套餐审核流程" isExecutable="true">
+    <startEvent id="sid-9b286038-bd1e-4ed0-afc2-1480d12c8cbb"/>
+    <userTask id="sid-cc5b1c86-5609-40c7-ba6b-aa63016a9378" name="店长审核" activiti:assignee="${shopOwnerId}"/>
+    <sequenceFlow id="sid-9706b9c1-0d1f-4277-bca6-ce7a1908647b" sourceRef="sid-9b286038-bd1e-4ed0-afc2-1480d12c8cbb" targetRef="sid-cc5b1c86-5609-40c7-ba6b-aa63016a9378"/>
+    <exclusiveGateway id="sid-8f66e6c2-973e-4e0f-a580-0edef1407e73" name="审核通过或拒绝"/>
+    <sequenceFlow id="sid-fa9395f4-cace-40de-b0b0-7d79f459fc90" sourceRef="sid-cc5b1c86-5609-40c7-ba6b-aa63016a9378" targetRef="sid-8f66e6c2-973e-4e0f-a580-0edef1407e73"/>
+    <userTask id="sid-640cce07-d18b-4887-a78d-64ae66fe45eb" name="财务审核" activiti:assignee="${financeId}"/>
+    <endEvent id="sid-63650964-2725-476b-8d24-a2efecfbc24e"/>
+    <sequenceFlow id="sid-d4e0067e-a354-4a41-aa03-fdc08de2d1e7" sourceRef="sid-8f66e6c2-973e-4e0f-a580-0edef1407e73" targetRef="sid-63650964-2725-476b-8d24-a2efecfbc24e" name="审核拒绝">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${!shopOwner}]]></conditionExpression>
+    </sequenceFlow>
+    <exclusiveGateway id="sid-c214c3e4-f720-4b4f-8f2d-fbabebde2cff"/>
+    <sequenceFlow id="sid-7fd862b1-86a3-47f8-bafd-bb60aa1fcca0" sourceRef="sid-8f66e6c2-973e-4e0f-a580-0edef1407e73" targetRef="sid-c214c3e4-f720-4b4f-8f2d-fbabebde2cff" name="审核通过">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${shopOwner}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-c0ac3c23-5c5b-432e-a72a-95651f132578" sourceRef="sid-c214c3e4-f720-4b4f-8f2d-fbabebde2cff" targetRef="sid-640cce07-d18b-4887-a78d-64ae66fe45eb" name="折扣价大于等于3000">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${discountPrice != null && discountPrice >= 3000}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-41b68a9b-d275-4ae6-89d0-a69bcd0c4ff4" sourceRef="sid-c214c3e4-f720-4b4f-8f2d-fbabebde2cff" targetRef="sid-63650964-2725-476b-8d24-a2efecfbc24e" name="折扣价小于3000">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${discountPrice != null && discountPrice < 3000}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-1262268e-0af4-4cd6-bba0-28a57816e1e6" sourceRef="sid-640cce07-d18b-4887-a78d-64ae66fe45eb" targetRef="sid-63650964-2725-476b-8d24-a2efecfbc24e"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_bus_car_package">
+    <bpmndi:BPMNPlane bpmnElement="bus_car_package" id="BPMNPlane_bus_car_package">
+      <!-- 开始事件 -->
+      <bpmndi:BPMNShape id="shape-becdce0d-bee5-4741-a2b9-f9e5a24c282b" bpmnElement="sid-9b286038-bd1e-4ed0-afc2-1480d12c8cbb">
+        <omgdc:Bounds x="-310.0" y="25.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <!-- 店长审核 -->
+      <bpmndi:BPMNShape id="shape-fbb62ae0-8af1-48c4-959b-898c95603c40" bpmnElement="sid-cc5b1c86-5609-40c7-ba6b-aa63016a9378">
+        <omgdc:Bounds x="-195.0" y="0.0" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <!-- 连线：开始 -> 店长审核 -->
+      <bpmndi:BPMNEdge id="edge-17242c58-f0d0-49d0-910e-8be4ca244c2f" bpmnElement="sid-9706b9c1-0d1f-4277-bca6-ce7a1908647b">
+        <omgdi:waypoint x="-280.0" y="40.0"/>
+        <omgdi:waypoint x="-195.0" y="40.0"/>
+      </bpmndi:BPMNEdge>
+      <!-- 网关1：审核通过或拒绝 -->
+      <bpmndi:BPMNShape id="shape-ff7a7688-b8ac-42a5-973c-7abf24f132f7" bpmnElement="sid-8f66e6c2-973e-4e0f-a580-0edef1407e73">
+        <omgdc:Bounds x="-18.507008" y="20.000004" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <!-- 连线：店长审核 -> 网关1 -->
+      <bpmndi:BPMNEdge id="edge-547fd057-e3c4-4d7a-ac45-b8216035b8d6" bpmnElement="sid-fa9395f4-cace-40de-b0b0-7d79f459fc90">
+        <omgdi:waypoint x="-95.0" y="40.0"/>
+        <omgdi:waypoint x="-18.507008" y="40.000004"/>
+      </bpmndi:BPMNEdge>
+      <!-- 财务审核 -->
+      <bpmndi:BPMNShape id="shape-9d4aa584-ab22-4e38-bd35-0285087c62d3" bpmnElement="sid-640cce07-d18b-4887-a78d-64ae66fe45eb">
+        <omgdc:Bounds x="205.0" y="-175.00002" width="100.0" height="80.0"/>
+      </bpmndi:BPMNShape>
+      <!-- 结束事件 -->
+      <bpmndi:BPMNShape id="shape-2986dc69-3424-4252-946c-dade278ae3cb" bpmnElement="sid-63650964-2725-476b-8d24-a2efecfbc24e">
+        <omgdc:Bounds x="250.0" y="25.0" width="30.0" height="30.0"/>
+      </bpmndi:BPMNShape>
+      <!-- 连线：网关1 -> 结束（拒绝） -->
+      <bpmndi:BPMNEdge id="edge-5b097160-6bea-46f9-9a9b-930057c418f7" bpmnElement="sid-d4e0067e-a354-4a41-aa03-fdc08de2d1e7">
+        <omgdi:waypoint x="21.492992" y="40.000004"/>
+        <omgdi:waypoint x="250.0" y="40.0"/>
+      </bpmndi:BPMNEdge>
+      <!-- 网关2 -->
+      <bpmndi:BPMNShape id="shape-42876480-fccc-4e0f-8007-bb4953b1c123" bpmnElement="sid-c214c3e4-f720-4b4f-8f2d-fbabebde2cff">
+        <omgdc:Bounds x="-20.0" y="-155.0" width="40.0" height="40.0"/>
+      </bpmndi:BPMNShape>
+      <!-- 连线：网关1 -> 网关2（通过） -->
+      <bpmndi:BPMNEdge id="edge-73d32789-f3d8-4326-95d1-75e1765ac25d" bpmnElement="sid-7fd862b1-86a3-47f8-bafd-bb60aa1fcca0">
+        <omgdi:waypoint x="1.4929924" y="20.000004"/>
+        <omgdi:waypoint x="0.0" y="-115.0"/>
+      </bpmndi:BPMNEdge>
+      <!-- 连线：网关2 -> 财务审核（>=3000） -->
+      <bpmndi:BPMNEdge id="edge-4badcd49-3746-40a2-a569-7e73e6c1a56c" bpmnElement="sid-c0ac3c23-5c5b-432e-a72a-95651f132578">
+        <omgdi:waypoint x="20.0" y="-135.0"/>
+        <omgdi:waypoint x="205.0" y="-135.00002"/>
+      </bpmndi:BPMNEdge>
+      <!-- 连线：网关2 -> 结束（<3000） -->
+      <bpmndi:BPMNEdge id="edge-192c60bb-ab08-425e-a0cc-59b5f2603e02" bpmnElement="sid-41b68a9b-d275-4ae6-89d0-a69bcd0c4ff4">
+        <omgdi:waypoint x="15.0" y="-135.00002"/>
+        <omgdi:waypoint x="250.0" y="32.5"/>
+      </bpmndi:BPMNEdge>
+      <!-- 连线：财务审核 -> 结束 -->
+      <bpmndi:BPMNEdge id="edge-5812d4c2-716a-44bf-84d3-233f36d026a8" bpmnElement="sid-1262268e-0af4-4cd6-bba0-28a57816e1e6">
+        <omgdi:waypoint x="255.0" y="-95.000015"/>
+        <omgdi:waypoint x="257.5" y="25.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

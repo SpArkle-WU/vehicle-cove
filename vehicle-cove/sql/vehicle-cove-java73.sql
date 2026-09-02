@@ -1,0 +1,2513 @@
+/*
+ Navicat Premium Dump SQL
+
+ Source Server         : mysql57
+ Source Server Type    : MySQL
+ Source Server Version : 50715 (5.7.15-log)
+ Source Host           : localhost:3306
+ Source Schema         : vehicle-cove-java73
+
+ Target Server Type    : MySQL
+ Target Server Version : 50715 (5.7.15-log)
+ File Encoding         : 65001
+
+ Date: 21/08/2026 13:47:03
+*/
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------
+-- Table structure for act_evt_log
+-- ----------------------------
+DROP TABLE IF EXISTS `act_evt_log`;
+CREATE TABLE `act_evt_log`  (
+  `LOG_NR_` bigint(20) NOT NULL AUTO_INCREMENT,
+  `TYPE_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TIME_STAMP_` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  `USER_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DATA_` longblob NULL,
+  `LOCK_OWNER_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `LOCK_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `IS_PROCESSED_` tinyint(4) NULL DEFAULT 0,
+  PRIMARY KEY (`LOG_NR_`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_evt_log
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ge_bytearray
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ge_bytearray`;
+CREATE TABLE `act_ge_bytearray`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DEPLOYMENT_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `BYTES_` longblob NULL,
+  `GENERATED_` tinyint(4) NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_FK_BYTEARR_DEPL`(`DEPLOYMENT_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_BYTEARR_DEPL` FOREIGN KEY (`DEPLOYMENT_ID_`) REFERENCES `act_re_deployment` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ge_bytearray
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ge_property
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ge_property`;
+CREATE TABLE `act_ge_property`  (
+  `NAME_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `VALUE_` varchar(300) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  PRIMARY KEY (`NAME_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ge_property
+-- ----------------------------
+INSERT INTO `act_ge_property` VALUES ('cfg.execution-related-entities-count', 'false', 1);
+INSERT INTO `act_ge_property` VALUES ('next.dbid', '77501', 32);
+INSERT INTO `act_ge_property` VALUES ('schema.history', 'create(7.0.0.0)', 1);
+INSERT INTO `act_ge_property` VALUES ('schema.version', '7.0.0.0', 1);
+
+-- ----------------------------
+-- Table structure for act_hi_actinst
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_actinst`;
+CREATE TABLE `act_hi_actinst`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `ACT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CALL_PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ACT_NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ACT_TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `ASSIGNEE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `START_TIME_` datetime(3) NOT NULL,
+  `END_TIME_` datetime(3) NULL DEFAULT NULL,
+  `DURATION_` bigint(20) NULL DEFAULT NULL,
+  `DELETE_REASON_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_ACT_INST_START`(`START_TIME_`) USING BTREE,
+  INDEX `ACT_IDX_HI_ACT_INST_END`(`END_TIME_`) USING BTREE,
+  INDEX `ACT_IDX_HI_ACT_INST_PROCINST`(`PROC_INST_ID_`, `ACT_ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_ACT_INST_EXEC`(`EXECUTION_ID_`, `ACT_ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_actinst
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_hi_attachment
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_attachment`;
+CREATE TABLE `act_hi_attachment`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `USER_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DESCRIPTION_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `URL_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CONTENT_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TIME_` datetime(3) NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_attachment
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_hi_comment
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_comment`;
+CREATE TABLE `act_hi_comment`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TIME_` datetime(3) NOT NULL,
+  `USER_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ACTION_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `MESSAGE_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `FULL_MSG_` longblob NULL,
+  PRIMARY KEY (`ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_comment
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_hi_detail
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_detail`;
+CREATE TABLE `act_hi_detail`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ACT_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `VAR_TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `TIME_` datetime(3) NOT NULL,
+  `BYTEARRAY_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DOUBLE_` double NULL DEFAULT NULL,
+  `LONG_` bigint(20) NULL DEFAULT NULL,
+  `TEXT_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TEXT2_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_DETAIL_PROC_INST`(`PROC_INST_ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_DETAIL_ACT_INST`(`ACT_INST_ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_DETAIL_TIME`(`TIME_`) USING BTREE,
+  INDEX `ACT_IDX_HI_DETAIL_NAME`(`NAME_`) USING BTREE,
+  INDEX `ACT_IDX_HI_DETAIL_TASK_ID`(`TASK_ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_detail
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_hi_identitylink
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_identitylink`;
+CREATE TABLE `act_hi_identitylink`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `GROUP_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `USER_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_IDENT_LNK_USER`(`USER_ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_IDENT_LNK_TASK`(`TASK_ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_IDENT_LNK_PROCINST`(`PROC_INST_ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_identitylink
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_hi_procinst
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_procinst`;
+CREATE TABLE `act_hi_procinst`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `BUSINESS_KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `START_TIME_` datetime(3) NOT NULL,
+  `END_TIME_` datetime(3) NULL DEFAULT NULL,
+  `DURATION_` bigint(20) NULL DEFAULT NULL,
+  `START_USER_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `START_ACT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `END_ACT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `SUPER_PROCESS_INSTANCE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DELETE_REASON_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  UNIQUE INDEX `PROC_INST_ID_`(`PROC_INST_ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_PRO_INST_END`(`END_TIME_`) USING BTREE,
+  INDEX `ACT_IDX_HI_PRO_I_BUSKEY`(`BUSINESS_KEY_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_procinst
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_hi_taskinst
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_taskinst`;
+CREATE TABLE `act_hi_taskinst`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_DEF_KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PARENT_TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DESCRIPTION_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `OWNER_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ASSIGNEE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `START_TIME_` datetime(3) NOT NULL,
+  `CLAIM_TIME_` datetime(3) NULL DEFAULT NULL,
+  `END_TIME_` datetime(3) NULL DEFAULT NULL,
+  `DURATION_` bigint(20) NULL DEFAULT NULL,
+  `DELETE_REASON_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PRIORITY_` int(11) NULL DEFAULT NULL,
+  `DUE_DATE_` datetime(3) NULL DEFAULT NULL,
+  `FORM_KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CATEGORY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_TASK_INST_PROCINST`(`PROC_INST_ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_taskinst
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_hi_varinst
+-- ----------------------------
+DROP TABLE IF EXISTS `act_hi_varinst`;
+CREATE TABLE `act_hi_varinst`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `VAR_TYPE_` varchar(100) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `BYTEARRAY_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DOUBLE_` double NULL DEFAULT NULL,
+  `LONG_` bigint(20) NULL DEFAULT NULL,
+  `TEXT_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TEXT2_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CREATE_TIME_` datetime(3) NULL DEFAULT NULL,
+  `LAST_UPDATED_TIME_` datetime(3) NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_PROCVAR_PROC_INST`(`PROC_INST_ID_`) USING BTREE,
+  INDEX `ACT_IDX_HI_PROCVAR_NAME_TYPE`(`NAME_`, `VAR_TYPE_`) USING BTREE,
+  INDEX `ACT_IDX_HI_PROCVAR_TASK_ID`(`TASK_ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_hi_varinst
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_procdef_info
+-- ----------------------------
+DROP TABLE IF EXISTS `act_procdef_info`;
+CREATE TABLE `act_procdef_info`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `INFO_JSON_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  UNIQUE INDEX `ACT_UNIQ_INFO_PROCDEF`(`PROC_DEF_ID_`) USING BTREE,
+  INDEX `ACT_IDX_INFO_PROCDEF`(`PROC_DEF_ID_`) USING BTREE,
+  INDEX `ACT_FK_INFO_JSON_BA`(`INFO_JSON_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_INFO_JSON_BA` FOREIGN KEY (`INFO_JSON_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_INFO_PROCDEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_procdef_info
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_re_deployment
+-- ----------------------------
+DROP TABLE IF EXISTS `act_re_deployment`;
+CREATE TABLE `act_re_deployment`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CATEGORY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  `DEPLOY_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `ENGINE_VERSION_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_re_deployment
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_re_model
+-- ----------------------------
+DROP TABLE IF EXISTS `act_re_model`;
+CREATE TABLE `act_re_model`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CATEGORY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CREATE_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `LAST_UPDATE_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `VERSION_` int(11) NULL DEFAULT NULL,
+  `META_INFO_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DEPLOYMENT_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EDITOR_SOURCE_VALUE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EDITOR_SOURCE_EXTRA_VALUE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_FK_MODEL_SOURCE`(`EDITOR_SOURCE_VALUE_ID_`) USING BTREE,
+  INDEX `ACT_FK_MODEL_SOURCE_EXTRA`(`EDITOR_SOURCE_EXTRA_VALUE_ID_`) USING BTREE,
+  INDEX `ACT_FK_MODEL_DEPLOYMENT`(`DEPLOYMENT_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_MODEL_DEPLOYMENT` FOREIGN KEY (`DEPLOYMENT_ID_`) REFERENCES `act_re_deployment` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_MODEL_SOURCE` FOREIGN KEY (`EDITOR_SOURCE_VALUE_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_MODEL_SOURCE_EXTRA` FOREIGN KEY (`EDITOR_SOURCE_EXTRA_VALUE_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_re_model
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_re_procdef
+-- ----------------------------
+DROP TABLE IF EXISTS `act_re_procdef`;
+CREATE TABLE `act_re_procdef`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `CATEGORY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `VERSION_` int(11) NOT NULL,
+  `DEPLOYMENT_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `RESOURCE_NAME_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DGRM_RESOURCE_NAME_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DESCRIPTION_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HAS_START_FORM_KEY_` tinyint(4) NULL DEFAULT NULL,
+  `HAS_GRAPHICAL_NOTATION_` tinyint(4) NULL DEFAULT NULL,
+  `SUSPENSION_STATE_` int(11) NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  `ENGINE_VERSION_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  UNIQUE INDEX `ACT_UNIQ_PROCDEF`(`KEY_`, `VERSION_`, `TENANT_ID_`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_re_procdef
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_deadletter_job
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_deadletter_job`;
+CREATE TABLE `act_ru_deadletter_job`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `EXCLUSIVE_` tinyint(1) NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROCESS_INSTANCE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXCEPTION_STACK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXCEPTION_MSG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DUEDATE_` timestamp(3) NULL DEFAULT NULL,
+  `REPEAT_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_CFG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_FK_DEADLETTER_JOB_EXECUTION`(`EXECUTION_ID_`) USING BTREE,
+  INDEX `ACT_FK_DEADLETTER_JOB_PROCESS_INSTANCE`(`PROCESS_INSTANCE_ID_`) USING BTREE,
+  INDEX `ACT_FK_DEADLETTER_JOB_PROC_DEF`(`PROC_DEF_ID_`) USING BTREE,
+  INDEX `ACT_FK_DEADLETTER_JOB_EXCEPTION`(`EXCEPTION_STACK_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_DEADLETTER_JOB_EXCEPTION` FOREIGN KEY (`EXCEPTION_STACK_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_DEADLETTER_JOB_EXECUTION` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_DEADLETTER_JOB_PROCESS_INSTANCE` FOREIGN KEY (`PROCESS_INSTANCE_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_DEADLETTER_JOB_PROC_DEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_deadletter_job
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_event_subscr
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_event_subscr`;
+CREATE TABLE `act_ru_event_subscr`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `EVENT_TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `EVENT_NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ACTIVITY_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CONFIGURATION_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CREATED_` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_EVENT_SUBSCR_CONFIG_`(`CONFIGURATION_`) USING BTREE,
+  INDEX `ACT_FK_EVENT_EXEC`(`EXECUTION_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_EVENT_EXEC` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_event_subscr
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_execution
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_execution`;
+CREATE TABLE `act_ru_execution`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `BUSINESS_KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PARENT_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `SUPER_EXEC_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ROOT_PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ACT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `IS_ACTIVE_` tinyint(4) NULL DEFAULT NULL,
+  `IS_CONCURRENT_` tinyint(4) NULL DEFAULT NULL,
+  `IS_SCOPE_` tinyint(4) NULL DEFAULT NULL,
+  `IS_EVENT_SCOPE_` tinyint(4) NULL DEFAULT NULL,
+  `IS_MI_ROOT_` tinyint(4) NULL DEFAULT NULL,
+  `SUSPENSION_STATE_` int(11) NULL DEFAULT NULL,
+  `CACHED_ENT_STATE_` int(11) NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `START_TIME_` datetime(3) NULL DEFAULT NULL,
+  `START_USER_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `LOCK_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `IS_COUNT_ENABLED_` tinyint(4) NULL DEFAULT NULL,
+  `EVT_SUBSCR_COUNT_` int(11) NULL DEFAULT NULL,
+  `TASK_COUNT_` int(11) NULL DEFAULT NULL,
+  `JOB_COUNT_` int(11) NULL DEFAULT NULL,
+  `TIMER_JOB_COUNT_` int(11) NULL DEFAULT NULL,
+  `SUSP_JOB_COUNT_` int(11) NULL DEFAULT NULL,
+  `DEADLETTER_JOB_COUNT_` int(11) NULL DEFAULT NULL,
+  `VAR_COUNT_` int(11) NULL DEFAULT NULL,
+  `ID_LINK_COUNT_` int(11) NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_EXEC_BUSKEY`(`BUSINESS_KEY_`) USING BTREE,
+  INDEX `ACT_IDC_EXEC_ROOT`(`ROOT_PROC_INST_ID_`) USING BTREE,
+  INDEX `ACT_FK_EXE_PROCINST`(`PROC_INST_ID_`) USING BTREE,
+  INDEX `ACT_FK_EXE_PARENT`(`PARENT_ID_`) USING BTREE,
+  INDEX `ACT_FK_EXE_SUPER`(`SUPER_EXEC_`) USING BTREE,
+  INDEX `ACT_FK_EXE_PROCDEF`(`PROC_DEF_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_EXE_PARENT` FOREIGN KEY (`PARENT_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE CASCADE ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_EXE_PROCDEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_EXE_PROCINST` FOREIGN KEY (`PROC_INST_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `ACT_FK_EXE_SUPER` FOREIGN KEY (`SUPER_EXEC_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE CASCADE ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_execution
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_identitylink
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_identitylink`;
+CREATE TABLE `act_ru_identitylink`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `GROUP_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `USER_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_IDENT_LNK_USER`(`USER_ID_`) USING BTREE,
+  INDEX `ACT_IDX_IDENT_LNK_GROUP`(`GROUP_ID_`) USING BTREE,
+  INDEX `ACT_IDX_ATHRZ_PROCEDEF`(`PROC_DEF_ID_`) USING BTREE,
+  INDEX `ACT_FK_TSKASS_TASK`(`TASK_ID_`) USING BTREE,
+  INDEX `ACT_FK_IDL_PROCINST`(`PROC_INST_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_ATHRZ_PROCEDEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_IDL_PROCINST` FOREIGN KEY (`PROC_INST_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_TSKASS_TASK` FOREIGN KEY (`TASK_ID_`) REFERENCES `act_ru_task` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_identitylink
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_integration
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_integration`;
+CREATE TABLE `act_ru_integration`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROCESS_INSTANCE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `FLOW_NODE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CREATED_DATE_` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_FK_INT_EXECUTION`(`EXECUTION_ID_`) USING BTREE,
+  INDEX `ACT_FK_INT_PROC_INST`(`PROCESS_INSTANCE_ID_`) USING BTREE,
+  INDEX `ACT_FK_INT_PROC_DEF`(`PROC_DEF_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_INT_EXECUTION` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE CASCADE ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_INT_PROC_DEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_INT_PROC_INST` FOREIGN KEY (`PROCESS_INSTANCE_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_integration
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_job
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_job`;
+CREATE TABLE `act_ru_job`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `LOCK_EXP_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `LOCK_OWNER_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXCLUSIVE_` tinyint(1) NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROCESS_INSTANCE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `RETRIES_` int(11) NULL DEFAULT NULL,
+  `EXCEPTION_STACK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXCEPTION_MSG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DUEDATE_` timestamp(3) NULL DEFAULT NULL,
+  `REPEAT_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_CFG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_FK_JOB_EXECUTION`(`EXECUTION_ID_`) USING BTREE,
+  INDEX `ACT_FK_JOB_PROCESS_INSTANCE`(`PROCESS_INSTANCE_ID_`) USING BTREE,
+  INDEX `ACT_FK_JOB_PROC_DEF`(`PROC_DEF_ID_`) USING BTREE,
+  INDEX `ACT_FK_JOB_EXCEPTION`(`EXCEPTION_STACK_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_JOB_EXCEPTION` FOREIGN KEY (`EXCEPTION_STACK_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_JOB_EXECUTION` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_JOB_PROCESS_INSTANCE` FOREIGN KEY (`PROCESS_INSTANCE_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_JOB_PROC_DEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_job
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_suspended_job
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_suspended_job`;
+CREATE TABLE `act_ru_suspended_job`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `EXCLUSIVE_` tinyint(1) NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROCESS_INSTANCE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `RETRIES_` int(11) NULL DEFAULT NULL,
+  `EXCEPTION_STACK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXCEPTION_MSG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DUEDATE_` timestamp(3) NULL DEFAULT NULL,
+  `REPEAT_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_CFG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_FK_SUSPENDED_JOB_EXECUTION`(`EXECUTION_ID_`) USING BTREE,
+  INDEX `ACT_FK_SUSPENDED_JOB_PROCESS_INSTANCE`(`PROCESS_INSTANCE_ID_`) USING BTREE,
+  INDEX `ACT_FK_SUSPENDED_JOB_PROC_DEF`(`PROC_DEF_ID_`) USING BTREE,
+  INDEX `ACT_FK_SUSPENDED_JOB_EXCEPTION`(`EXCEPTION_STACK_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_SUSPENDED_JOB_EXCEPTION` FOREIGN KEY (`EXCEPTION_STACK_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_SUSPENDED_JOB_EXECUTION` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_SUSPENDED_JOB_PROCESS_INSTANCE` FOREIGN KEY (`PROCESS_INSTANCE_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_SUSPENDED_JOB_PROC_DEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_suspended_job
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_task
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_task`;
+CREATE TABLE `act_ru_task`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PARENT_TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DESCRIPTION_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_DEF_KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `OWNER_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `ASSIGNEE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DELEGATION_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PRIORITY_` int(11) NULL DEFAULT NULL,
+  `CREATE_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `DUE_DATE_` datetime(3) NULL DEFAULT NULL,
+  `CATEGORY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `SUSPENSION_STATE_` int(11) NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  `FORM_KEY_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `CLAIM_TIME_` datetime(3) NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_TASK_CREATE`(`CREATE_TIME_`) USING BTREE,
+  INDEX `ACT_FK_TASK_EXE`(`EXECUTION_ID_`) USING BTREE,
+  INDEX `ACT_FK_TASK_PROCINST`(`PROC_INST_ID_`) USING BTREE,
+  INDEX `ACT_FK_TASK_PROCDEF`(`PROC_DEF_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_TASK_EXE` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_TASK_PROCDEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_TASK_PROCINST` FOREIGN KEY (`PROC_INST_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_task
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_timer_job
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_timer_job`;
+CREATE TABLE `act_ru_timer_job`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `LOCK_EXP_TIME_` timestamp(3) NULL DEFAULT NULL,
+  `LOCK_OWNER_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXCLUSIVE_` tinyint(1) NULL DEFAULT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROCESS_INSTANCE_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_DEF_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `RETRIES_` int(11) NULL DEFAULT NULL,
+  `EXCEPTION_STACK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `EXCEPTION_MSG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DUEDATE_` timestamp(3) NULL DEFAULT NULL,
+  `REPEAT_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `HANDLER_CFG_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TENANT_ID_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT '',
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_FK_TIMER_JOB_EXECUTION`(`EXECUTION_ID_`) USING BTREE,
+  INDEX `ACT_FK_TIMER_JOB_PROCESS_INSTANCE`(`PROCESS_INSTANCE_ID_`) USING BTREE,
+  INDEX `ACT_FK_TIMER_JOB_PROC_DEF`(`PROC_DEF_ID_`) USING BTREE,
+  INDEX `ACT_FK_TIMER_JOB_EXCEPTION`(`EXCEPTION_STACK_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_TIMER_JOB_EXCEPTION` FOREIGN KEY (`EXCEPTION_STACK_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_TIMER_JOB_EXECUTION` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_TIMER_JOB_PROCESS_INSTANCE` FOREIGN KEY (`PROCESS_INSTANCE_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_TIMER_JOB_PROC_DEF` FOREIGN KEY (`PROC_DEF_ID_`) REFERENCES `act_re_procdef` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_timer_job
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for act_ru_variable
+-- ----------------------------
+DROP TABLE IF EXISTS `act_ru_variable`;
+CREATE TABLE `act_ru_variable`  (
+  `ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `REV_` int(11) NULL DEFAULT NULL,
+  `TYPE_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `NAME_` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
+  `EXECUTION_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `PROC_INST_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TASK_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `BYTEARRAY_ID_` varchar(64) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `DOUBLE_` double NULL DEFAULT NULL,
+  `LONG_` bigint(20) NULL DEFAULT NULL,
+  `TEXT_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  `TEXT2_` varchar(4000) CHARACTER SET utf8 COLLATE utf8_bin NULL DEFAULT NULL,
+  PRIMARY KEY (`ID_`) USING BTREE,
+  INDEX `ACT_IDX_VARIABLE_TASK_ID`(`TASK_ID_`) USING BTREE,
+  INDEX `ACT_FK_VAR_EXE`(`EXECUTION_ID_`) USING BTREE,
+  INDEX `ACT_FK_VAR_PROCINST`(`PROC_INST_ID_`) USING BTREE,
+  INDEX `ACT_FK_VAR_BYTEARRAY`(`BYTEARRAY_ID_`) USING BTREE,
+  CONSTRAINT `ACT_FK_VAR_BYTEARRAY` FOREIGN KEY (`BYTEARRAY_ID_`) REFERENCES `act_ge_bytearray` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_VAR_EXE` FOREIGN KEY (`EXECUTION_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `ACT_FK_VAR_PROCINST` FOREIGN KEY (`PROC_INST_ID_`) REFERENCES `act_ru_execution` (`ID_`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_bin ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of act_ru_variable
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for bus_appointment
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_appointment`;
+CREATE TABLE `bus_appointment`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `customer_name` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '客户名称',
+  `customer_phone` varchar(11) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '客户联系方式',
+  `appointment_time` datetime NULL DEFAULT NULL COMMENT '预约时间',
+  `actual_arrival_time` datetime NULL DEFAULT NULL COMMENT '实际到店时间',
+  `license_plate` varchar(9) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '车牌号码',
+  `car_series` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '汽车类型',
+  `service_type` int(11) NULL DEFAULT NULL COMMENT '服务类型【维修0/保养1】',
+  `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `info` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注信息',
+  `status` int(11) NULL DEFAULT 0 COMMENT '状态【预约中0/已到店1/用户取消2/超时取消3/已结算4/已支付5】',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '养修信息预约' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of bus_appointment
+-- ----------------------------
+INSERT INTO `bus_appointment` VALUES (1, '小芳', '13966665555', '2026-05-13 14:53:38', '2026-05-13 14:54:10', '辽A12345', '奔驰', 0, '2026-05-13 13:53:55', '我是备注', 5);
+INSERT INTO `bus_appointment` VALUES (2, '小明66', '13966663322', '2026-05-13 15:13:50', '2026-05-19 15:25:32', '辽C12347', 'BYD', 0, '2026-05-13 14:13:13', '真棒', 4);
+INSERT INTO `bus_appointment` VALUES (4, '夏', '13254652631', '2026-05-28 00:00:00', NULL, '辽A12345', '宝马', 0, '2026-05-26 21:59:42', NULL, 0);
+INSERT INTO `bus_appointment` VALUES (5, '罗雨昊', '15140780503', '2026-05-27 21:30:37', NULL, '辽H12345', '宝马', 1, '2026-05-27 18:30:49', '123', 0);
+INSERT INTO `bus_appointment` VALUES (6, '123', '15140780503', '2026-05-27 20:31:23', NULL, '辽H12345', '宝马', 0, '2026-05-27 18:31:40', '123', 0);
+INSERT INTO `bus_appointment` VALUES (7, '123', '13588889999', '2026-05-27 20:31:50', '2026-05-27 18:32:28', '辽A12344', '宝马', 1, '2026-05-27 18:32:09', '123', 4);
+INSERT INTO `bus_appointment` VALUES (8, 'test', '13988886666', '2026-07-11 08:51:26', '2026-07-10 08:52:02', '辽A12345', '宝马', 0, '2026-07-10 08:51:48', 'test', 5);
+
+-- ----------------------------
+-- Table structure for bus_bpmn_info
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_bpmn_info`;
+CREATE TABLE `bus_bpmn_info`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `bpmn_label` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程名称',
+  `bpmn_type` int(11) NULL DEFAULT NULL COMMENT '流程类型',
+  `process_definition_key` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'activity流程定义生成的key',
+  `deploy_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '部署时间',
+  `version` int(11) NULL DEFAULT NULL COMMENT '版本号',
+  `info` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '描述信息',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '流程定义明细' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of bus_bpmn_info
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for bus_car_package_audit
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_car_package_audit`;
+CREATE TABLE `bus_car_package_audit`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `service_item_id` bigint(20) NULL DEFAULT NULL COMMENT '服务单项id',
+  `service_item_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '服务项名称',
+  `service_item_info` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '服务单项备注',
+  `service_item_price` decimal(10, 2) NULL DEFAULT NULL COMMENT '服务单项审核价格',
+  `instance_id` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '流程实例id',
+  `creator_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '创建者',
+  `info` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  `status` int(11) NULL DEFAULT NULL COMMENT '状态【审核中0/审核拒绝1/审核通过2/审核撤销3】',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '套餐审核' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of bus_car_package_audit
+-- ----------------------------
+INSERT INTO `bus_car_package_audit` VALUES (1, 11, 'test套餐1234', '套餐测试', 6666.00, '2501', '1', '大于3000', 0, '2026-05-21 11:54:47');
+INSERT INTO `bus_car_package_audit` VALUES (2, 12, 'test小于3000', '我是备注', 2666.00, '5001', '1', '666', 1, '2026-05-22 09:03:38');
+INSERT INTO `bus_car_package_audit` VALUES (3, 13, 'testBug', '111', 3333.00, '10001', '1', NULL, 3, '2026-05-22 15:00:55');
+INSERT INTO `bus_car_package_audit` VALUES (4, 13, 'testBug', '111', 3333.00, '12501', '3', '666777', 0, '2026-05-22 15:03:37');
+INSERT INTO `bus_car_package_audit` VALUES (5, 14, 'testActiviti7', '测试审批', 5299.00, '15001', '1', '999', 0, '2026-07-02 10:25:20');
+INSERT INTO `bus_car_package_audit` VALUES (6, 15, 'testJava73', '1', 3333.00, '17501', '1', '666', 3, '2026-07-10 08:57:16');
+INSERT INTO `bus_car_package_audit` VALUES (7, 15, 'testJava73', '1', 3333.00, '17519', '1', '123', 0, '2026-07-10 09:02:12');
+INSERT INTO `bus_car_package_audit` VALUES (8, 16, '233333', '123123', 88.00, '15001', '1', '123123<br>【小明 拒绝】123', 1, '2026-07-22 09:12:46');
+INSERT INTO `bus_car_package_audit` VALUES (9, 19, '888888', '1', 3333.00, '17501', '1', '4545', 3, '2026-07-22 10:39:07');
+INSERT INTO `bus_car_package_audit` VALUES (10, 20, 'test2333', '1231231', 33333.00, '20001', '1', '6666', 0, '2026-07-22 15:38:04');
+
+-- ----------------------------
+-- Table structure for bus_leave
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_leave`;
+CREATE TABLE `bus_leave`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `user_id` bigint(20) NULL DEFAULT NULL COMMENT 'User ID',
+  `user_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'User Name',
+  `title` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Leave Title',
+  `reason` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Leave Reason',
+  `start_date` date NULL DEFAULT NULL COMMENT 'Start Date',
+  `end_date` date NULL DEFAULT NULL COMMENT 'End Date',
+  `leave_days` int(4) NULL DEFAULT NULL COMMENT 'Leave Days',
+  `instance_id` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Process Instance ID',
+  `info` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Remark',
+  `status` int(2) NULL DEFAULT 0 COMMENT 'Status 0=Init 1=Auditing 2=Approved 3=NoAudit',
+  `create_time` datetime NULL DEFAULT NULL COMMENT 'Create Time',
+  `update_time` datetime NULL DEFAULT NULL COMMENT 'Update Time',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Create By',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Update By',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Remark',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_bus_leave_user_id`(`user_id`) USING BTREE,
+  INDEX `idx_bus_leave_status`(`status`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = 'Sick Leave Table' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of bus_leave
+-- ----------------------------
+INSERT INTO `bus_leave` VALUES (4, 1, 'admin', '6565', '555', '2026-07-30', '2026-08-01', 3, NULL, '666', 2, '2026-07-29 16:28:17', NULL, '', '', NULL);
+INSERT INTO `bus_leave` VALUES (6, 1, 'admin', '1天', '111', '2026-07-29', '2026-07-29', 1, NULL, '111', 3, '2026-07-29 18:49:48', NULL, '', '', NULL);
+INSERT INTO `bus_leave` VALUES (7, 1, 'admin', '3天', '333', '2026-07-29', '2026-07-31', 3, NULL, '333', 2, '2026-07-29 18:50:41', NULL, '', '', NULL);
+INSERT INTO `bus_leave` VALUES (8, 1, 'admin', '不行', '333', '2026-07-29', '2026-07-31', 3, NULL, '3333', 0, '2026-07-29 18:52:31', NULL, '', '', NULL);
+
+-- ----------------------------
+-- Table structure for bus_leave_audit
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_leave_audit`;
+CREATE TABLE `bus_leave_audit`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `leave_id` bigint(20) NULL DEFAULT NULL COMMENT 'Leave ID',
+  `title` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Leave Title',
+  `user_id` bigint(20) NULL DEFAULT NULL COMMENT 'User ID',
+  `user_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'User Name',
+  `leave_days` int(4) NULL DEFAULT NULL COMMENT 'Leave Days',
+  `start_date` date NULL DEFAULT NULL COMMENT 'Start Date',
+  `end_date` date NULL DEFAULT NULL COMMENT 'End Date',
+  `reason` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Leave Reason',
+  `instance_id` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Process Instance ID',
+  `current_assignee` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Current Assignee',
+  `audit_progress` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Audit Progress',
+  `info` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT 'Audit Info',
+  `status` int(2) NULL DEFAULT 0 COMMENT 'Status 0=Auditing 1=Reject 2=Pass 3=Cancel',
+  `create_time` datetime NULL DEFAULT NULL COMMENT 'Create Time',
+  `update_time` datetime NULL DEFAULT NULL COMMENT 'Update Time',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Create By',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'Update By',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'Remark',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_bus_leave_audit_leave_id`(`leave_id`) USING BTREE,
+  INDEX `idx_bus_leave_audit_user_id`(`user_id`) USING BTREE,
+  INDEX `idx_bus_leave_audit_status`(`status`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = 'Sick Leave Audit Table' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of bus_leave_audit
+-- ----------------------------
+INSERT INTO `bus_leave_audit` VALUES (14, 4, '6565', 1, 'admin', 3, '2026-07-30', '2026-08-01', '555', '55004', NULL, NULL, 'yy<br>[张飞 PASS] 0<br>[小明 PASS] y\'yyy', 2, '2026-07-29 16:28:28', NULL, '', '', NULL);
+INSERT INTO `bus_leave_audit` VALUES (15, 7, '3天', 1, 'admin', 3, '2026-07-29', '2026-07-31', '333', '72504', NULL, NULL, '333<br>[小明 PASS] ok', 2, '2026-07-29 18:50:55', NULL, '', '', NULL);
+INSERT INTO `bus_leave_audit` VALUES (16, 8, '不行', 1, 'admin', 3, '2026-07-29', '2026-07-31', '333', '72526', NULL, NULL, 'xxx<br>[小明 REJECT] no', 1, '2026-07-29 18:52:44', NULL, '', '', NULL);
+
+-- ----------------------------
+-- Table structure for bus_service_item
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_service_item`;
+CREATE TABLE `bus_service_item`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '服务项名称',
+  `original_price` decimal(10, 2) NULL DEFAULT NULL COMMENT '服务项原价',
+  `discount_price` decimal(10, 2) NULL DEFAULT NULL COMMENT '服务项折扣价',
+  `car_package` int(11) NULL DEFAULT NULL COMMENT '是否套餐【1是/0否】',
+  `info` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注信息',
+  `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `service_catalog` int(11) NULL DEFAULT NULL COMMENT '服务分类【0维修/1保养/2其他】',
+  `audit_status` int(11) NULL DEFAULT 4 COMMENT '审核状态【0初始化/1审核中/2审核通过/3审核拒绝/4无需审核】',
+  `sale_status` int(11) NULL DEFAULT 0 COMMENT '上架状态【1已上架/0未上架】',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 21 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '服务项' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of bus_service_item
+-- ----------------------------
+INSERT INTO `bus_service_item` VALUES (1, '人工费(小时)', 90.00, 72.00, 0, '每小时人工费', '2021-05-14 10:09:36', 2, 4, 1);
+INSERT INTO `bus_service_item` VALUES (2, '换机油', 188.00, 166.00, 0, '更换机油', '2021-05-14 10:32:30', 1, 4, 1);
+INSERT INTO `bus_service_item` VALUES (3, '洗车套餐', 6100.00, 5601.00, 1, '无水洗车、泡沫精致洗车、全自动电脑洗车、底盘清洗11', '2021-05-14 00:00:00', 1, 1, 0);
+INSERT INTO `bus_service_item` VALUES (4, '车身美容', 6000.00, 2999.00, 1, '包括高压洗车，去除沥青、焦油等污物，上蜡增艳与镜面处理，新车开蜡，钢圈、轮胎、保险杠翻新与底盘防腐涂胶处理', '2021-05-18 00:00:00', 1, 2, 0);
+INSERT INTO `bus_service_item` VALUES (5, '洗车', 99.00, 79.00, 0, '洗车', '2021-05-18 00:00:00', 1, 4, 1);
+INSERT INTO `bus_service_item` VALUES (6, '米其林轮胎', 500.00, 399.00, 0, '米其林轮胎', '2021-05-18 10:33:18', 0, 4, 0);
+INSERT INTO `bus_service_item` VALUES (7, '玻璃水', 88.00, 68.00, 0, '玻璃水', '2021-05-18 10:33:48', 2, 4, 1);
+INSERT INTO `bus_service_item` VALUES (8, '车饰美容', 6000.00, 5501.00, 1, '车饰美容包括仪表台、顶棚、地毯。脚垫、座椅、座套、车门内饰的吸尘清洁保护，以及蒸汽杀菌、冷暖风口除臭、室内空气净化、内饰清洁、表盘上光、包真皮、车内除味等项目。', '2021-05-27 00:00:00', 1, 2, 1);
+INSERT INTO `bus_service_item` VALUES (9, '新车开蜡', 288.00, 198.00, 0, '新车开蜡', '2021-05-28 10:41:49', 1, 4, 1);
+INSERT INTO `bus_service_item` VALUES (10, 'test单品1', 99.00, 66.00, 0, '单品测试', '2026-05-14 10:23:27', 2, 4, 0);
+INSERT INTO `bus_service_item` VALUES (11, 'test套餐1234', 9999.00, 6666.00, 1, '套餐测试', '2026-05-14 10:23:43', 2, 1, 0);
+INSERT INTO `bus_service_item` VALUES (12, 'test小于3000', 2999.00, 2666.00, 1, '我是备注', '2026-05-21 09:52:39', 1, 3, 0);
+INSERT INTO `bus_service_item` VALUES (13, 'testBug', 6666.00, 3333.00, 1, '111', '2026-05-22 15:00:41', 0, 1, 0);
+INSERT INTO `bus_service_item` VALUES (14, 'testActiviti7', 6666.00, 5299.00, 1, '测试审批', '2026-07-02 10:24:35', 0, 1, 0);
+INSERT INTO `bus_service_item` VALUES (15, 'testJava73', 6666.00, 3333.00, 1, '1', '2026-07-10 08:56:46', 0, 1, 0);
+INSERT INTO `bus_service_item` VALUES (16, '233333', 1888.00, 88.00, 1, '123123', '2026-07-21 14:28:00', 0, 0, 0);
+INSERT INTO `bus_service_item` VALUES (17, '66666666', 123123.00, 2333.00, 1, '777777', '2026-07-22 09:56:15', 1, 0, 0);
+INSERT INTO `bus_service_item` VALUES (18, 'oooooo', 8888888.00, 66666.00, 1, 'q\'q\'q\'q\'q', '2026-07-22 09:58:27', 0, 0, 0);
+INSERT INTO `bus_service_item` VALUES (19, '888888', 45454.00, 3333.00, 1, '1', '2026-07-22 10:38:48', 0, 0, 0);
+INSERT INTO `bus_service_item` VALUES (20, 'test2333', 666666.00, 33333.00, 1, '1231231', '2026-07-22 15:36:49', 0, 1, 0);
+
+-- ----------------------------
+-- Table structure for bus_statement
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_statement`;
+CREATE TABLE `bus_statement`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `customer_name` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '客户姓名',
+  `customer_phone` varchar(11) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '客户联系方式',
+  `actual_arrival_time` datetime NULL DEFAULT NULL COMMENT '实际到店时间',
+  `license_plate` varchar(9) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '车牌号码',
+  `car_series` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '汽车类型',
+  `service_type` int(11) NULL DEFAULT NULL COMMENT '服务类型【0维修/1保养】',
+  `appointment_id` bigint(20) NULL DEFAULT NULL COMMENT '预约单ID【通过这个来判断是否预约用户,唯一标识】',
+  `status` int(11) NULL DEFAULT 0 COMMENT '结算状态【消费中0/已支付1】',
+  `pay_time` datetime NULL DEFAULT NULL COMMENT '收款时间',
+  `payee_id` bigint(20) NULL DEFAULT NULL COMMENT '收款人id',
+  `total_amount` decimal(10, 2) NULL DEFAULT 0.00 COMMENT '总消费金额',
+  `total_quantity` decimal(10, 2) NULL DEFAULT 0.00 COMMENT '服务项数量',
+  `discount_amount` decimal(10, 2) NULL DEFAULT 0.00 COMMENT '折扣金额',
+  `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `info` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注信息',
+  `is_delete` int(11) NULL DEFAULT 0 COMMENT '0没有删除/1删除',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `maintenance_id`(`appointment_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '结算单' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of bus_statement
+-- ----------------------------
+INSERT INTO `bus_statement` VALUES (1, '张三', '13966663333', '2026-05-15 10:48:09', '辽B65487', '宝马', 0, NULL, 1, '2026-05-19 11:26:13', 1, 364.00, 2.00, 100.00, '2026-05-15 10:48:10', '我是备注', 0);
+INSERT INTO `bus_statement` VALUES (2, '李四', '13988884444', '2026-05-14 10:50:52', '辽C12345', '奔驰', 0, NULL, 0, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-15 10:51:11', '我是备注', 1);
+INSERT INTO `bus_statement` VALUES (3, '赵六', '13966665555', '2026-05-15 14:40:07', '辽D12345', '奥迪', 0, NULL, 0, NULL, NULL, 381.00, 4.00, 51.00, '2026-05-15 14:40:29', '我是备注', 0);
+INSERT INTO `bus_statement` VALUES (4, '田七', '13622225555', '2026-05-19 14:29:29', '辽A12345', '宝马', 0, NULL, 0, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-19 14:29:44', '我是备注', 0);
+INSERT INTO `bus_statement` VALUES (5, '小芳', '13966665555', '2026-05-13 14:54:10', '辽A12345', '奔驰', 0, 1, 1, '2026-05-19 15:25:54', 1, 317.00, 3.00, 1.00, '2026-05-19 15:23:18', '我是备注', 0);
+INSERT INTO `bus_statement` VALUES (6, '小明66', '13966663322', '2026-05-19 15:25:32', '辽C12347', 'BYD', 0, 2, 0, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-19 15:25:34', '真棒', 0);
+INSERT INTO `bus_statement` VALUES (7, '123', '13588889999', '2026-05-27 18:32:28', '辽A12344', '宝马', 1, 7, 0, NULL, NULL, 0.00, 0.00, 0.00, '2026-05-27 18:33:53', '123', 0);
+INSERT INTO `bus_statement` VALUES (8, 'test', '13988886666', '2026-07-10 08:52:02', '辽A12345', '宝马', 0, 8, 1, '2026-07-10 08:56:06', 1, 381.00, 4.00, 31.00, '2026-07-10 08:54:25', 'test', 0);
+
+-- ----------------------------
+-- Table structure for bus_statement_item
+-- ----------------------------
+DROP TABLE IF EXISTS `bus_statement_item`;
+CREATE TABLE `bus_statement_item`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `statement_id` bigint(20) NULL DEFAULT NULL COMMENT '结算单ID',
+  `item_id` bigint(20) NULL DEFAULT NULL COMMENT '服务项明细ID',
+  `item_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '服务项明细名称',
+  `item_price` decimal(10, 2) NULL DEFAULT NULL COMMENT '服务项价格',
+  `item_quantity` decimal(10, 0) NULL DEFAULT NULL COMMENT '购买数量',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 29 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '结算单明细' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of bus_statement_item
+-- ----------------------------
+INSERT INTO `bus_statement_item` VALUES (15, 1, 2, '换机油', 166.00, 1);
+INSERT INTO `bus_statement_item` VALUES (16, 1, 9, '新车开蜡', 198.00, 1);
+INSERT INTO `bus_statement_item` VALUES (20, 3, 2, '换机油', 166.00, 1);
+INSERT INTO `bus_statement_item` VALUES (21, 3, 5, '洗车', 79.00, 1);
+INSERT INTO `bus_statement_item` VALUES (22, 3, 7, '玻璃水', 68.00, 2);
+INSERT INTO `bus_statement_item` VALUES (23, 5, 1, '人工费(小时)', 72.00, 1);
+INSERT INTO `bus_statement_item` VALUES (24, 5, 2, '换机油', 166.00, 1);
+INSERT INTO `bus_statement_item` VALUES (25, 5, 5, '洗车', 79.00, 1);
+INSERT INTO `bus_statement_item` VALUES (26, 8, 2, '换机油', 166.00, 1);
+INSERT INTO `bus_statement_item` VALUES (27, 8, 5, '洗车', 79.00, 1);
+INSERT INTO `bus_statement_item` VALUES (28, 8, 7, '玻璃水', 68.00, 2);
+
+-- ----------------------------
+-- Table structure for gen_table
+-- ----------------------------
+DROP TABLE IF EXISTS `gen_table`;
+CREATE TABLE `gen_table`  (
+  `table_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '编号',
+  `table_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表名称',
+  `table_comment` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '表描述',
+  `sub_table_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '关联子表的表名',
+  `sub_table_fk_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '子表关联的外键名',
+  `class_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '实体类名称',
+  `tpl_category` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作）',
+  `tpl_web_type` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '前端模板类型（element-ui模版 element-plus模版）',
+  `package_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成包路径',
+  `module_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成模块名',
+  `business_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成业务名',
+  `function_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成功能名',
+  `function_author` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '生成功能作者',
+  `form_col_num` int(1) NULL DEFAULT 1 COMMENT '表单布局（单列 双列 三列）',
+  `gen_type` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
+  `gen_path` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
+  `options` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '其它生成选项',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`table_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '代码生成业务表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of gen_table
+-- ----------------------------
+INSERT INTO `gen_table` VALUES (1, 'bus_service_item', '服务项', NULL, NULL, 'BusServiceItem', 'crud', 'element-ui', 'cn.wolfcode.business', 'business', 'serviceItem', '服务项', 'fan', 1, '0', '/', '{\"parentMenuId\":2000}', 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22', NULL);
+INSERT INTO `gen_table` VALUES (2, 'bus_statement', '结算单', NULL, NULL, 'BusStatement', 'crud', 'element-ui', 'cn.wolfcode.business', 'business', 'statement', '结算单', 'fan', 1, '0', '/', '{\"parentMenuId\":2000}', 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34', NULL);
+INSERT INTO `gen_table` VALUES (3, 'bus_statement_item', '结算单明细', NULL, NULL, 'BusStatementItem', 'crud', 'element-ui', 'cn.wolfcode.business', 'business', 'serviceItem', '结算单明细', 'wolfcode', 1, '0', '/', '{\"parentMenuId\":2008}', 'admin', '2026-05-18 10:53:48', '', '2026-05-18 10:55:48', NULL);
+INSERT INTO `gen_table` VALUES (4, 'bus_bpmn_info', '流程定义明细', NULL, NULL, 'BusBpmnInfo', 'crud', 'element-ui', 'cn.wolfcode.business', 'business', 'bpmnInfo', '流程定义明细', 'wolfcode', 1, '0', '/', '{\"parentMenuId\":2014}', 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22', NULL);
+INSERT INTO `gen_table` VALUES (5, 'bus_car_package_audit', '套餐审核', NULL, NULL, 'BusCarPackageAudit', 'crud', 'element-ui', 'cn.wolfcode.business', 'business', 'carPackageAudit', '审核列表', 'wolfcode', 1, '0', '/', '{\"parentMenuId\":2021}', 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55', NULL);
+
+-- ----------------------------
+-- Table structure for gen_table_column
+-- ----------------------------
+DROP TABLE IF EXISTS `gen_table_column`;
+CREATE TABLE `gen_table_column`  (
+  `column_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '编号',
+  `table_id` bigint(20) NULL DEFAULT NULL COMMENT '归属表编号',
+  `column_name` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列名称',
+  `column_comment` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列描述',
+  `column_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '列类型',
+  `java_type` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'JAVA类型',
+  `java_field` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'JAVA字段名',
+  `is_pk` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否主键（1是）',
+  `is_increment` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否自增（1是）',
+  `is_required` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否必填（1是）',
+  `is_insert` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否为插入字段（1是）',
+  `is_edit` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否编辑字段（1是）',
+  `is_list` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否列表字段（1是）',
+  `is_query` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '是否查询字段（1是）',
+  `query_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
+  `html_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  `dict_type` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典类型',
+  `sort` int(11) NULL DEFAULT NULL COMMENT '排序',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  PRIMARY KEY (`column_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 51 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '代码生成业务表字段' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of gen_table_column
+-- ----------------------------
+INSERT INTO `gen_table_column` VALUES (1, 1, 'id', NULL, 'bigint(20)', 'Long', 'id', '1', '1', '0', '0', NULL, NULL, NULL, 'EQ', 'input', '', 1, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (2, 1, 'name', '服务项名称', 'varchar(100)', 'String', 'name', '0', '0', '1', '1', '1', '1', '1', 'LIKE', 'input', '', 2, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (3, 1, 'original_price', '服务项原价', 'decimal(10,2)', 'BigDecimal', 'originalPrice', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'input', '', 3, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (4, 1, 'discount_price', '服务项折扣价', 'decimal(10,2)', 'BigDecimal', 'discountPrice', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'input', '', 4, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (5, 1, 'car_package', '是否套餐【1是/0否】', 'int(11)', 'Integer', 'carPackage', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'select', 'item_serv_package', 5, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (6, 1, 'info', '备注信息', 'varchar(255)', 'String', 'info', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'input', '', 6, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (7, 1, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', '0', '0', NULL, NULL, NULL, 'EQ', 'datetime', '', 7, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (8, 1, 'service_catalog', '服务分类【0维修/1保养/2其他】', 'int(11)', 'Integer', 'serviceCatalog', '0', '0', '1', '1', '1', '1', '1', 'EQ', 'select', 'item_serv_type', 8, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (9, 1, 'audit_status', '审核状态【0初始化/1审核中/2审核通过/3审核拒绝/4无需审核】', 'int(11)', 'Integer', 'auditStatus', '0', '0', '0', '0', '0', '1', '1', 'EQ', 'select', 'item_serv_audit_status', 9, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (10, 1, 'sale_status', '上架状态【1已上架/0未上架】', 'int(11)', 'Integer', 'saleStatus', '0', '0', '0', '0', '0', '1', '1', 'EQ', 'select', 'item_serv_up_status', 10, 'admin', '2026-05-14 09:05:14', '', '2026-05-14 09:10:22');
+INSERT INTO `gen_table_column` VALUES (11, 2, 'id', NULL, 'bigint(20)', 'Long', 'id', '1', '1', '0', '0', NULL, NULL, NULL, 'EQ', 'input', '', 1, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (12, 2, 'customer_name', '客户姓名', 'varchar(20)', 'String', 'customerName', '0', '0', '1', '1', '1', '1', '0', 'LIKE', 'input', '', 2, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (13, 2, 'customer_phone', '客户联系方式', 'varchar(11)', 'String', 'customerPhone', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'input', '', 3, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (14, 2, 'actual_arrival_time', '实际到店时间', 'datetime', 'Date', 'actualArrivalTime', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'datetime', '', 4, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (15, 2, 'license_plate', '车牌号码', 'varchar(9)', 'String', 'licensePlate', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'input', '', 5, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (16, 2, 'car_series', '汽车类型', 'varchar(100)', 'String', 'carSeries', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'input', '', 6, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (17, 2, 'service_type', '服务类型【0维修/1保养】', 'int(11)', 'Integer', 'serviceType', '0', '0', '1', '1', '1', '1', '0', 'EQ', 'select', 'appoint_serv_type', 7, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (18, 2, 'appointment_id', '预约单ID【通过这个来判断是否预约用户,唯一标识】', 'bigint(20)', 'Long', 'appointmentId', '0', '0', '0', '0', '0', '1', '0', 'EQ', 'input', '', 8, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (19, 2, 'status', '结算状态【消费中0/已支付1】', 'int(11)', 'Integer', 'status', '0', '0', '0', '0', '0', '1', '0', 'EQ', 'radio', 'statement_status', 9, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (20, 2, 'pay_time', '收款时间', 'datetime', 'Date', 'payTime', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'datetime', '', 10, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (21, 2, 'payee_id', '收款人id', 'bigint(20)', 'Long', 'payeeId', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'input', '', 11, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (22, 2, 'total_amount', '总消费金额', 'decimal(10,2)', 'BigDecimal', 'totalAmount', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'input', '', 12, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (23, 2, 'total_quantity', '服务项数量', 'decimal(10,2)', 'BigDecimal', 'totalQuantity', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'input', '', 13, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (24, 2, 'discount_amount', '折扣金额', 'decimal(10,2)', 'BigDecimal', 'discountAmount', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'input', '', 14, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (25, 2, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', '0', '0', NULL, NULL, '1', 'BETWEEN', 'datetime', '', 15, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (26, 2, 'info', '备注信息', 'varchar(255)', 'String', 'info', '0', '0', '0', '1', '1', '1', '0', 'EQ', 'input', '', 16, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (27, 2, 'is_delete', '0没有删除/1删除', 'int(11)', 'Integer', 'isDelete', '0', '0', '0', '0', '0', '1', '1', 'EQ', 'select', 'statement_is_delete', 17, 'admin', '2026-05-15 09:46:22', '', '2026-05-15 09:53:34');
+INSERT INTO `gen_table_column` VALUES (28, 3, 'id', NULL, 'bigint(20)', 'Long', 'id', '1', '1', '0', '0', NULL, NULL, NULL, 'EQ', 'input', '', 1, 'admin', '2026-05-18 10:53:48', '', '2026-05-18 10:55:48');
+INSERT INTO `gen_table_column` VALUES (29, 3, 'statement_id', '结算单ID', 'bigint(20)', 'Long', 'statementId', '0', '0', '0', '0', '0', '0', '1', 'EQ', 'input', '', 2, 'admin', '2026-05-18 10:53:48', '', '2026-05-18 10:55:48');
+INSERT INTO `gen_table_column` VALUES (30, 3, 'item_id', '服务项明细ID', 'bigint(20)', 'Long', 'itemId', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'input', '', 3, 'admin', '2026-05-18 10:53:48', '', '2026-05-18 10:55:48');
+INSERT INTO `gen_table_column` VALUES (31, 3, 'item_name', '服务项明细名称', 'varchar(255)', 'String', 'itemName', '0', '0', '0', '0', '0', '0', '0', 'LIKE', 'input', '', 4, 'admin', '2026-05-18 10:53:48', '', '2026-05-18 10:55:48');
+INSERT INTO `gen_table_column` VALUES (32, 3, 'item_price', '服务项价格', 'decimal(10,2)', 'BigDecimal', 'itemPrice', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'input', '', 5, 'admin', '2026-05-18 10:53:48', '', '2026-05-18 10:55:48');
+INSERT INTO `gen_table_column` VALUES (33, 3, 'item_quantity', '购买数量', 'decimal(10,0)', 'Long', 'itemQuantity', '0', '0', '0', '0', '0', '0', '0', 'EQ', 'input', '', 6, 'admin', '2026-05-18 10:53:48', '', '2026-05-18 10:55:48');
+INSERT INTO `gen_table_column` VALUES (34, 4, 'id', '主键', 'bigint(20)', 'Long', 'id', '1', '1', '0', '0', NULL, NULL, NULL, 'EQ', 'input', '', 1, 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22');
+INSERT INTO `gen_table_column` VALUES (35, 4, 'bpmn_label', '流程名称', 'varchar(255)', 'String', 'bpmnLabel', '0', '0', '0', '0', '0', '1', '0', 'EQ', 'input', '', 2, 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22');
+INSERT INTO `gen_table_column` VALUES (36, 4, 'bpmn_type', '流程类型', 'int(11)', 'Integer', 'bpmnType', '0', '0', '1', '1', '0', '1', '1', 'EQ', 'select', 'flow_bpmn_type', 3, 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22');
+INSERT INTO `gen_table_column` VALUES (37, 4, 'process_definition_key', 'activity流程定义生成的key', 'varchar(255)', 'String', 'processDefinitionKey', '0', '0', '0', '0', '0', '1', '0', 'EQ', 'input', '', 4, 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22');
+INSERT INTO `gen_table_column` VALUES (38, 4, 'deploy_time', '部署时间', 'datetime', 'Date', 'deployTime', '0', '0', '0', '0', '0', '1', '1', 'BETWEEN', 'datetime', '', 5, 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22');
+INSERT INTO `gen_table_column` VALUES (39, 4, 'version', '版本号', 'int(11)', 'Integer', 'version', '0', '0', '0', '0', '0', '1', '0', 'EQ', 'input', '', 6, 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22');
+INSERT INTO `gen_table_column` VALUES (40, 4, 'info', '描述信息', 'varchar(255)', 'String', 'info', '0', '0', '0', '1', '0', '1', '0', 'EQ', 'input', '', 7, 'admin', '2026-05-20 09:19:35', '', '2026-05-20 09:22:22');
+INSERT INTO `gen_table_column` VALUES (41, 5, 'id', '主键', 'bigint(20)', 'Long', 'id', '1', '1', '0', '0', NULL, NULL, NULL, 'EQ', 'input', '', 1, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (42, 5, 'service_item_id', '服务单项id', 'bigint(20)', 'Long', 'serviceItemId', '0', '0', '0', '0', '0', '0', '1', 'EQ', 'input', '', 2, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (43, 5, 'service_item_name', '服务项名称', 'varchar(100)', 'String', 'serviceItemName', '0', '0', '0', '0', '0', '1', '1', 'LIKE', 'input', '', 3, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (44, 5, 'service_item_info', '服务单项备注', 'varchar(255)', 'String', 'serviceItemInfo', '0', '0', '0', '0', '0', '1', '1', 'EQ', 'input', '', 4, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (45, 5, 'service_item_price', '服务单项审核价格', 'decimal(10,2)', 'BigDecimal', 'serviceItemPrice', '0', '0', '0', '0', '0', '1', '1', 'EQ', 'input', '', 5, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (46, 5, 'instance_id', '流程实例id', 'varchar(64)', 'String', 'instanceId', '0', '0', '0', '0', '0', '0', '1', 'EQ', 'input', '', 6, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (47, 5, 'creator_id', '创建者', 'varchar(20)', 'String', 'creatorId', '0', '0', '0', '0', '0', '0', '1', 'EQ', 'input', '', 7, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (48, 5, 'info', '备注', 'varchar(255)', 'String', 'info', '0', '0', '0', '0', '0', '1', '1', 'EQ', 'input', '', 8, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (49, 5, 'status', '状态【审核中0/审核拒绝1/审核通过2/审核撤销3】', 'int(11)', 'Integer', 'status', '0', '0', '1', '0', '0', '1', '1', 'EQ', 'select', 'pck_audit_status', 9, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+INSERT INTO `gen_table_column` VALUES (50, 5, 'create_time', '创建时间', 'datetime', 'Date', 'createTime', '0', '0', '1', '0', NULL, '1', NULL, 'BETWEEN', 'datetime', '', 10, 'admin', '2026-05-20 16:09:24', '', '2026-05-20 16:14:55');
+
+-- ----------------------------
+-- Table structure for sys_config
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_config`;
+CREATE TABLE `sys_config`  (
+  `config_id` int(5) NOT NULL AUTO_INCREMENT COMMENT '参数主键',
+  `config_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参数名称',
+  `config_key` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参数键名',
+  `config_value` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '参数键值',
+  `config_type` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'N' COMMENT '系统内置（Y是 N否）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`config_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '参数配置表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_config
+-- ----------------------------
+INSERT INTO `sys_config` VALUES (1, '主框架页-默认皮肤样式名称', 'sys.index.skinName', 'skin-blue', 'Y', 'admin', '2026-05-12 13:53:49', '', NULL, '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow');
+INSERT INTO `sys_config` VALUES (2, '用户管理-账号初始密码', 'sys.user.initPassword', '123456', 'Y', 'admin', '2026-05-12 13:53:49', '', NULL, '初始化密码 123456');
+INSERT INTO `sys_config` VALUES (3, '主框架页-侧边栏主题', 'sys.index.sideTheme', 'theme-dark', 'Y', 'admin', '2026-05-12 13:53:49', '', NULL, '深色主题theme-dark，浅色主题theme-light');
+INSERT INTO `sys_config` VALUES (4, '账号自助-验证码开关', 'sys.account.captchaEnabled', 'false', 'Y', 'admin', '2026-05-12 13:53:49', 'admin', '2026-05-12 14:13:17', '是否开启验证码功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (5, '账号自助-是否开启用户注册功能', 'sys.account.registerUser', 'false', 'Y', 'admin', '2026-05-12 13:53:49', '', NULL, '是否开启注册用户功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (6, '用户登录-黑名单列表', 'sys.login.blackIPList', '', 'Y', 'admin', '2026-05-12 13:53:49', '', NULL, '设置登录IP黑名单限制，多个匹配项以;分隔，支持匹配（*通配、网段）');
+INSERT INTO `sys_config` VALUES (7, '用户管理-初始密码修改策略', 'sys.account.initPasswordModify', '1', 'Y', 'admin', '2026-05-12 13:53:49', '', NULL, '0：初始密码修改策略关闭，没有任何提示，1：提醒用户，如果未修改初始密码，则在登录时就会提醒修改密码对话框');
+INSERT INTO `sys_config` VALUES (8, '用户管理-账号密码更新周期', 'sys.account.passwordValidateDays', '0', 'Y', 'admin', '2026-05-12 13:53:49', '', NULL, '密码更新周期（填写数字，数据初始化值为0不限制，若修改必须为大于0小于365的正整数），如果超过这个周期登录系统时，则在登录时就会提醒修改密码对话框');
+INSERT INTO `sys_config` VALUES (9, '套餐审批-审批阈值', 'discountPriceLimit', '3000', 'Y', 'admin', '2026-05-20 16:49:43', 'admin', '2026-05-20 16:49:55', NULL);
+
+-- ----------------------------
+-- Table structure for sys_dept
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_dept`;
+CREATE TABLE `sys_dept`  (
+  `dept_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '部门id',
+  `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父部门id',
+  `ancestors` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '祖级列表',
+  `dept_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门名称',
+  `order_num` int(4) NULL DEFAULT 0 COMMENT '显示顺序',
+  `leader` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '负责人',
+  `phone` varchar(11) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '联系电话',
+  `email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '邮箱',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '部门状态（0正常 1停用）',
+  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  PRIMARY KEY (`dept_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 110 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '部门表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_dept
+-- ----------------------------
+INSERT INTO `sys_dept` VALUES (100, 0, '0', '若依科技', 0, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (101, 100, '0,100', '深圳总公司', 1, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (102, 100, '0,100', '长沙分公司', 2, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (103, 101, '0,100,101', '研发部门', 1, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (104, 101, '0,100,101', '市场部门', 2, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (105, 101, '0,100,101', '测试部门', 3, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (106, 101, '0,100,101', '财务部门', 4, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (107, 101, '0,100,101', '运维部门', 5, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (108, 102, '0,100,102', '市场部门', 1, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+INSERT INTO `sys_dept` VALUES (109, 102, '0,100,102', '财务部门', 2, '若依', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL);
+
+-- ----------------------------
+-- Table structure for sys_dict_data
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_dict_data`;
+CREATE TABLE `sys_dict_data`  (
+  `dict_code` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
+  `dict_sort` int(4) NULL DEFAULT 0 COMMENT '字典排序',
+  `dict_label` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典标签',
+  `dict_value` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典键值',
+  `dict_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典类型',
+  `css_class` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '样式属性（其他样式扩展）',
+  `list_class` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表格回显样式',
+  `is_default` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT 'N' COMMENT '是否默认（Y是 N否）',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`dict_code`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 212 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '字典数据表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_dict_data
+-- ----------------------------
+INSERT INTO `sys_dict_data` VALUES (1, 1, '男', '0', 'sys_user_sex', '', '', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '性别男');
+INSERT INTO `sys_dict_data` VALUES (2, 2, '女', '1', 'sys_user_sex', '', '', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '性别女');
+INSERT INTO `sys_dict_data` VALUES (3, 3, '未知', '2', 'sys_user_sex', '', '', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '性别未知');
+INSERT INTO `sys_dict_data` VALUES (4, 1, '显示', '0', 'sys_show_hide', '', 'primary', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '显示菜单');
+INSERT INTO `sys_dict_data` VALUES (5, 2, '隐藏', '1', 'sys_show_hide', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '隐藏菜单');
+INSERT INTO `sys_dict_data` VALUES (6, 1, '正常', '0', 'sys_normal_disable', '', 'primary', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (7, 2, '停用', '1', 'sys_normal_disable', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '停用状态');
+INSERT INTO `sys_dict_data` VALUES (8, 1, '正常', '0', 'sys_job_status', '', 'primary', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (9, 2, '暂停', '1', 'sys_job_status', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '停用状态');
+INSERT INTO `sys_dict_data` VALUES (10, 1, '默认', 'DEFAULT', 'sys_job_group', '', '', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '默认分组');
+INSERT INTO `sys_dict_data` VALUES (11, 2, '系统', 'SYSTEM', 'sys_job_group', '', '', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '系统分组');
+INSERT INTO `sys_dict_data` VALUES (12, 1, '是', 'Y', 'sys_yes_no', '', 'primary', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '系统默认是');
+INSERT INTO `sys_dict_data` VALUES (13, 2, '否', 'N', 'sys_yes_no', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '系统默认否');
+INSERT INTO `sys_dict_data` VALUES (14, 1, '通知', '1', 'sys_notice_type', '', 'warning', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '通知');
+INSERT INTO `sys_dict_data` VALUES (15, 2, '公告', '2', 'sys_notice_type', '', 'success', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '公告');
+INSERT INTO `sys_dict_data` VALUES (16, 1, '正常', '0', 'sys_notice_status', '', 'primary', 'Y', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (17, 2, '关闭', '1', 'sys_notice_status', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '关闭状态');
+INSERT INTO `sys_dict_data` VALUES (18, 99, '其他', '0', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '其他操作');
+INSERT INTO `sys_dict_data` VALUES (19, 1, '新增', '1', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '新增操作');
+INSERT INTO `sys_dict_data` VALUES (20, 2, '修改', '2', 'sys_oper_type', '', 'info', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '修改操作');
+INSERT INTO `sys_dict_data` VALUES (21, 3, '删除', '3', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '删除操作');
+INSERT INTO `sys_dict_data` VALUES (22, 4, '授权', '4', 'sys_oper_type', '', 'primary', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '授权操作');
+INSERT INTO `sys_dict_data` VALUES (23, 5, '导出', '5', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '导出操作');
+INSERT INTO `sys_dict_data` VALUES (24, 6, '导入', '6', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '导入操作');
+INSERT INTO `sys_dict_data` VALUES (25, 7, '强退', '7', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '强退操作');
+INSERT INTO `sys_dict_data` VALUES (26, 8, '生成代码', '8', 'sys_oper_type', '', 'warning', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '生成操作');
+INSERT INTO `sys_dict_data` VALUES (27, 9, '清空数据', '9', 'sys_oper_type', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '清空操作');
+INSERT INTO `sys_dict_data` VALUES (28, 1, '成功', '0', 'sys_common_status', '', 'primary', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '正常状态');
+INSERT INTO `sys_dict_data` VALUES (29, 2, '失败', '1', 'sys_common_status', '', 'danger', 'N', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '停用状态');
+INSERT INTO `sys_dict_data` VALUES (100, 0, '维修', '0', 'appoint_serv_type', NULL, 'default', 'N', '0', 'admin', '2026-05-12 15:11:37', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (101, 1, '保养', '1', 'appoint_serv_type', NULL, 'default', 'N', '0', 'admin', '2026-05-12 15:11:43', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (102, 0, '预约中', '0', 'appoint_serv_status', NULL, 'default', 'N', '0', 'admin', '2026-05-12 15:13:03', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (103, 1, '已到店', '1', 'appoint_serv_status', NULL, 'success', 'N', '0', 'admin', '2026-05-12 15:13:12', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (104, 2, '用户取消', '2', 'appoint_serv_status', NULL, 'warning', 'N', '0', 'admin', '2026-05-12 15:13:23', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (105, 3, '超时取消', '3', 'appoint_serv_status', NULL, 'danger', 'N', '0', 'admin', '2026-05-12 15:13:33', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (106, 4, '已结算', '4', 'appoint_serv_status', NULL, 'primary', 'N', '0', 'admin', '2026-05-12 15:13:48', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (107, 5, '已支付', '5', 'appoint_serv_status', NULL, 'info', 'N', '0', 'admin', '2026-05-12 15:13:56', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (108, 0, '是', '1', 'item_serv_package', NULL, 'success', 'N', '0', 'admin', '2026-05-14 09:00:30', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (109, 0, '否', '0', 'item_serv_package', NULL, 'danger', 'N', '0', 'admin', '2026-05-14 09:00:44', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (110, 0, '维修', '0', 'item_serv_type', NULL, 'default', 'N', '0', 'admin', '2026-05-14 09:01:32', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (111, 1, '保养', '1', 'item_serv_type', NULL, 'default', 'N', '0', 'admin', '2026-05-14 09:01:37', 'admin', '2026-05-14 09:01:48', NULL);
+INSERT INTO `sys_dict_data` VALUES (112, 2, '其他', '2', 'item_serv_type', NULL, 'default', 'N', '0', 'admin', '2026-05-14 09:01:44', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (113, 0, '初始化', '0', 'item_serv_audit_status', NULL, 'info', 'N', '0', 'admin', '2026-05-14 09:02:41', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (114, 1, '审核中', '1', 'item_serv_audit_status', NULL, 'primary', 'N', '0', 'admin', '2026-05-14 09:02:56', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (115, 2, '审核通过', '2', 'item_serv_audit_status', NULL, 'success', 'N', '0', 'admin', '2026-05-14 09:03:07', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (116, 3, '审核拒绝', '3', 'item_serv_audit_status', NULL, 'danger', 'N', '0', 'admin', '2026-05-14 09:03:18', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (117, 4, '无需审核', '4', 'item_serv_audit_status', NULL, 'default', 'N', '0', 'admin', '2026-05-14 09:03:28', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (118, 0, '已上架', '1', 'item_serv_up_status', NULL, 'success', 'N', '0', 'admin', '2026-05-14 09:04:13', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (119, 1, '未上架', '0', 'item_serv_up_status', NULL, 'danger', 'N', '0', 'admin', '2026-05-14 09:04:26', 'admin', '2026-05-14 09:04:35', NULL);
+INSERT INTO `sys_dict_data` VALUES (120, 0, '消费中', '0', 'statement_status', NULL, 'primary', 'N', '0', 'admin', '2026-05-15 09:49:43', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (121, 1, '已支付', '1', 'statement_status', NULL, 'danger', 'N', '0', 'admin', '2026-05-15 09:49:50', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (122, 0, '有效用户', '0', 'statement_is_delete', NULL, 'primary', 'N', '0', 'admin', '2026-05-15 09:50:43', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (123, 1, '无效用户', '1', 'statement_is_delete', NULL, 'danger', 'N', '0', 'admin', '2026-05-15 09:50:50', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (124, 0, '服务套餐', '0', 'flow_bpmn_type', NULL, 'default', 'N', '0', 'admin', '2026-05-20 09:17:35', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (125, 1, '事假', '1', 'flow_bpmn_type', NULL, 'default', 'N', '0', 'admin', '2026-05-20 09:17:40', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (126, 2, '病假', '2', 'flow_bpmn_type', NULL, 'default', 'N', '0', 'admin', '2026-05-20 09:17:45', 'admin', '2026-05-20 09:55:52', NULL);
+INSERT INTO `sys_dict_data` VALUES (127, 0, '审核中', '0', 'pck_audit_status', NULL, 'info', 'N', '0', 'admin', '2026-05-20 16:13:55', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (128, 1, '审核拒绝', '1', 'pck_audit_status', NULL, 'danger', 'N', '0', 'admin', '2026-05-20 16:14:07', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (129, 2, '审核通过', '2', 'pck_audit_status', NULL, 'success', 'N', '0', 'admin', '2026-05-20 16:14:17', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (130, 3, '审核撤销', '3', 'pck_audit_status', NULL, 'warning', 'N', '0', 'admin', '2026-05-20 16:14:26', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (201, 0, '宝马i系列', '0', 'driver_status', NULL, 'default', 'N', '0', 'admin', '2026-05-27 10:00:07', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (202, 1, '宝马M系列', '1', 'driver_status', NULL, 'default', 'N', '0', 'admin', '2026-05-27 10:00:07', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (203, 2, '宝马5系', '2', 'driver_status', NULL, 'default', 'N', '0', 'admin', '2026-05-27 10:00:07', '', NULL, NULL);
+INSERT INTO `sys_dict_data` VALUES (204, 1, 'Init', '0', 'leave_status', '', 'info', 'Y', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Init status');
+INSERT INTO `sys_dict_data` VALUES (205, 2, 'Auditing', '1', 'leave_status', '', 'warning', 'N', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Auditing status');
+INSERT INTO `sys_dict_data` VALUES (206, 3, 'Approved', '2', 'leave_status', '', 'success', 'N', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Approved status');
+INSERT INTO `sys_dict_data` VALUES (207, 4, 'No Audit', '3', 'leave_status', '', 'primary', 'N', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'No Audit status');
+INSERT INTO `sys_dict_data` VALUES (208, 1, 'Auditing', '0', 'leave_audit_status', '', 'warning', 'Y', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Auditing');
+INSERT INTO `sys_dict_data` VALUES (209, 2, 'Reject', '1', 'leave_audit_status', '', 'danger', 'N', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Reject');
+INSERT INTO `sys_dict_data` VALUES (210, 3, 'Pass', '2', 'leave_audit_status', '', 'success', 'N', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Pass');
+INSERT INTO `sys_dict_data` VALUES (211, 4, 'Cancel', '3', 'leave_audit_status', '', 'info', 'N', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Cancel');
+
+-- ----------------------------
+-- Table structure for sys_dict_type
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_dict_type`;
+CREATE TABLE `sys_dict_type`  (
+  `dict_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典主键',
+  `dict_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典名称',
+  `dict_type` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '字典类型',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`dict_id`) USING BTREE,
+  UNIQUE INDEX `dict_type`(`dict_type`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 203 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '字典类型表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_dict_type
+-- ----------------------------
+INSERT INTO `sys_dict_type` VALUES (1, '用户性别', 'sys_user_sex', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '用户性别列表');
+INSERT INTO `sys_dict_type` VALUES (2, '菜单状态', 'sys_show_hide', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '菜单状态列表');
+INSERT INTO `sys_dict_type` VALUES (3, '系统开关', 'sys_normal_disable', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '系统开关列表');
+INSERT INTO `sys_dict_type` VALUES (4, '任务状态', 'sys_job_status', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '任务状态列表');
+INSERT INTO `sys_dict_type` VALUES (5, '任务分组', 'sys_job_group', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '任务分组列表');
+INSERT INTO `sys_dict_type` VALUES (6, '系统是否', 'sys_yes_no', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '系统是否列表');
+INSERT INTO `sys_dict_type` VALUES (7, '通知类型', 'sys_notice_type', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '通知类型列表');
+INSERT INTO `sys_dict_type` VALUES (8, '通知状态', 'sys_notice_status', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '通知状态列表');
+INSERT INTO `sys_dict_type` VALUES (9, '操作类型', 'sys_oper_type', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '操作类型列表');
+INSERT INTO `sys_dict_type` VALUES (10, '系统状态', 'sys_common_status', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '登录状态列表');
+INSERT INTO `sys_dict_type` VALUES (100, '服务类型', 'appoint_serv_type', '0', 'admin', '2026-05-12 15:11:25', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (101, '预约状态', 'appoint_serv_status', '0', 'admin', '2026-05-12 15:12:19', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (102, '是否套餐', 'item_serv_package', '0', 'admin', '2026-05-14 09:00:09', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (103, '服务项分类', 'item_serv_type', '0', 'admin', '2026-05-14 09:01:13', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (104, '服务项审核状态', 'item_serv_audit_status', '0', 'admin', '2026-05-14 09:02:22', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (105, '上架状态', 'item_serv_up_status', '0', 'admin', '2026-05-14 09:03:49', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (106, '结算状态', 'statement_status', '0', 'admin', '2026-05-15 09:49:30', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (107, '结算单中的客户状态', 'statement_is_delete', '0', 'admin', '2026-05-15 09:50:28', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (108, '流程类型', 'flow_bpmn_type', '0', 'admin', '2026-05-20 09:17:15', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (109, '套餐审核状态', 'pck_audit_status', '0', 'admin', '2026-05-20 16:13:33', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (200, '试驾状态', 'driver_status', '0', 'admin', '2026-05-27 10:00:07', '', NULL, NULL);
+INSERT INTO `sys_dict_type` VALUES (201, 'Sick Leave Status', 'leave_status', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Sick Leave Status List');
+INSERT INTO `sys_dict_type` VALUES (202, 'Sick Leave Audit Status', 'leave_audit_status', '0', 'admin', '2026-07-28 13:04:45', '', NULL, 'Sick Leave Audit Status List');
+
+-- ----------------------------
+-- Table structure for sys_job
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_job`;
+CREATE TABLE `sys_job`  (
+  `job_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务ID',
+  `job_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '调用目标字符串',
+  `cron_expression` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT 'cron执行表达式',
+  `misfire_policy` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '3' COMMENT '计划执行错误策略（1立即执行 2执行一次 3放弃执行）',
+  `concurrent` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '1' COMMENT '是否并发执行（0允许 1禁止）',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '状态（0正常 1暂停）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '备注信息',
+  PRIMARY KEY (`job_id`, `job_name`, `job_group`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '定时任务调度表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_job
+-- ----------------------------
+INSERT INTO `sys_job` VALUES (1, '系统默认（无参）', 'DEFAULT', 'ryTask.ryNoParams', '0/10 * * * * ?', '3', '1', '1', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_job` VALUES (2, '系统默认（有参）', 'DEFAULT', 'ryTask.ryParams(\'ry\')', '0/15 * * * * ?', '3', '1', '1', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_job` VALUES (3, '系统默认（多参）', 'DEFAULT', 'ryTask.ryMultipleParams(\'ry\', true, 2000L, 316.50D, 100)', '0/20 * * * * ?', '3', '1', '1', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+
+-- ----------------------------
+-- Table structure for sys_job_log
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_job_log`;
+CREATE TABLE `sys_job_log`  (
+  `job_log_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '任务日志ID',
+  `job_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '调用目标字符串',
+  `job_message` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '日志信息',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
+  `exception_info` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '异常信息',
+  `start_time` datetime NULL DEFAULT NULL COMMENT '执行开始时间',
+  `end_time` datetime NULL DEFAULT NULL COMMENT '执行结束时间',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`job_log_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_job_log
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for sys_logininfor
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_logininfor`;
+CREATE TABLE `sys_logininfor`  (
+  `info_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '访问ID',
+  `user_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '用户账号',
+  `ipaddr` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '登录IP地址',
+  `login_location` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '登录地点',
+  `browser` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '浏览器类型',
+  `os` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作系统',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '登录状态（0成功 1失败）',
+  `msg` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '提示消息',
+  `login_time` datetime NULL DEFAULT NULL COMMENT '访问时间',
+  PRIMARY KEY (`info_id`) USING BTREE,
+  INDEX `idx_sys_logininfor_s`(`status`) USING BTREE,
+  INDEX `idx_sys_logininfor_lt`(`login_time`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 305 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '系统访问记录' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_logininfor
+-- ----------------------------
+INSERT INTO `sys_logininfor` VALUES (100, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-12 14:12:56');
+INSERT INTO `sys_logininfor` VALUES (101, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '退出成功', '2026-05-12 14:13:23');
+INSERT INTO `sys_logininfor` VALUES (102, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-12 14:13:25');
+INSERT INTO `sys_logininfor` VALUES (103, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '退出成功', '2026-05-12 14:14:07');
+INSERT INTO `sys_logininfor` VALUES (104, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-12 14:14:10');
+INSERT INTO `sys_logininfor` VALUES (105, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '退出成功', '2026-05-12 14:14:13');
+INSERT INTO `sys_logininfor` VALUES (106, 'hh', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-12 14:14:17');
+INSERT INTO `sys_logininfor` VALUES (107, 'hh', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '退出成功', '2026-05-12 14:15:45');
+INSERT INTO `sys_logininfor` VALUES (108, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-12 14:21:57');
+INSERT INTO `sys_logininfor` VALUES (109, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-12 15:11:06');
+INSERT INTO `sys_logininfor` VALUES (110, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-13 08:37:53');
+INSERT INTO `sys_logininfor` VALUES (111, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-13 09:37:46');
+INSERT INTO `sys_logininfor` VALUES (112, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-13 09:37:46');
+INSERT INTO `sys_logininfor` VALUES (113, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-13 10:43:01');
+INSERT INTO `sys_logininfor` VALUES (114, 'admin', '127.0.0.1', '内网IP', 'Chrome 147', 'Windows10', '0', '登录成功', '2026-05-13 13:37:14');
+INSERT INTO `sys_logininfor` VALUES (115, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-14 08:36:34');
+INSERT INTO `sys_logininfor` VALUES (116, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-14 08:42:10');
+INSERT INTO `sys_logininfor` VALUES (117, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-14 10:23:03');
+INSERT INTO `sys_logininfor` VALUES (118, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-14 11:38:20');
+INSERT INTO `sys_logininfor` VALUES (119, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-14 14:17:39');
+INSERT INTO `sys_logininfor` VALUES (120, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-14 14:17:42');
+INSERT INTO `sys_logininfor` VALUES (121, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-15 08:47:57');
+INSERT INTO `sys_logininfor` VALUES (122, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-15 09:28:52');
+INSERT INTO `sys_logininfor` VALUES (123, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-15 10:30:45');
+INSERT INTO `sys_logininfor` VALUES (124, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-15 14:33:06');
+INSERT INTO `sys_logininfor` VALUES (125, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-18 08:56:23');
+INSERT INTO `sys_logininfor` VALUES (126, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-18 08:56:25');
+INSERT INTO `sys_logininfor` VALUES (127, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-18 10:39:39');
+INSERT INTO `sys_logininfor` VALUES (128, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-18 11:27:20');
+INSERT INTO `sys_logininfor` VALUES (129, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-18 11:27:20');
+INSERT INTO `sys_logininfor` VALUES (130, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-18 11:51:23');
+INSERT INTO `sys_logininfor` VALUES (131, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-18 11:51:27');
+INSERT INTO `sys_logininfor` VALUES (132, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-18 13:45:31');
+INSERT INTO `sys_logininfor` VALUES (133, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-19 08:44:18');
+INSERT INTO `sys_logininfor` VALUES (134, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-19 09:59:02');
+INSERT INTO `sys_logininfor` VALUES (135, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-19 10:38:18');
+INSERT INTO `sys_logininfor` VALUES (136, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-19 10:38:19');
+INSERT INTO `sys_logininfor` VALUES (137, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-19 14:29:02');
+INSERT INTO `sys_logininfor` VALUES (138, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-19 14:30:26');
+INSERT INTO `sys_logininfor` VALUES (139, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-19 15:57:46');
+INSERT INTO `sys_logininfor` VALUES (140, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 08:37:18');
+INSERT INTO `sys_logininfor` VALUES (141, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 09:17:03');
+INSERT INTO `sys_logininfor` VALUES (142, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 10:39:57');
+INSERT INTO `sys_logininfor` VALUES (143, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 10:40:38');
+INSERT INTO `sys_logininfor` VALUES (144, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 13:52:26');
+INSERT INTO `sys_logininfor` VALUES (145, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 14:29:36');
+INSERT INTO `sys_logininfor` VALUES (146, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-20 16:47:01');
+INSERT INTO `sys_logininfor` VALUES (147, 'xl', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 16:47:01');
+INSERT INTO `sys_logininfor` VALUES (148, 'xl', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-20 16:48:04');
+INSERT INTO `sys_logininfor` VALUES (149, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-20 16:48:09');
+INSERT INTO `sys_logininfor` VALUES (150, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-21 08:43:19');
+INSERT INTO `sys_logininfor` VALUES (151, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-21 08:43:19');
+INSERT INTO `sys_logininfor` VALUES (152, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-21 10:37:31');
+INSERT INTO `sys_logininfor` VALUES (153, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-21 13:51:05');
+INSERT INTO `sys_logininfor` VALUES (154, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-21 14:38:25');
+INSERT INTO `sys_logininfor` VALUES (155, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 08:45:50');
+INSERT INTO `sys_logininfor` VALUES (156, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 08:53:24');
+INSERT INTO `sys_logininfor` VALUES (157, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 08:53:26');
+INSERT INTO `sys_logininfor` VALUES (158, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 09:55:44');
+INSERT INTO `sys_logininfor` VALUES (159, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '1', '用户不存在/密码错误', '2026-05-22 09:55:45');
+INSERT INTO `sys_logininfor` VALUES (160, '小明', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '1', '用户不存在/密码错误', '2026-05-22 09:55:53');
+INSERT INTO `sys_logininfor` VALUES (161, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 09:56:02');
+INSERT INTO `sys_logininfor` VALUES (162, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 09:57:09');
+INSERT INTO `sys_logininfor` VALUES (163, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '1', '用户不存在/密码错误', '2026-05-22 09:57:15');
+INSERT INTO `sys_logininfor` VALUES (164, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 09:57:18');
+INSERT INTO `sys_logininfor` VALUES (165, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 09:57:55');
+INSERT INTO `sys_logininfor` VALUES (166, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 09:57:58');
+INSERT INTO `sys_logininfor` VALUES (167, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 09:58:25');
+INSERT INTO `sys_logininfor` VALUES (168, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 09:58:29');
+INSERT INTO `sys_logininfor` VALUES (169, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 10:46:14');
+INSERT INTO `sys_logininfor` VALUES (170, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 10:46:29');
+INSERT INTO `sys_logininfor` VALUES (171, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 10:46:33');
+INSERT INTO `sys_logininfor` VALUES (172, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 14:19:10');
+INSERT INTO `sys_logininfor` VALUES (173, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 14:20:32');
+INSERT INTO `sys_logininfor` VALUES (174, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 14:20:32');
+INSERT INTO `sys_logininfor` VALUES (175, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 14:46:40');
+INSERT INTO `sys_logininfor` VALUES (176, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 14:46:42');
+INSERT INTO `sys_logininfor` VALUES (177, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 14:54:05');
+INSERT INTO `sys_logininfor` VALUES (178, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 14:54:05');
+INSERT INTO `sys_logininfor` VALUES (179, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 14:54:18');
+INSERT INTO `sys_logininfor` VALUES (180, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 14:54:20');
+INSERT INTO `sys_logininfor` VALUES (181, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 14:55:18');
+INSERT INTO `sys_logininfor` VALUES (182, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 14:55:24');
+INSERT INTO `sys_logininfor` VALUES (183, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 15:00:27');
+INSERT INTO `sys_logininfor` VALUES (184, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 15:00:27');
+INSERT INTO `sys_logininfor` VALUES (185, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 15:01:02');
+INSERT INTO `sys_logininfor` VALUES (186, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 15:01:05');
+INSERT INTO `sys_logininfor` VALUES (187, 'admin', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '退出成功', '2026-05-22 15:01:08');
+INSERT INTO `sys_logininfor` VALUES (188, 'xm', '127.0.0.1', '内网IP', 'Chrome 148', 'Windows10', '0', '登录成功', '2026-05-22 15:01:13');
+INSERT INTO `sys_logininfor` VALUES (189, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-26 21:19:11');
+INSERT INTO `sys_logininfor` VALUES (190, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-26 22:26:02');
+INSERT INTO `sys_logininfor` VALUES (191, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-27 09:58:25');
+INSERT INTO `sys_logininfor` VALUES (192, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-27 12:19:40');
+INSERT INTO `sys_logininfor` VALUES (193, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-27 13:14:09');
+INSERT INTO `sys_logininfor` VALUES (194, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-27 15:13:33');
+INSERT INTO `sys_logininfor` VALUES (195, 'admin', '127.0.0.1', '内网IP', 'Edge 148', 'Windows >=10', '0', '登录成功', '2026-05-27 18:29:06');
+INSERT INTO `sys_logininfor` VALUES (196, 'admin', '127.0.0.1', '内网IP', 'Edge 149', 'Windows >=10', '0', '登录成功', '2026-07-02 10:23:53');
+INSERT INTO `sys_logininfor` VALUES (197, 'admin', '127.0.0.1', '内网IP', 'Edge 149', 'Windows >=10', '0', '退出成功', '2026-07-02 10:25:50');
+INSERT INTO `sys_logininfor` VALUES (198, 'xm', '127.0.0.1', '内网IP', 'Edge 149', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-02 10:26:16');
+INSERT INTO `sys_logininfor` VALUES (199, 'xm', '127.0.0.1', '内网IP', 'Edge 149', 'Windows >=10', '0', '登录成功', '2026-07-02 10:26:28');
+INSERT INTO `sys_logininfor` VALUES (200, 'xm', '127.0.0.1', '内网IP', 'Edge 149', 'Windows >=10', '0', '退出成功', '2026-07-02 10:28:09');
+INSERT INTO `sys_logininfor` VALUES (201, 'admin', '127.0.0.1', '内网IP', 'Edge 149', 'Windows >=10', '0', '登录成功', '2026-07-02 10:28:14');
+INSERT INTO `sys_logininfor` VALUES (202, 'admin', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '0', '登录成功', '2026-07-10 08:49:45');
+INSERT INTO `sys_logininfor` VALUES (203, 'admin', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '0', '退出成功', '2026-07-10 08:58:56');
+INSERT INTO `sys_logininfor` VALUES (204, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:06');
+INSERT INTO `sys_logininfor` VALUES (205, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:09');
+INSERT INTO `sys_logininfor` VALUES (206, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:13');
+INSERT INTO `sys_logininfor` VALUES (207, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:15');
+INSERT INTO `sys_logininfor` VALUES (208, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:18');
+INSERT INTO `sys_logininfor` VALUES (209, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:21');
+INSERT INTO `sys_logininfor` VALUES (210, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:25');
+INSERT INTO `sys_logininfor` VALUES (211, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 08:59:57');
+INSERT INTO `sys_logininfor` VALUES (212, 'xiaoming', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 09:00:02');
+INSERT INTO `sys_logininfor` VALUES (213, 'xm', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 09:00:11');
+INSERT INTO `sys_logininfor` VALUES (214, 'xm', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 09:00:16');
+INSERT INTO `sys_logininfor` VALUES (215, 'xm', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 09:00:29');
+INSERT INTO `sys_logininfor` VALUES (216, 'xm', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 09:00:35');
+INSERT INTO `sys_logininfor` VALUES (217, 'xm', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 09:00:38');
+INSERT INTO `sys_logininfor` VALUES (218, 'xm', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '密码输入错误5次，帐户锁定10分钟', '2026-07-10 09:00:43');
+INSERT INTO `sys_logininfor` VALUES (219, 'admin', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '0', '登录成功', '2026-07-10 09:00:50');
+INSERT INTO `sys_logininfor` VALUES (220, 'admin', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '0', '退出成功', '2026-07-10 09:01:15');
+INSERT INTO `sys_logininfor` VALUES (221, 'xm', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '密码输入错误5次，帐户锁定10分钟', '2026-07-10 09:01:22');
+INSERT INTO `sys_logininfor` VALUES (222, 'admin', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '1', '用户不存在/密码错误', '2026-07-10 09:01:31');
+INSERT INTO `sys_logininfor` VALUES (223, 'admin', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '0', '登录成功', '2026-07-10 09:01:36');
+INSERT INTO `sys_logininfor` VALUES (224, 'admin', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '0', '退出成功', '2026-07-10 09:02:30');
+INSERT INTO `sys_logininfor` VALUES (225, 'xl', '127.0.0.1', '内网IP', 'Edge 150', 'Windows >=10', '0', '登录成功', '2026-07-10 09:02:41');
+INSERT INTO `sys_logininfor` VALUES (226, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-22 08:43:39');
+INSERT INTO `sys_logininfor` VALUES (227, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-22 09:48:42');
+INSERT INTO `sys_logininfor` VALUES (228, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-22 11:24:58');
+INSERT INTO `sys_logininfor` VALUES (229, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-22 15:36:16');
+INSERT INTO `sys_logininfor` VALUES (230, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-22 15:38:41');
+INSERT INTO `sys_logininfor` VALUES (231, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-22 15:38:50');
+INSERT INTO `sys_logininfor` VALUES (232, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-22 21:54:58');
+INSERT INTO `sys_logininfor` VALUES (233, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-23 08:53:10');
+INSERT INTO `sys_logininfor` VALUES (234, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-23 08:53:31');
+INSERT INTO `sys_logininfor` VALUES (235, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-23 08:53:48');
+INSERT INTO `sys_logininfor` VALUES (236, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-23 17:01:20');
+INSERT INTO `sys_logininfor` VALUES (237, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-25 13:36:26');
+INSERT INTO `sys_logininfor` VALUES (238, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-26 15:21:35');
+INSERT INTO `sys_logininfor` VALUES (239, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-26 15:33:11');
+INSERT INTO `sys_logininfor` VALUES (240, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-26 15:48:33');
+INSERT INTO `sys_logininfor` VALUES (241, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-26 16:34:42');
+INSERT INTO `sys_logininfor` VALUES (242, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-26 17:12:44');
+INSERT INTO `sys_logininfor` VALUES (243, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-26 17:12:50');
+INSERT INTO `sys_logininfor` VALUES (244, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-26 17:13:03');
+INSERT INTO `sys_logininfor` VALUES (245, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-26 17:13:14');
+INSERT INTO `sys_logininfor` VALUES (246, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 08:20:33');
+INSERT INTO `sys_logininfor` VALUES (247, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 08:27:52');
+INSERT INTO `sys_logininfor` VALUES (248, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 08:38:59');
+INSERT INTO `sys_logininfor` VALUES (249, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 17:59:41');
+INSERT INTO `sys_logininfor` VALUES (250, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-27 18:49:41');
+INSERT INTO `sys_logininfor` VALUES (251, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 18:49:41');
+INSERT INTO `sys_logininfor` VALUES (252, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 19:15:49');
+INSERT INTO `sys_logininfor` VALUES (253, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 19:19:55');
+INSERT INTO `sys_logininfor` VALUES (254, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 19:57:32');
+INSERT INTO `sys_logininfor` VALUES (255, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-27 20:35:18');
+INSERT INTO `sys_logininfor` VALUES (256, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-28 12:52:21');
+INSERT INTO `sys_logininfor` VALUES (257, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-28 12:55:57');
+INSERT INTO `sys_logininfor` VALUES (258, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-28 13:10:48');
+INSERT INTO `sys_logininfor` VALUES (259, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 09:47:35');
+INSERT INTO `sys_logininfor` VALUES (260, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 09:57:15');
+INSERT INTO `sys_logininfor` VALUES (261, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 11:22:09');
+INSERT INTO `sys_logininfor` VALUES (262, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:01:12');
+INSERT INTO `sys_logininfor` VALUES (263, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:02:37');
+INSERT INTO `sys_logininfor` VALUES (264, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:02:50');
+INSERT INTO `sys_logininfor` VALUES (265, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:03:37');
+INSERT INTO `sys_logininfor` VALUES (266, 'lk', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:03:43');
+INSERT INTO `sys_logininfor` VALUES (267, 'lk', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:04:03');
+INSERT INTO `sys_logininfor` VALUES (268, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:04:14');
+INSERT INTO `sys_logininfor` VALUES (269, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:15:28');
+INSERT INTO `sys_logininfor` VALUES (270, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:15:39');
+INSERT INTO `sys_logininfor` VALUES (271, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:38:28');
+INSERT INTO `sys_logininfor` VALUES (272, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:38:41');
+INSERT INTO `sys_logininfor` VALUES (273, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:46:06');
+INSERT INTO `sys_logininfor` VALUES (274, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:46:20');
+INSERT INTO `sys_logininfor` VALUES (275, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:46:34');
+INSERT INTO `sys_logininfor` VALUES (276, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:46:38');
+INSERT INTO `sys_logininfor` VALUES (277, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:47:01');
+INSERT INTO `sys_logininfor` VALUES (278, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:48:15');
+INSERT INTO `sys_logininfor` VALUES (279, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:48:20');
+INSERT INTO `sys_logininfor` VALUES (280, 'lk', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:48:36');
+INSERT INTO `sys_logininfor` VALUES (281, 'lk', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 13:48:43');
+INSERT INTO `sys_logininfor` VALUES (282, 'zf', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 13:48:47');
+INSERT INTO `sys_logininfor` VALUES (283, 'zf', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 14:07:51');
+INSERT INTO `sys_logininfor` VALUES (284, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 14:08:01');
+INSERT INTO `sys_logininfor` VALUES (285, 'admin', '127.0.0.1', '内网IP', 'Chrome 150', 'Windows10', '0', '登录成功', '2026-07-29 14:47:09');
+INSERT INTO `sys_logininfor` VALUES (286, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 15:13:39');
+INSERT INTO `sys_logininfor` VALUES (287, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 15:47:17');
+INSERT INTO `sys_logininfor` VALUES (288, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 16:28:37');
+INSERT INTO `sys_logininfor` VALUES (289, 'zf', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 16:28:45');
+INSERT INTO `sys_logininfor` VALUES (290, 'zf', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 16:29:12');
+INSERT INTO `sys_logininfor` VALUES (291, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 16:29:21');
+INSERT INTO `sys_logininfor` VALUES (292, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 16:41:02');
+INSERT INTO `sys_logininfor` VALUES (293, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 16:41:11');
+INSERT INTO `sys_logininfor` VALUES (294, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 16:48:20');
+INSERT INTO `sys_logininfor` VALUES (295, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 18:25:37');
+INSERT INTO `sys_logininfor` VALUES (296, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 18:51:08');
+INSERT INTO `sys_logininfor` VALUES (297, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 18:51:18');
+INSERT INTO `sys_logininfor` VALUES (298, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 18:52:03');
+INSERT INTO `sys_logininfor` VALUES (299, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 18:52:13');
+INSERT INTO `sys_logininfor` VALUES (300, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 18:52:51');
+INSERT INTO `sys_logininfor` VALUES (301, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 18:52:58');
+INSERT INTO `sys_logininfor` VALUES (302, 'xm', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '退出成功', '2026-07-29 18:57:14');
+INSERT INTO `sys_logininfor` VALUES (303, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 18:57:27');
+INSERT INTO `sys_logininfor` VALUES (304, 'admin', '127.0.0.1', '内网IP', 'SLBrowser 9.0.8.3131', 'Windows10', '0', '登录成功', '2026-07-29 19:07:10');
+
+-- ----------------------------
+-- Table structure for sys_menu
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_menu`;
+CREATE TABLE `sys_menu`  (
+  `menu_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
+  `menu_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '菜单名称',
+  `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父菜单ID',
+  `order_num` int(4) NULL DEFAULT 0 COMMENT '显示顺序',
+  `path` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '路由地址',
+  `component` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '组件路径',
+  `query` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '路由参数',
+  `route_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '路由名称',
+  `is_frame` int(1) NULL DEFAULT 1 COMMENT '是否为外链（0是 1否）',
+  `is_cache` int(1) NULL DEFAULT 0 COMMENT '是否缓存（0缓存 1不缓存）',
+  `menu_type` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '菜单类型（M目录 C菜单 F按钮）',
+  `visible` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '菜单状态（0显示 1隐藏）',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '菜单状态（0正常 1停用）',
+  `perms` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '权限标识',
+  `icon` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '#' COMMENT '菜单图标',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '备注',
+  PRIMARY KEY (`menu_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 2054 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '菜单权限表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_menu
+-- ----------------------------
+INSERT INTO `sys_menu` VALUES (1, '系统管理', 0, 1, 'system', NULL, '', '', 1, 0, 'M', '0', '0', '', 'system', 'admin', '2026-05-12 13:53:49', '', NULL, '系统管理目录');
+INSERT INTO `sys_menu` VALUES (2, '系统监控', 0, 2, 'monitor', NULL, '', '', 1, 0, 'M', '0', '0', '', 'monitor', 'admin', '2026-05-12 13:53:49', '', NULL, '系统监控目录');
+INSERT INTO `sys_menu` VALUES (3, '系统工具', 0, 3, 'tool', NULL, '', '', 1, 0, 'M', '0', '0', '', 'tool', 'admin', '2026-05-12 13:53:49', '', NULL, '系统工具目录');
+INSERT INTO `sys_menu` VALUES (4, '若依官网', 0, 4, 'http://vehicleCove.vip', NULL, '', '', 0, 0, 'M', '0', '0', '', 'guide', 'admin', '2026-05-12 13:53:49', '', NULL, '若依官网地址');
+INSERT INTO `sys_menu` VALUES (100, '用户管理', 1, 1, 'user', 'system/user/index', '', '', 1, 0, 'C', '0', '0', 'system:user:list', 'user', 'admin', '2026-05-12 13:53:49', '', NULL, '用户管理菜单');
+INSERT INTO `sys_menu` VALUES (101, '角色管理', 1, 2, 'role', 'system/role/index', '', '', 1, 0, 'C', '0', '0', 'system:role:list', 'peoples', 'admin', '2026-05-12 13:53:49', '', NULL, '角色管理菜单');
+INSERT INTO `sys_menu` VALUES (102, '菜单管理', 1, 3, 'menu', 'system/menu/index', '', '', 1, 0, 'C', '0', '0', 'system:menu:list', 'tree-table', 'admin', '2026-05-12 13:53:49', '', NULL, '菜单管理菜单');
+INSERT INTO `sys_menu` VALUES (103, '部门管理', 1, 4, 'dept', 'system/dept/index', '', '', 1, 0, 'C', '0', '0', 'system:dept:list', 'tree', 'admin', '2026-05-12 13:53:49', '', NULL, '部门管理菜单');
+INSERT INTO `sys_menu` VALUES (104, '岗位管理', 1, 5, 'post', 'system/post/index', '', '', 1, 0, 'C', '0', '0', 'system:post:list', 'post', 'admin', '2026-05-12 13:53:49', '', NULL, '岗位管理菜单');
+INSERT INTO `sys_menu` VALUES (105, '字典管理', 1, 6, 'dict', 'system/dict/index', '', '', 1, 0, 'C', '0', '0', 'system:dict:list', 'dict', 'admin', '2026-05-12 13:53:49', '', NULL, '字典管理菜单');
+INSERT INTO `sys_menu` VALUES (106, '参数设置', 1, 7, 'config', 'system/config/index', '', '', 1, 0, 'C', '0', '0', 'system:config:list', 'edit', 'admin', '2026-05-12 13:53:49', '', NULL, '参数设置菜单');
+INSERT INTO `sys_menu` VALUES (107, '通知公告', 1, 8, 'notice', 'system/notice/index', '', '', 1, 0, 'C', '0', '0', 'system:notice:list', 'message', 'admin', '2026-05-12 13:53:49', '', NULL, '通知公告菜单');
+INSERT INTO `sys_menu` VALUES (108, '日志管理', 1, 9, 'log', '', '', '', 1, 0, 'M', '0', '0', '', 'log', 'admin', '2026-05-12 13:53:49', '', NULL, '日志管理菜单');
+INSERT INTO `sys_menu` VALUES (109, '在线用户', 2, 1, 'online', 'monitor/online/index', '', '', 1, 0, 'C', '0', '0', 'monitor:online:list', 'online', 'admin', '2026-05-12 13:53:49', '', NULL, '在线用户菜单');
+INSERT INTO `sys_menu` VALUES (110, '定时任务', 2, 2, 'job', 'monitor/job/index', '', '', 1, 0, 'C', '0', '0', 'monitor:job:list', 'job', 'admin', '2026-05-12 13:53:49', '', NULL, '定时任务菜单');
+INSERT INTO `sys_menu` VALUES (111, '数据监控', 2, 3, 'druid', 'monitor/druid/index', '', '', 1, 0, 'C', '0', '0', 'monitor:druid:list', 'druid', 'admin', '2026-05-12 13:53:49', '', NULL, '数据监控菜单');
+INSERT INTO `sys_menu` VALUES (112, '服务监控', 2, 4, 'server', 'monitor/server/index', '', '', 1, 0, 'C', '0', '0', 'monitor:server:list', 'server', 'admin', '2026-05-12 13:53:49', '', NULL, '服务监控菜单');
+INSERT INTO `sys_menu` VALUES (113, '缓存监控', 2, 5, 'cache', 'monitor/cache/index', '', '', 1, 0, 'C', '0', '0', 'monitor:cache:list', 'redis', 'admin', '2026-05-12 13:53:49', '', NULL, '缓存监控菜单');
+INSERT INTO `sys_menu` VALUES (114, '缓存列表', 2, 6, 'cacheList', 'monitor/cache/list', '', '', 1, 0, 'C', '0', '0', 'monitor:cache:list', 'redis-list', 'admin', '2026-05-12 13:53:49', '', NULL, '缓存列表菜单');
+INSERT INTO `sys_menu` VALUES (115, '表单构建', 3, 1, 'build', 'tool/build/index', '', '', 1, 0, 'C', '0', '0', 'tool:build:list', 'build', 'admin', '2026-05-12 13:53:49', '', NULL, '表单构建菜单');
+INSERT INTO `sys_menu` VALUES (116, '代码生成', 3, 2, 'gen', 'tool/gen/index', '', '', 1, 0, 'C', '0', '0', 'tool:gen:list', 'code', 'admin', '2026-05-12 13:53:49', '', NULL, '代码生成菜单');
+INSERT INTO `sys_menu` VALUES (117, '系统接口', 3, 3, 'swagger', 'tool/swagger/index', '', '', 1, 0, 'C', '0', '0', 'tool:swagger:list', 'swagger', 'admin', '2026-05-12 13:53:49', '', NULL, '系统接口菜单');
+INSERT INTO `sys_menu` VALUES (500, '操作日志', 108, 1, 'operlog', 'monitor/operlog/index', '', '', 1, 0, 'C', '0', '0', 'monitor:operlog:list', 'form', 'admin', '2026-05-12 13:53:49', '', NULL, '操作日志菜单');
+INSERT INTO `sys_menu` VALUES (501, '登录日志', 108, 2, 'logininfor', 'monitor/logininfor/index', '', '', 1, 0, 'C', '0', '0', 'monitor:logininfor:list', 'logininfor', 'admin', '2026-05-12 13:53:49', '', NULL, '登录日志菜单');
+INSERT INTO `sys_menu` VALUES (1000, '用户查询', 100, 1, '', '', '', '', 1, 0, 'F', '0', '0', 'system:user:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1001, '用户新增', 100, 2, '', '', '', '', 1, 0, 'F', '0', '0', 'system:user:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1002, '用户修改', 100, 3, '', '', '', '', 1, 0, 'F', '0', '0', 'system:user:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1003, '用户删除', 100, 4, '', '', '', '', 1, 0, 'F', '0', '0', 'system:user:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1004, '用户导出', 100, 5, '', '', '', '', 1, 0, 'F', '0', '0', 'system:user:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1005, '用户导入', 100, 6, '', '', '', '', 1, 0, 'F', '0', '0', 'system:user:import', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1006, '重置密码', 100, 7, '', '', '', '', 1, 0, 'F', '0', '0', 'system:user:resetPwd', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1007, '角色查询', 101, 1, '', '', '', '', 1, 0, 'F', '0', '0', 'system:role:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1008, '角色新增', 101, 2, '', '', '', '', 1, 0, 'F', '0', '0', 'system:role:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1009, '角色修改', 101, 3, '', '', '', '', 1, 0, 'F', '0', '0', 'system:role:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1010, '角色删除', 101, 4, '', '', '', '', 1, 0, 'F', '0', '0', 'system:role:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1011, '角色导出', 101, 5, '', '', '', '', 1, 0, 'F', '0', '0', 'system:role:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1012, '菜单查询', 102, 1, '', '', '', '', 1, 0, 'F', '0', '0', 'system:menu:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1013, '菜单新增', 102, 2, '', '', '', '', 1, 0, 'F', '0', '0', 'system:menu:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1014, '菜单修改', 102, 3, '', '', '', '', 1, 0, 'F', '0', '0', 'system:menu:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1015, '菜单删除', 102, 4, '', '', '', '', 1, 0, 'F', '0', '0', 'system:menu:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1016, '部门查询', 103, 1, '', '', '', '', 1, 0, 'F', '0', '0', 'system:dept:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1017, '部门新增', 103, 2, '', '', '', '', 1, 0, 'F', '0', '0', 'system:dept:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1018, '部门修改', 103, 3, '', '', '', '', 1, 0, 'F', '0', '0', 'system:dept:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1019, '部门删除', 103, 4, '', '', '', '', 1, 0, 'F', '0', '0', 'system:dept:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1020, '岗位查询', 104, 1, '', '', '', '', 1, 0, 'F', '0', '0', 'system:post:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1021, '岗位新增', 104, 2, '', '', '', '', 1, 0, 'F', '0', '0', 'system:post:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1022, '岗位修改', 104, 3, '', '', '', '', 1, 0, 'F', '0', '0', 'system:post:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1023, '岗位删除', 104, 4, '', '', '', '', 1, 0, 'F', '0', '0', 'system:post:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1024, '岗位导出', 104, 5, '', '', '', '', 1, 0, 'F', '0', '0', 'system:post:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1025, '字典查询', 105, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:dict:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1026, '字典新增', 105, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:dict:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1027, '字典修改', 105, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:dict:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1028, '字典删除', 105, 4, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:dict:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1029, '字典导出', 105, 5, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:dict:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1030, '参数查询', 106, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:config:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1031, '参数新增', 106, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:config:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1032, '参数修改', 106, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:config:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1033, '参数删除', 106, 4, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:config:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1034, '参数导出', 106, 5, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:config:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1035, '公告查询', 107, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:notice:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1036, '公告新增', 107, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:notice:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1037, '公告修改', 107, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:notice:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1038, '公告删除', 107, 4, '#', '', '', '', 1, 0, 'F', '0', '0', 'system:notice:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1039, '操作查询', 500, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1040, '操作删除', 500, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1041, '日志导出', 500, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:operlog:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1042, '登录查询', 501, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1043, '登录删除', 501, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1044, '日志导出', 501, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1045, '账户解锁', 501, 4, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:logininfor:unlock', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1046, '在线查询', 109, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1047, '批量强退', 109, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:batchLogout', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1048, '单条强退', 109, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:online:forceLogout', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1049, '任务查询', 110, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1050, '任务新增', 110, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:add', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1051, '任务修改', 110, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1052, '任务删除', 110, 4, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1053, '状态修改', 110, 5, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:changeStatus', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1054, '任务导出', 110, 6, '#', '', '', '', 1, 0, 'F', '0', '0', 'monitor:job:export', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1055, '生成查询', 116, 1, '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:query', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1056, '生成修改', 116, 2, '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:edit', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1057, '生成删除', 116, 3, '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:remove', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1058, '导入代码', 116, 4, '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1059, '预览代码', 116, 5, '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (1060, '生成代码', 116, 6, '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code', '#', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2000, '养修预约', 0, 1, 'business', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'time-range', 'admin', '2026-05-12 15:14:52', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2001, '预约信息', 2000, 1, 'appointment', 'business/appointment/index', NULL, '', 1, 0, 'C', '0', '0', '', 'time-range', 'admin', '2026-05-12 15:18:16', 'admin', '2026-05-12 15:18:45', '');
+INSERT INTO `sys_menu` VALUES (2002, '服务项', 2000, 1, 'serviceItem', 'business/serviceItem/index', NULL, '', 1, 0, 'C', '0', '0', 'business:serviceItem:list', 'monitor', 'admin', '2026-05-14 09:15:08', 'admin', '2026-05-14 09:17:04', '服务项菜单');
+INSERT INTO `sys_menu` VALUES (2003, '服务项查询', 2002, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:serviceItem:query', '#', 'admin', '2026-05-14 09:15:08', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2004, '服务项新增', 2002, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:serviceItem:add', '#', 'admin', '2026-05-14 09:15:08', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2005, '服务项修改', 2002, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:serviceItem:edit', '#', 'admin', '2026-05-14 09:15:08', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2006, '服务项删除', 2002, 4, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:serviceItem:remove', '#', 'admin', '2026-05-14 09:15:08', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2007, '服务项导出', 2002, 5, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:serviceItem:export', '#', 'admin', '2026-05-14 09:15:08', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2008, '结算单', 2000, 1, 'statement', 'business/statement/index', NULL, '', 1, 0, 'C', '0', '0', 'business:statement:list', 'tab', 'admin', '2026-05-15 09:57:16', 'admin', '2026-05-15 09:57:40', '结算单菜单');
+INSERT INTO `sys_menu` VALUES (2009, '结算单查询', 2008, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:statement:query', '#', 'admin', '2026-05-15 09:57:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2010, '结算单新增', 2008, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:statement:add', '#', 'admin', '2026-05-15 09:57:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2011, '结算单修改', 2008, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:statement:edit', '#', 'admin', '2026-05-15 09:57:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2012, '结算单删除', 2008, 4, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:statement:remove', '#', 'admin', '2026-05-15 09:57:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2013, '结算单导出', 2008, 5, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:statement:export', '#', 'admin', '2026-05-15 09:57:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2014, '流程管理', 0, 1, 'flowdefinition', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'button', 'admin', '2026-05-20 09:18:41', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2015, '流程定义明细', 2014, 1, 'bpmnInfo', 'business/bpmnInfo/index', NULL, '', 1, 0, 'C', '0', '0', 'business:bpmnInfo:list', '#', 'admin', '2026-05-20 09:26:16', '', NULL, '流程定义明细菜单');
+INSERT INTO `sys_menu` VALUES (2016, '流程定义明细查询', 2015, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:bpmnInfo:query', '#', 'admin', '2026-05-20 09:26:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2017, '流程定义明细新增', 2015, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:bpmnInfo:add', '#', 'admin', '2026-05-20 09:26:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2018, '流程定义明细修改', 2015, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:bpmnInfo:edit', '#', 'admin', '2026-05-20 09:26:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2019, '流程定义明细删除', 2015, 4, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:bpmnInfo:remove', '#', 'admin', '2026-05-20 09:26:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2020, '流程定义明细导出', 2015, 5, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:bpmnInfo:export', '#', 'admin', '2026-05-20 09:26:16', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2021, '套餐审核', 0, 1, 'audit', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'user', 'admin', '2026-05-20 16:09:02', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2022, '审核列表', 2021, 1, 'carPackageAudit', 'business/carPackageAudit/index', NULL, '', 1, 0, 'C', '0', '0', 'business:carPackageAudit:list', 'nested', 'admin', '2026-05-20 16:18:20', 'admin', '2026-05-22 08:52:29', '审核列表菜单');
+INSERT INTO `sys_menu` VALUES (2023, '审核列表查询', 2022, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:carPackageAudit:query', '#', 'admin', '2026-05-20 16:18:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2024, '审核列表新增', 2022, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:carPackageAudit:add', '#', 'admin', '2026-05-20 16:18:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2025, '审核列表修改', 2022, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:carPackageAudit:edit', '#', 'admin', '2026-05-20 16:18:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2026, '审核列表删除', 2022, 4, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:carPackageAudit:remove', '#', 'admin', '2026-05-20 16:18:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2027, '审核列表导出', 2022, 5, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:carPackageAudit:export', '#', 'admin', '2026-05-20 16:18:20', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2028, '我的代办', 2021, 2, 'todo', 'business/carPackageAudit/todo', NULL, '', 1, 0, 'C', '0', '0', NULL, 'time', 'admin', '2026-05-22 08:51:58', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2029, '我的已办', 2021, 3, 'done', 'business/carPackageAudit/done', NULL, '', 1, 0, 'C', '0', '0', NULL, 'star', 'admin', '2026-05-22 14:48:17', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2031, '试驾预约', 0, 1, 'test', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'dashboard', 'admin', '2026-05-27 10:07:02', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2032, '试驾预约信息', 2031, 1, 'driverInfo', 'business/driveInfo/index', NULL, '', 1, 0, 'C', '0', '0', NULL, '#', 'admin', '2026-05-27 10:08:42', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2033, '病假单管理', 0, 5, 'sickLeave', NULL, NULL, '', 1, 0, 'M', '0', '0', '', 'peoples', 'admin', '2026-07-26 11:39:58', '', NULL, '病假业务目录');
+INSERT INTO `sys_menu` VALUES (2034, '我的病假单', 2033, 1, 'myList', 'business/sickLeaveAudit/index', NULL, '', 1, 0, 'C', '0', '0', 'business:sickLeave:list', '#', 'admin', '2026-07-26 11:39:58', '', NULL, '我的病假单菜单');
+INSERT INTO `sys_menu` VALUES (2035, '待我审批', 2033, 2, 'todoList', 'business/sickLeaveAudit/sickLeaveTodo', NULL, '', 1, 0, 'C', '0', '0', 'business:sickLeave:audit', '#', 'admin', '2026-07-26 11:39:58', '', NULL, '待我审批菜单');
+INSERT INTO `sys_menu` VALUES (2036, '我已审批', 2033, 3, 'doneList', 'business/sickLeaveAudit/sickLeaveDone', NULL, '', 1, 0, 'C', '0', '0', 'business:sickLeave:audit', '#', 'admin', '2026-07-26 11:39:58', '', NULL, '我已审批菜单');
+INSERT INTO `sys_menu` VALUES (2037, '病假单新增', 2033, 1, '', NULL, NULL, '', 1, 0, 'F', '0', '0', 'business:sickLeave:add', '#', 'admin', '2026-07-26 11:39:58', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2038, '病假单修改', 2033, 2, '', NULL, NULL, '', 1, 0, 'F', '0', '0', 'business:sickLeave:edit', '#', 'admin', '2026-07-26 11:39:58', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2039, '病假单删除', 2033, 3, '', NULL, NULL, '', 1, 0, 'F', '0', '0', 'business:sickLeave:remove', '#', 'admin', '2026-07-26 11:39:58', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2040, '发起审核', 2033, 4, '', NULL, NULL, '', 1, 0, 'F', '0', '0', 'business:sickLeave:start', '#', 'admin', '2026-07-26 11:39:58', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2041, '病假单', 0, 5, 'leave', NULL, NULL, '', 1, 0, 'M', '0', '0', '', 'peoples', 'admin', '2026-07-28 13:04:45', '', NULL, 'Sick Leave Directory');
+INSERT INTO `sys_menu` VALUES (2042, '病假单申请', 2041, 1, 'leaveIndex', 'business/sickLeaveAudit/index', NULL, '', 1, 0, 'C', '0', '0', 'business:leave:list', 'form', 'admin', '2026-07-28 13:04:45', '', NULL, 'Sick Leave Form Menu');
+INSERT INTO `sys_menu` VALUES (2043, '病假单查询', 2042, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leave:query', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2044, '病假单新增', 2042, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leave:add', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2045, '病假单修改', 2042, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leave:edit', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2046, '病假单删除', 2042, 4, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leave:remove', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2047, '病假单提交审核', 2042, 5, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leave:startAudit', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2048, '病假单审核', 2041, 2, 'leaveAuditIndex', 'business/sickLeaveAudit/index', NULL, '', 1, 0, 'C', '0', '0', 'business:leaveAudit:list', 'log', 'admin', '2026-07-28 13:04:45', '', NULL, 'Sick Leave Audit List (My Created)');
+INSERT INTO `sys_menu` VALUES (2049, '病假单审核查询', 2048, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leaveAudit:query', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2050, '病假单审核撤销', 2048, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leaveAudit:cancel', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2051, '病假单待办', 2041, 3, 'leaveAuditTodo', 'business/sickLeaveAudit/sickLeaveTodo', NULL, '', 1, 0, 'C', '0', '0', '', 'checkbox', 'admin', '2026-07-28 13:04:45', '', NULL, 'Sick Leave Todo Menu');
+INSERT INTO `sys_menu` VALUES (2052, '病假单审批', 2048, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'business:leaveAudit:audit', '#', 'admin', '2026-07-28 13:04:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2053, '病假单已办', 2041, 4, 'leaveAuditDone', 'business/sickLeaveAudit/sickLeaveDone', NULL, '', 1, 0, 'C', '0', '0', '', 'guide', 'admin', '2026-07-28 13:04:45', '', NULL, 'Sick Leave Done Menu');
+
+-- ----------------------------
+-- Table structure for sys_notice
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_notice`;
+CREATE TABLE `sys_notice`  (
+  `notice_id` int(4) NOT NULL AUTO_INCREMENT COMMENT '公告ID',
+  `notice_title` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '公告标题',
+  `notice_type` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '公告类型（1通知 2公告）',
+  `notice_content` longblob NULL COMMENT '公告内容',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '公告状态（0正常 1关闭）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`notice_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '通知公告表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_notice
+-- ----------------------------
+INSERT INTO `sys_notice` VALUES (1, '温馨提醒：2018-07-01 若依新版本发布啦', '2', 0xE696B0E78988E69CACE58685E5AEB9, '0', 'admin', '2026-05-12 13:53:49', '', NULL, '管理员');
+INSERT INTO `sys_notice` VALUES (2, '维护通知：2018-07-01 若依系统凌晨维护', '1', 0xE7BBB4E68AA4E58685E5AEB9, '0', 'admin', '2026-05-12 13:53:49', '', NULL, '管理员');
+INSERT INTO `sys_notice` VALUES (3, '若依开源框架介绍', '1', 0x3C703E3C7370616E207374796C653D22636F6C6F723A20726762283233302C20302C2030293B223EE9A1B9E79BAEE4BB8BE7BB8D3C2F7370616E3E3C2F703E3C703E3C666F6E7420636F6C6F723D2223333333333333223E56656869636C65436F7665E5BC80E6BA90E9A1B9E79BAEE698AFE4B8BAE4BC81E4B89AE794A8E688B7E5AE9AE588B6E79A84E5908EE58FB0E8849AE6898BE69EB6E6A186E69EB6EFBC8CE4B8BAE4BC81E4B89AE68993E980A0E79A84E4B880E7AB99E5BC8FE8A7A3E586B3E696B9E6A188EFBC8CE9998DE4BD8EE4BC81E4B89AE5BC80E58F91E68890E69CACEFBC8CE68F90E58D87E5BC80E58F91E69588E78E87E38082E4B8BBE8A681E58C85E68BACE794A8E688B7E7AEA1E79086E38081E8A792E889B2E7AEA1E79086E38081E983A8E997A8E7AEA1E79086E38081E88F9CE58D95E7AEA1E79086E38081E58F82E695B0E7AEA1E79086E38081E5AD97E585B8E7AEA1E79086E380813C2F666F6E743E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE5B297E4BD8DE7AEA1E790863C2F7370616E3E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE38081E5AE9AE697B6E4BBBBE58AA13C2F7370616E3E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE380813C2F7370616E3E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE69C8DE58AA1E79B91E68EA7E38081E799BBE5BD95E697A5E5BF97E38081E6938DE4BD9CE697A5E5BF97E38081E4BBA3E7A081E7949FE68890E7AD89E58A9FE883BDE38082E585B6E4B8ADEFBC8CE8BF98E694AFE68C81E5A49AE695B0E68DAEE6BA90E38081E695B0E68DAEE69D83E99990E38081E59BBDE99985E58C96E380815265646973E7BC93E5AD98E38081446F636B6572E983A8E7BDB2E38081E6BB91E58AA8E9AA8CE8AF81E7A081E38081E7ACACE4B889E696B9E8AEA4E8AF81E799BBE5BD95E38081E58886E5B883E5BC8FE4BA8BE58AA1E380813C2F7370616E3E3C666F6E7420636F6C6F723D2223333333333333223EE58886E5B883E5BC8FE69687E4BBB6E5AD98E582A83C2F666F6E743E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE38081E58886E5BA93E58886E8A1A8E5A484E79086E7AD89E68A80E69CAFE789B9E782B9E380823C2F7370616E3E3C2F703E3C703E3C696D67207372633D2268747470733A2F2F666F727564612E67697465652E636F6D2F696D616765732F313737333933313834383334323433393033322F61346432323331335F313831353039352E706E6722207374796C653D2277696474683A20363470783B223E3C62723E3C2F703E3C703E3C7370616E207374796C653D22636F6C6F723A20726762283233302C20302C2030293B223EE5AE98E7BD91E58F8AE6BC94E7A4BA3C2F7370616E3E3C2F703E3C703E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE88BA5E4BE9DE5AE98E7BD91E59CB0E59D80EFBC9A266E6273703B3C2F7370616E3E3C6120687265663D22687474703A2F2F76656869636C65436F76652E76697022207461726765743D225F626C616E6B223E687474703A2F2F76656869636C65436F76652E7669703C2F613E3C6120687265663D22687474703A2F2F76656869636C65436F76652E76697022207461726765743D225F626C616E6B223E3C2F613E3C2F703E3C703E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE88BA5E4BE9DE69687E6A1A3E59CB0E59D80EFBC9A266E6273703B3C2F7370616E3E3C6120687265663D22687474703A2F2F646F632E76656869636C65436F76652E76697022207461726765743D225F626C616E6B223E687474703A2F2F646F632E76656869636C65436F76652E7669703C2F613E3C62723E3C2F703E3C703E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE6BC94E7A4BAE59CB0E59D80E38090E4B88DE58886E7A6BBE78988E38091EFBC9A266E6273703B3C2F7370616E3E3C6120687265663D22687474703A2F2F64656D6F2E76656869636C65436F76652E76697022207461726765743D225F626C616E6B223E687474703A2F2F64656D6F2E76656869636C65436F76652E7669703C2F613E3C2F703E3C703E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE6BC94E7A4BAE59CB0E59D80E38090E58886E7A6BBE78988E69CACE38091EFBC9A266E6273703B3C2F7370616E3E3C6120687265663D22687474703A2F2F7675652E76656869636C65436F76652E76697022207461726765743D225F626C616E6B223E687474703A2F2F7675652E76656869636C65436F76652E7669703C2F613E3C2F703E3C703E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE6BC94E7A4BAE59CB0E59D80E38090E5BEAEE69C8DE58AA1E78988E38091EFBC9A266E6273703B3C2F7370616E3E3C6120687265663D22687474703A2F2F636C6F75642E76656869636C65436F76652E76697022207461726765743D225F626C616E6B223E687474703A2F2F636C6F75642E76656869636C65436F76652E7669703C2F613E3C2F703E3C703E3C7370616E207374796C653D22636F6C6F723A207267622835312C2035312C203531293B223EE6BC94E7A4BAE59CB0E59D80E38090E7A7BBE58AA8E7ABAFE78988E38091EFBC9A266E6273703B3C2F7370616E3E3C6120687265663D22687474703A2F2F68352E76656869636C65436F76652E76697022207461726765743D225F626C616E6B223E687474703A2F2F68352E76656869636C65436F76652E7669703C2F613E3C2F703E3C703E3C6272207374796C653D22636F6C6F723A207267622834382C2034392C203531293B20666F6E742D66616D696C793A202671756F743B48656C766574696361204E6575652671756F743B2C2048656C7665746963612C20417269616C2C2073616E732D73657269663B20666F6E742D73697A653A20313270783B223E3C2F703E, '0', 'admin', '2026-05-12 13:53:49', '', NULL, '管理员');
+
+-- ----------------------------
+-- Table structure for sys_notice_read
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_notice_read`;
+CREATE TABLE `sys_notice_read`  (
+  `read_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '已读主键',
+  `notice_id` int(4) NOT NULL COMMENT '公告id',
+  `user_id` bigint(20) NOT NULL COMMENT '用户id',
+  `read_time` datetime NOT NULL COMMENT '阅读时间',
+  PRIMARY KEY (`read_id`) USING BTREE,
+  UNIQUE INDEX `uk_user_notice`(`user_id`, `notice_id`) USING BTREE COMMENT '同一用户同一公告只记录一次'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '公告已读记录表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_notice_read
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for sys_oper_log
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_oper_log`;
+CREATE TABLE `sys_oper_log`  (
+  `oper_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '日志主键',
+  `title` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '模块标题',
+  `business_type` int(2) NULL DEFAULT 0 COMMENT '业务类型（0其它 1新增 2修改 3删除）',
+  `method` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '方法名称',
+  `request_method` varchar(10) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请求方式',
+  `operator_type` int(1) NULL DEFAULT 0 COMMENT '操作类别（0其它 1后台用户 2手机端用户）',
+  `oper_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作人员',
+  `dept_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '部门名称',
+  `oper_url` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请求URL',
+  `oper_ip` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '主机地址',
+  `oper_location` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '操作地点',
+  `oper_param` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '请求参数',
+  `json_result` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '返回参数',
+  `status` int(1) NULL DEFAULT 0 COMMENT '操作状态（0正常 1异常）',
+  `error_msg` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '错误消息',
+  `oper_time` datetime NULL DEFAULT NULL COMMENT '操作时间',
+  `cost_time` bigint(20) NULL DEFAULT 0 COMMENT '消耗时间',
+  PRIMARY KEY (`oper_id`) USING BTREE,
+  INDEX `idx_sys_oper_log_bt`(`business_type`) USING BTREE,
+  INDEX `idx_sys_oper_log_s`(`status`) USING BTREE,
+  INDEX `idx_sys_oper_log_ot`(`oper_time`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 301 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '操作日志记录' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_oper_log
+-- ----------------------------
+INSERT INTO `sys_oper_log` VALUES (100, '参数管理', 2, 'cn.wolfcode.web.controller.system.SysConfigController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/config', '127.0.0.1', '内网IP', '{\"configId\":4,\"configKey\":\"sys.account.captchaEnabled\",\"configName\":\"账号自助-验证码开关\",\"configType\":\"Y\",\"configValue\":\"false\",\"createBy\":\"admin\",\"createTime\":\"2026-05-12 13:53:49\",\"params\":{},\"remark\":\"是否开启验证码功能（true开启，false关闭）\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 14:13:17', 41);
+INSERT INTO `sys_oper_log` VALUES (101, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"服务类型\",\"dictType\":\"appoint_serv_type\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:11:25', 30);
+INSERT INTO `sys_oper_log` VALUES (102, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"维修\",\"dictSort\":0,\"dictType\":\"appoint_serv_type\",\"dictValue\":\"0\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:11:37', 9);
+INSERT INTO `sys_oper_log` VALUES (103, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"保养\",\"dictSort\":1,\"dictType\":\"appoint_serv_type\",\"dictValue\":\"1\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:11:43', 18);
+INSERT INTO `sys_oper_log` VALUES (104, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"预约状态\",\"dictType\":\"appoint_serv_status\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:12:19', 14);
+INSERT INTO `sys_oper_log` VALUES (105, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"预约中\",\"dictSort\":0,\"dictType\":\"appoint_serv_status\",\"dictValue\":\"0\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:13:03', 21);
+INSERT INTO `sys_oper_log` VALUES (106, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"已到店\",\"dictSort\":1,\"dictType\":\"appoint_serv_status\",\"dictValue\":\"1\",\"listClass\":\"success\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:13:12', 22);
+INSERT INTO `sys_oper_log` VALUES (107, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"用户取消\",\"dictSort\":2,\"dictType\":\"appoint_serv_status\",\"dictValue\":\"2\",\"listClass\":\"warning\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:13:23', 12);
+INSERT INTO `sys_oper_log` VALUES (108, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"超时取消\",\"dictSort\":3,\"dictType\":\"appoint_serv_status\",\"dictValue\":\"3\",\"listClass\":\"danger\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:13:33', 23);
+INSERT INTO `sys_oper_log` VALUES (109, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"已结算\",\"dictSort\":4,\"dictType\":\"appoint_serv_status\",\"dictValue\":\"4\",\"listClass\":\"primary\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:13:48', 24);
+INSERT INTO `sys_oper_log` VALUES (110, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"已支付\",\"dictSort\":5,\"dictType\":\"appoint_serv_status\",\"dictValue\":\"5\",\"listClass\":\"info\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:13:56', 21);
+INSERT INTO `sys_oper_log` VALUES (111, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createBy\":\"admin\",\"icon\":\"time-range\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"养修预约\",\"menuType\":\"M\",\"orderNum\":1,\"params\":{},\"parentId\":0,\"path\":\"business\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:14:52', 46);
+INSERT INTO `sys_oper_log` VALUES (112, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"/business/appointment/index\",\"createBy\":\"admin\",\"icon\":\"time-range\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"预约信息\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2000,\"path\":\"appointment\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:18:16', 25);
+INSERT INTO `sys_oper_log` VALUES (113, '菜单管理', 2, 'cn.wolfcode.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"business/appointment/index\",\"createTime\":\"2026-05-12 15:18:16\",\"icon\":\"time-range\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2001,\"menuName\":\"预约信息\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2000,\"path\":\"appointment\",\"perms\":\"\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-12 15:18:45', 22);
+INSERT INTO `sys_oper_log` VALUES (114, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"是否套餐\",\"dictType\":\"item_serv_package\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:00:09', 20);
+INSERT INTO `sys_oper_log` VALUES (115, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"是\",\"dictSort\":0,\"dictType\":\"item_serv_package\",\"dictValue\":\"1\",\"listClass\":\"success\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:00:30', 20);
+INSERT INTO `sys_oper_log` VALUES (116, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"否\",\"dictSort\":0,\"dictType\":\"item_serv_package\",\"dictValue\":\"0\",\"listClass\":\"danger\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:00:44', 22);
+INSERT INTO `sys_oper_log` VALUES (117, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"服务项分类\",\"dictType\":\"item_serv_type\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:01:13', 15);
+INSERT INTO `sys_oper_log` VALUES (118, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"维修\",\"dictSort\":0,\"dictType\":\"item_serv_type\",\"dictValue\":\"0\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:01:32', 18);
+INSERT INTO `sys_oper_log` VALUES (119, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"保养\",\"dictSort\":0,\"dictType\":\"item_serv_type\",\"dictValue\":\"1\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:01:37', 24);
+INSERT INTO `sys_oper_log` VALUES (120, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"其他\",\"dictSort\":2,\"dictType\":\"item_serv_type\",\"dictValue\":\"2\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:01:44', 20);
+INSERT INTO `sys_oper_log` VALUES (121, '字典数据', 2, 'cn.wolfcode.web.controller.system.SysDictDataController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"createTime\":\"2026-05-14 09:01:37\",\"default\":false,\"dictCode\":111,\"dictLabel\":\"保养\",\"dictSort\":1,\"dictType\":\"item_serv_type\",\"dictValue\":\"1\",\"isDefault\":\"N\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:01:48', 18);
+INSERT INTO `sys_oper_log` VALUES (122, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"服务项审核状态\",\"dictType\":\"item_serv_audit_status\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:02:22', 18);
+INSERT INTO `sys_oper_log` VALUES (123, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"初始化\",\"dictSort\":0,\"dictType\":\"item_serv_audit_status\",\"dictValue\":\"0\",\"listClass\":\"info\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:02:41', 13);
+INSERT INTO `sys_oper_log` VALUES (124, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"审核中\",\"dictSort\":1,\"dictType\":\"item_serv_audit_status\",\"dictValue\":\"1\",\"listClass\":\"primary\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:02:56', 20);
+INSERT INTO `sys_oper_log` VALUES (125, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"审核通过\",\"dictSort\":2,\"dictType\":\"item_serv_audit_status\",\"dictValue\":\"2\",\"listClass\":\"success\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:03:07', 25);
+INSERT INTO `sys_oper_log` VALUES (126, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"审核拒绝\",\"dictSort\":3,\"dictType\":\"item_serv_audit_status\",\"dictValue\":\"3\",\"listClass\":\"danger\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:03:18', 19);
+INSERT INTO `sys_oper_log` VALUES (127, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"无需审核\",\"dictSort\":4,\"dictType\":\"item_serv_audit_status\",\"dictValue\":\"4\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:03:28', 21);
+INSERT INTO `sys_oper_log` VALUES (128, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"上架状态\",\"dictType\":\"item_serv_up_status\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:03:49', 12);
+INSERT INTO `sys_oper_log` VALUES (129, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"已上架\",\"dictSort\":0,\"dictType\":\"item_serv_up_status\",\"dictValue\":\"1\",\"listClass\":\"success\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:04:13', 10);
+INSERT INTO `sys_oper_log` VALUES (130, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"未上架\",\"dictSort\":1,\"dictType\":\"item_serv_up_status\",\"dictValue\":\"0\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:04:26', 11);
+INSERT INTO `sys_oper_log` VALUES (131, '字典数据', 2, 'cn.wolfcode.web.controller.system.SysDictDataController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"createTime\":\"2026-05-14 09:04:26\",\"default\":false,\"dictCode\":119,\"dictLabel\":\"未上架\",\"dictSort\":1,\"dictType\":\"item_serv_up_status\",\"dictValue\":\"0\",\"isDefault\":\"N\",\"listClass\":\"danger\",\"params\":{},\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:04:35', 16);
+INSERT INTO `sys_oper_log` VALUES (132, '代码生成', 6, 'cn.wolfcode.generator.controller.GenController.importTableSave()', 'POST', 1, 'admin', '研发部门', '/tool/gen/importTable', '127.0.0.1', '内网IP', '{\"tables\":\"bus_service_item\",\"tplWebType\":\"element-ui\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:05:14', 173);
+INSERT INTO `sys_oper_log` VALUES (133, '代码生成', 2, 'cn.wolfcode.generator.controller.GenController.editSave()', 'PUT', 1, 'admin', '研发部门', '/tool/gen', '127.0.0.1', '内网IP', '{\"businessName\":\"serviceItem\",\"className\":\"BusServiceItem\",\"columns\":[{\"capJavaField\":\"Id\",\"columnId\":1,\"columnName\":\"id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-14 09:05:14\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":true,\"insert\":false,\"isIncrement\":\"1\",\"isInsert\":\"0\",\"isPk\":\"1\",\"isRequired\":\"0\",\"javaField\":\"id\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":true,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":1,\"superColumn\":false,\"tableId\":1,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"Name\",\"columnComment\":\"服务项名称\",\"columnId\":2,\"columnName\":\"name\",\"columnType\":\"varchar(100)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-14 09:05:14\",\"dictType\":\"\",\"edit\":true,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"1\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"1\",\"isRequired\":\"1\",\"javaField\":\"name\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":true,\"queryType\":\"LIKE\",\"required\":true,\"sort\":2,\"superColumn\":false,\"tableId\":1,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"OriginalPrice\",\"columnComment\":\"服务项原价\",\"columnId\":3,\"columnName\":\"original_price\",\"columnType\":\"decimal(10,2)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-14 09:05:14\",\"dictType\":\"\",\"edit\":true,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"1\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"1\",\"javaField\":\"originalPrice\",\"javaType\":\"BigDecimal\",\"list\":true,\"params\":{},\"pk\":false,\"query\":false,\"queryType\":\"EQ\",\"required\":true,\"sort\":3,\"superColumn\":false,\"tableId\":1,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"DiscountPrice\",\"columnComment\":\"服务项折扣价\",\"columnId\":4,\"columnName\":\"discount_price\",\"columnType\":\"decimal(10,2)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-14 09:05:14\",\"dictType\":\"\",\"edit\":true,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"1\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequire', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:10:22', 122);
+INSERT INTO `sys_oper_log` VALUES (134, '代码生成', 8, 'cn.wolfcode.generator.controller.GenController.batchGenCode()', 'GET', 1, 'admin', '研发部门', '/tool/gen/batchGenCode', '127.0.0.1', '内网IP', '{\"tables\":\"bus_service_item\"}', NULL, 0, NULL, '2026-05-14 09:10:26', 743);
+INSERT INTO `sys_oper_log` VALUES (135, '菜单管理', 2, 'cn.wolfcode.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"business/serviceItem/index\",\"createTime\":\"2026-05-14 09:15:08\",\"icon\":\"monitor\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2002,\"menuName\":\"服务项\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2000,\"path\":\"serviceItem\",\"perms\":\"business:serviceItem:list\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:17:04', 45);
+INSERT INTO `sys_oper_log` VALUES (136, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":4,\"carPackage\":0,\"createTime\":\"2026-05-14 09:47:01\",\"discountPrice\":10,\"id\":1,\"info\":\"66\",\"name\":\"玻璃水\",\"originalPrice\":999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:47:02', 317);
+INSERT INTO `sys_oper_log` VALUES (137, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-14 09:47:18\",\"discountPrice\":6666,\"id\":2,\"info\":\"666\",\"name\":\"五一礼包\",\"originalPrice\":9999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:47:18', 15);
+INSERT INTO `sys_oper_log` VALUES (138, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"carPackage\":1,\"discountPrice\":1,\"info\":\"1\",\"name\":\"哈哈\",\"originalPrice\":-1,\"params\":{},\"serviceCatalog\":0} ', NULL, 1, '服务项原价不能小于0', '2026-05-14 09:47:35', 4);
+INSERT INTO `sys_oper_log` VALUES (139, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"carPackage\":1,\"discountPrice\":2,\"info\":\"1\",\"name\":\"哈哈\",\"originalPrice\":1,\"params\":{},\"serviceCatalog\":0} ', NULL, 1, '折扣价需要大于0且小于等于原价', '2026-05-14 09:47:40', 2);
+INSERT INTO `sys_oper_log` VALUES (140, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"carPackage\":1,\"discountPrice\":-10,\"info\":\"1\",\"name\":\"哈哈\",\"originalPrice\":1,\"params\":{},\"serviceCatalog\":0} ', NULL, 1, '折扣价需要大于0且小于等于原价', '2026-05-14 09:47:45', 2);
+INSERT INTO `sys_oper_log` VALUES (141, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-14 09:48:00\",\"discountPrice\":3,\"id\":3,\"info\":\"33\",\"name\":\"333\",\"originalPrice\":3,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 09:48:00', 13);
+INSERT INTO `sys_oper_log` VALUES (142, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":4,\"carPackage\":0,\"createTime\":\"2026-05-14 10:23:26\",\"discountPrice\":66,\"id\":10,\"info\":\"单品测试\",\"name\":\"test单品\",\"originalPrice\":99,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 10:23:26', 19);
+INSERT INTO `sys_oper_log` VALUES (143, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-14 10:23:42\",\"discountPrice\":6666,\"id\":11,\"info\":\"套餐测试\",\"name\":\"test套餐\",\"originalPrice\":9999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 10:23:42', 14);
+INSERT INTO `sys_oper_log` VALUES (144, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":4,\"carPackage\":0,\"createTime\":\"2026-05-14 10:23:27\",\"discountPrice\":66,\"id\":10,\"info\":\"单品测试\",\"name\":\"test单品1\",\"originalPrice\":99,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 10:42:52', 39);
+INSERT INTO `sys_oper_log` VALUES (145, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":0,\"createTime\":\"2026-05-14 10:23:27\",\"discountPrice\":66,\"id\":10,\"info\":\"单品测试\",\"name\":\"test单品12\",\"originalPrice\":99,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', NULL, 1, '下架状态且非套餐，状态必须是无需审核！非法参数！', '2026-05-14 10:43:20', 10);
+INSERT INTO `sys_oper_log` VALUES (146, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":4,\"carPackage\":0,\"createTime\":\"2026-05-14 10:23:27\",\"discountPrice\":66,\"id\":10,\"info\":\"单品测试\",\"name\":\"test单品12\",\"originalPrice\":99,\"params\":{},\"saleStatus\":1,\"serviceCatalog\":2} ', NULL, 1, '上架状态禁止修改', '2026-05-14 10:43:41', 4);
+INSERT INTO `sys_oper_log` VALUES (147, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-14 10:23:43\",\"discountPrice\":6666,\"id\":11,\"info\":\"套餐测试\",\"name\":\"test套餐1\",\"originalPrice\":9999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 10:44:01', 10);
+INSERT INTO `sys_oper_log` VALUES (148, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":1,\"carPackage\":1,\"createTime\":\"2026-05-14 10:23:43\",\"discountPrice\":6666,\"id\":11,\"info\":\"套餐测试\",\"name\":\"test套餐13\",\"originalPrice\":9999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', NULL, 1, '审核中的套餐禁止修改', '2026-05-14 10:44:27', 4);
+INSERT INTO `sys_oper_log` VALUES (149, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-14 10:23:43\",\"discountPrice\":6666,\"id\":11,\"info\":\"套餐测试\",\"name\":\"test套餐12\",\"originalPrice\":9999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 10:44:38', 12);
+INSERT INTO `sys_oper_log` VALUES (150, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-14 10:23:43\",\"discountPrice\":6666,\"id\":11,\"info\":\"套餐测试\",\"name\":\"test套餐123\",\"originalPrice\":9999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 10:44:54', 14);
+INSERT INTO `sys_oper_log` VALUES (151, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":4,\"carPackage\":1,\"createTime\":\"2026-05-14 10:23:43\",\"discountPrice\":6666,\"id\":11,\"info\":\"套餐测试\",\"name\":\"test套餐1234\",\"originalPrice\":9999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":2} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-14 10:45:05', 8);
+INSERT INTO `sys_oper_log` VALUES (152, '服务项', 3, 'cn.wolfcode.business.controller.BusServiceItemController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/serviceItem/10', '127.0.0.1', '内网IP', '10 ', NULL, 1, '上架商品禁止删除', '2026-05-14 14:27:27', 49);
+INSERT INTO `sys_oper_log` VALUES (153, '服务项', 2, 'cn.wolfcode.business.controller.BusServiceItemController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":4,\"carPackage\":0,\"createTime\":\"2021-05-14 10:09:36\",\"discountPrice\":72,\"id\":1,\"info\":\"每小时人工费\",\"name\":\"人工费(小时)123131\",\"originalPrice\":90,\"params\":{},\"saleStatus\":1,\"serviceCatalog\":2} ', NULL, 1, '上架状态禁止修改', '2026-05-14 14:37:13', 40);
+INSERT INTO `sys_oper_log` VALUES (154, '代码生成', 6, 'cn.wolfcode.generator.controller.GenController.importTableSave()', 'POST', 1, 'admin', '研发部门', '/tool/gen/importTable', '127.0.0.1', '内网IP', '{\"tables\":\"bus_statement\",\"tplWebType\":\"element-ui\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:46:22', 161);
+INSERT INTO `sys_oper_log` VALUES (155, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"结算状态\",\"dictType\":\"statement_status\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:49:30', 36);
+INSERT INTO `sys_oper_log` VALUES (156, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"消费中\",\"dictSort\":0,\"dictType\":\"statement_status\",\"dictValue\":\"0\",\"listClass\":\"primary\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:49:43', 18);
+INSERT INTO `sys_oper_log` VALUES (157, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"已支付\",\"dictSort\":1,\"dictType\":\"statement_status\",\"dictValue\":\"1\",\"listClass\":\"danger\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:49:50', 17);
+INSERT INTO `sys_oper_log` VALUES (158, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"结算单中的客户状态\",\"dictType\":\"statement_is_delete\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:50:28', 16);
+INSERT INTO `sys_oper_log` VALUES (159, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"有效用户\",\"dictSort\":0,\"dictType\":\"statement_is_delete\",\"dictValue\":\"0\",\"listClass\":\"primary\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:50:43', 13);
+INSERT INTO `sys_oper_log` VALUES (160, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"无效用户\",\"dictSort\":1,\"dictType\":\"statement_is_delete\",\"dictValue\":\"1\",\"listClass\":\"danger\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:50:50', 19);
+INSERT INTO `sys_oper_log` VALUES (161, '代码生成', 2, 'cn.wolfcode.generator.controller.GenController.editSave()', 'PUT', 1, 'admin', '研发部门', '/tool/gen', '127.0.0.1', '内网IP', '{\"businessName\":\"statement\",\"className\":\"BusStatement\",\"columns\":[{\"capJavaField\":\"Id\",\"columnId\":11,\"columnName\":\"id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-15 09:46:22\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":true,\"insert\":false,\"isIncrement\":\"1\",\"isInsert\":\"0\",\"isPk\":\"1\",\"isRequired\":\"0\",\"javaField\":\"id\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":true,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":1,\"superColumn\":false,\"tableId\":2,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"CustomerName\",\"columnComment\":\"客户姓名\",\"columnId\":12,\"columnName\":\"customer_name\",\"columnType\":\"varchar(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-15 09:46:22\",\"dictType\":\"\",\"edit\":true,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"1\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"1\",\"javaField\":\"customerName\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":false,\"queryType\":\"LIKE\",\"required\":true,\"sort\":2,\"superColumn\":false,\"tableId\":2,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"CustomerPhone\",\"columnComment\":\"客户联系方式\",\"columnId\":13,\"columnName\":\"customer_phone\",\"columnType\":\"varchar(11)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-15 09:46:22\",\"dictType\":\"\",\"edit\":true,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"1\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"1\",\"javaField\":\"customerPhone\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":false,\"queryType\":\"EQ\",\"required\":true,\"sort\":3,\"superColumn\":false,\"tableId\":2,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"ActualArrivalTime\",\"columnComment\":\"实际到店时间\",\"columnId\":14,\"columnName\":\"actual_arrival_time\",\"columnType\":\"datetime\",\"createBy\":\"admin\",\"createTime\":\"2026-05-15 09:46:22\",\"dictType\":\"\",\"edit\":true,\"htmlType\":\"datetime\",\"increment\":false,\"insert\":true,\"isEdit\":\"1\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:53:34', 121);
+INSERT INTO `sys_oper_log` VALUES (162, '代码生成', 8, 'cn.wolfcode.generator.controller.GenController.batchGenCode()', 'GET', 1, 'admin', '研发部门', '/tool/gen/batchGenCode', '127.0.0.1', '内网IP', '{\"tables\":\"bus_statement\"}', NULL, 0, NULL, '2026-05-15 09:53:46', 723);
+INSERT INTO `sys_oper_log` VALUES (163, '菜单管理', 2, 'cn.wolfcode.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"business/statement/index\",\"createTime\":\"2026-05-15 09:57:16\",\"icon\":\"tab\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2008,\"menuName\":\"结算单\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2000,\"path\":\"statement\",\"perms\":\"business:statement:list\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 09:57:40', 48);
+INSERT INTO `sys_oper_log` VALUES (164, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-15 10:41:57\",\"customerName\":\"张三\",\"customerPhone\":\"13966663333\",\"id\":1,\"info\":\"我是备注。\",\"isDelete\":0,\"licensePlate\":\"辽A12345\",\"params\":{},\"serviceType\":0,\"status\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 10:41:58', 430);
+INSERT INTO `sys_oper_log` VALUES (165, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-15 10:42:51\",\"customerName\":\"李四\",\"customerPhone\":\"13988885555\",\"id\":2,\"info\":\"111\",\"isDelete\":0,\"licensePlate\":\"辽B12345\",\"params\":{},\"serviceType\":0,\"status\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 10:42:51', 13);
+INSERT INTO `sys_oper_log` VALUES (166, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-15 10:45:05\",\"customerName\":\"王五\",\"customerPhone\":\"13966663333\",\"id\":3,\"info\":\"222\",\"isDelete\":0,\"licensePlate\":\"辽A12345\",\"params\":{},\"serviceType\":0,\"status\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 10:45:06', 36471);
+INSERT INTO `sys_oper_log` VALUES (167, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15 11:47:41\",\"carSeries\":\"宝马\",\"customerName\":\"张三\",\"customerPhone\":\"13966663333\",\"info\":\"我是备注\",\"licensePlate\":\"辽B65487\",\"params\":{},\"serviceType\":0} ', NULL, 1, '到店时间异常', '2026-05-15 10:48:00', 32);
+INSERT INTO `sys_oper_log` VALUES (168, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15 10:48:09\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-15 10:48:09\",\"customerName\":\"张三\",\"customerPhone\":\"13966663333\",\"id\":1,\"info\":\"我是备注\",\"isDelete\":0,\"licensePlate\":\"辽B65487\",\"params\":{},\"serviceType\":0,\"status\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 10:48:09', 31);
+INSERT INTO `sys_oper_log` VALUES (169, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-14 10:50:52\",\"carSeries\":\"奔驰\",\"createTime\":\"2026-05-15 10:51:10\",\"customerName\":\"李四\",\"customerPhone\":\"13988884444\",\"id\":2,\"info\":\"我是备注\",\"isDelete\":0,\"licensePlate\":\"辽C12345\",\"params\":{},\"serviceType\":0,\"status\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 10:51:10', 17);
+INSERT INTO `sys_oper_log` VALUES (170, '结算单', 2, 'cn.wolfcode.business.controller.BusStatementController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15 10:48:09\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-15 10:48:10\",\"customerName\":\"张三1\",\"customerPhone\":\"13966663333\",\"discountAmount\":0,\"id\":1,\"info\":\"我是备注\",\"isDelete\":0,\"licensePlate\":\"辽B65487\",\"params\":{},\"serviceType\":0,\"status\":0,\"totalAmount\":0,\"totalQuantity\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 11:52:43', 48);
+INSERT INTO `sys_oper_log` VALUES (171, '结算单', 2, 'cn.wolfcode.business.controller.BusStatementController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15 10:48:09\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-15 10:48:10\",\"customerName\":\"张三12\",\"customerPhone\":\"13966663333\",\"discountAmount\":0,\"id\":1,\"info\":\"我是备注\",\"isDelete\":1,\"licensePlate\":\"辽B65487\",\"params\":{},\"serviceType\":0,\"status\":0,\"totalAmount\":0,\"totalQuantity\":0} ', NULL, 1, '无效用户禁止修改', '2026-05-15 11:53:00', 8);
+INSERT INTO `sys_oper_log` VALUES (172, '结算单', 2, 'cn.wolfcode.business.controller.BusStatementController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-14 10:50:52\",\"carSeries\":\"奔驰\",\"createTime\":\"2026-05-15 10:51:11\",\"customerName\":\"李四3\",\"customerPhone\":\"13988884444\",\"discountAmount\":0,\"id\":2,\"info\":\"我是备注\",\"isDelete\":0,\"licensePlate\":\"辽C12345\",\"params\":{},\"serviceType\":0,\"status\":1,\"totalAmount\":0,\"totalQuantity\":0} ', NULL, 1, '已支付的结算单禁止修改', '2026-05-15 11:53:04', 9);
+INSERT INTO `sys_oper_log` VALUES (173, '结算单', 3, 'cn.wolfcode.business.controller.BusStatementController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/statement/2', '127.0.0.1', '内网IP', '2 ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 14:33:14', 19);
+INSERT INTO `sys_oper_log` VALUES (174, '结算单', 3, 'cn.wolfcode.business.controller.BusStatementController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/statement/2', '127.0.0.1', '内网IP', '2 ', NULL, 1, '无效用户禁止重复删除', '2026-05-15 14:33:22', 7);
+INSERT INTO `sys_oper_log` VALUES (175, '结算单', 2, 'cn.wolfcode.business.controller.BusStatementController.edit()', 'PUT', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15 10:48:09\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-15 10:48:10\",\"customerName\":\"张三\",\"customerPhone\":\"13966663333\",\"discountAmount\":0,\"id\":1,\"info\":\"我是备注\",\"isDelete\":0,\"licensePlate\":\"辽B65487\",\"params\":{},\"serviceType\":0,\"status\":0,\"totalAmount\":0,\"totalQuantity\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 14:39:57', 27);
+INSERT INTO `sys_oper_log` VALUES (176, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-15 14:40:07\",\"carSeries\":\"奥迪\",\"createTime\":\"2026-05-15 14:40:29\",\"customerName\":\"赵六\",\"customerPhone\":\"13966665555\",\"id\":3,\"info\":\"我是备注\",\"isDelete\":0,\"licensePlate\":\"辽D12345\",\"params\":{},\"serviceType\":0,\"status\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-15 14:40:29', 9);
+INSERT INTO `sys_oper_log` VALUES (177, '代码生成', 6, 'cn.wolfcode.generator.controller.GenController.importTableSave()', 'POST', 1, 'admin', '研发部门', '/tool/gen/importTable', '127.0.0.1', '内网IP', '{\"tables\":\"bus_statement_item\",\"tplWebType\":\"element-ui\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-18 10:53:49', 75);
+INSERT INTO `sys_oper_log` VALUES (178, '代码生成', 2, 'cn.wolfcode.generator.controller.GenController.editSave()', 'PUT', 1, 'admin', '研发部门', '/tool/gen', '127.0.0.1', '内网IP', '{\"businessName\":\"serviceItem\",\"className\":\"BusStatementItem\",\"columns\":[{\"capJavaField\":\"Id\",\"columnId\":28,\"columnName\":\"id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-18 10:53:48\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":true,\"insert\":false,\"isIncrement\":\"1\",\"isInsert\":\"0\",\"isPk\":\"1\",\"isRequired\":\"0\",\"javaField\":\"id\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":true,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":1,\"superColumn\":false,\"tableId\":3,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"StatementId\",\"columnComment\":\"结算单ID\",\"columnId\":29,\"columnName\":\"statement_id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-18 10:53:48\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"0\",\"isPk\":\"0\",\"isQuery\":\"1\",\"isRequired\":\"0\",\"javaField\":\"statementId\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":false,\"query\":true,\"queryType\":\"EQ\",\"required\":false,\"sort\":2,\"superColumn\":false,\"tableId\":3,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"ItemId\",\"columnComment\":\"服务项明细ID\",\"columnId\":30,\"columnName\":\"item_id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-18 10:53:48\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"0\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"0\",\"javaField\":\"itemId\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":false,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":3,\"superColumn\":false,\"tableId\":3,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"ItemName\",\"columnComment\":\"服务项明细名称\",\"columnId\":31,\"columnName\":\"item_name\",\"columnType\":\"varchar(255)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-18 10:53:48\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"0\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"0\"', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-18 10:55:48', 62);
+INSERT INTO `sys_oper_log` VALUES (179, '代码生成', 8, 'cn.wolfcode.generator.controller.GenController.batchGenCode()', 'GET', 1, 'admin', '研发部门', '/tool/gen/batchGenCode', '127.0.0.1', '内网IP', '{\"tables\":\"bus_statement_item\"}', NULL, 0, NULL, '2026-05-18 10:55:53', 279);
+INSERT INTO `sys_oper_log` VALUES (180, '结算单', 1, 'cn.wolfcode.business.controller.BusStatementController.add()', 'POST', 1, 'admin', '研发部门', '/business/statement', '127.0.0.1', '内网IP', '{\"actualArrivalTime\":\"2026-05-19 14:29:29\",\"carSeries\":\"宝马\",\"createTime\":\"2026-05-19 14:29:44\",\"customerName\":\"田七\",\"customerPhone\":\"13622225555\",\"id\":4,\"info\":\"我是备注\",\"isDelete\":0,\"licensePlate\":\"辽A12345\",\"params\":{},\"serviceType\":0,\"status\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-19 14:29:44', 39);
+INSERT INTO `sys_oper_log` VALUES (181, '结算单', 3, 'cn.wolfcode.business.controller.BusStatementController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/statement/6', '127.0.0.1', '内网IP', '6 ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-19 15:26:41', 26);
+INSERT INTO `sys_oper_log` VALUES (182, '结算单', 3, 'cn.wolfcode.business.controller.BusStatementController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/statement/6', '127.0.0.1', '内网IP', '6 ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-19 16:06:22', 34);
+INSERT INTO `sys_oper_log` VALUES (183, '结算单', 3, 'cn.wolfcode.business.controller.BusStatementController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/statement/6', '127.0.0.1', '内网IP', '6 ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-19 16:09:46', 30);
+INSERT INTO `sys_oper_log` VALUES (184, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"流程类型\",\"dictType\":\"flow_bpmn_type\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:17:15', 21);
+INSERT INTO `sys_oper_log` VALUES (185, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"服务套餐\",\"dictSort\":0,\"dictType\":\"flow_bpmn_type\",\"dictValue\":\"0\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:17:35', 9);
+INSERT INTO `sys_oper_log` VALUES (186, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"事假\",\"dictSort\":1,\"dictType\":\"flow_bpmn_type\",\"dictValue\":\"1\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:17:40', 16);
+INSERT INTO `sys_oper_log` VALUES (187, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"2\",\"dictSort\":2,\"dictType\":\"flow_bpmn_type\",\"dictValue\":\"病假\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:17:45', 15);
+INSERT INTO `sys_oper_log` VALUES (188, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createBy\":\"admin\",\"icon\":\"button\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"流程管理\",\"menuType\":\"M\",\"orderNum\":1,\"params\":{},\"parentId\":0,\"path\":\"flowdefinition\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:18:41', 36);
+INSERT INTO `sys_oper_log` VALUES (189, '代码生成', 6, 'cn.wolfcode.generator.controller.GenController.importTableSave()', 'POST', 1, 'admin', '研发部门', '/tool/gen/importTable', '127.0.0.1', '内网IP', '{\"tables\":\"bus_bpmn_info\",\"tplWebType\":\"element-ui\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:19:35', 83);
+INSERT INTO `sys_oper_log` VALUES (190, '代码生成', 2, 'cn.wolfcode.generator.controller.GenController.editSave()', 'PUT', 1, 'admin', '研发部门', '/tool/gen', '127.0.0.1', '内网IP', '{\"businessName\":\"bpmnInfo\",\"className\":\"BusBpmnInfo\",\"columns\":[{\"capJavaField\":\"Id\",\"columnComment\":\"主键\",\"columnId\":34,\"columnName\":\"id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 09:19:35\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":true,\"insert\":false,\"isIncrement\":\"1\",\"isInsert\":\"0\",\"isPk\":\"1\",\"isRequired\":\"0\",\"javaField\":\"id\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":true,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":1,\"superColumn\":false,\"tableId\":4,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"BpmnLabel\",\"columnComment\":\"流程名称\",\"columnId\":35,\"columnName\":\"bpmn_label\",\"columnType\":\"varchar(255)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 09:19:35\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"0\",\"javaField\":\"bpmnLabel\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":2,\"superColumn\":false,\"tableId\":4,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"BpmnType\",\"columnComment\":\"流程类型\",\"columnId\":36,\"columnName\":\"bpmn_type\",\"columnType\":\"int(11)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 09:19:35\",\"dictType\":\"flow_bpmn_type\",\"edit\":false,\"htmlType\":\"select\",\"increment\":false,\"insert\":true,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"1\",\"isRequired\":\"1\",\"javaField\":\"bpmnType\",\"javaType\":\"Integer\",\"list\":true,\"params\":{},\"pk\":false,\"query\":true,\"queryType\":\"EQ\",\"required\":true,\"sort\":3,\"superColumn\":false,\"tableId\":4,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"ProcessDefinitionKey\",\"columnComment\":\"activity流程定义生成的key\",\"columnId\":37,\"columnName\":\"process_definition_key\",\"columnType\":\"varchar(255)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 09:19:35\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:22:22', 80);
+INSERT INTO `sys_oper_log` VALUES (191, '代码生成', 8, 'cn.wolfcode.generator.controller.GenController.batchGenCode()', 'GET', 1, 'admin', '研发部门', '/tool/gen/batchGenCode', '127.0.0.1', '内网IP', '{\"tables\":\"bus_bpmn_info\"}', NULL, 0, NULL, '2026-05-20 09:22:31', 503);
+INSERT INTO `sys_oper_log` VALUES (192, '字典数据', 2, 'cn.wolfcode.web.controller.system.SysDictDataController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"createTime\":\"2026-05-20 09:17:45\",\"default\":false,\"dictCode\":126,\"dictLabel\":\"病假\",\"dictSort\":2,\"dictType\":\"flow_bpmn_type\",\"dictValue\":\"2\",\"isDefault\":\"N\",\"listClass\":\"default\",\"params\":{},\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 09:55:52', 29);
+INSERT INTO `sys_oper_log` VALUES (193, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createBy\":\"admin\",\"icon\":\"user\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"套餐审核\",\"menuType\":\"M\",\"orderNum\":1,\"params\":{},\"parentId\":0,\"path\":\"audit\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:09:02', 279);
+INSERT INTO `sys_oper_log` VALUES (194, '代码生成', 6, 'cn.wolfcode.generator.controller.GenController.importTableSave()', 'POST', 1, 'admin', '研发部门', '/tool/gen/importTable', '127.0.0.1', '内网IP', '{\"tables\":\"bus_car_package_audit\",\"tplWebType\":\"element-ui\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:09:25', 93);
+INSERT INTO `sys_oper_log` VALUES (195, '代码生成', 2, 'cn.wolfcode.generator.controller.GenController.editSave()', 'PUT', 1, 'admin', '研发部门', '/tool/gen', '127.0.0.1', '内网IP', '{\"businessName\":\"carPackageAudit\",\"className\":\"BusCarPackageAudit\",\"columns\":[{\"capJavaField\":\"Id\",\"columnComment\":\"主键\",\"columnId\":41,\"columnName\":\"id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09:24\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":true,\"insert\":false,\"isIncrement\":\"1\",\"isInsert\":\"0\",\"isPk\":\"1\",\"isRequired\":\"0\",\"javaField\":\"id\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":true,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":1,\"superColumn\":false,\"tableId\":5,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"ServiceItemId\",\"columnComment\":\"服务单项id\",\"columnId\":42,\"columnName\":\"service_item_id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09:24\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"0\",\"isPk\":\"0\",\"isQuery\":\"1\",\"isRequired\":\"0\",\"javaField\":\"serviceItemId\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":false,\"query\":true,\"queryType\":\"EQ\",\"required\":false,\"sort\":2,\"superColumn\":false,\"tableId\":5,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"ServiceItemName\",\"columnComment\":\"服务项名称\",\"columnId\":43,\"columnName\":\"service_item_name\",\"columnType\":\"varchar(100)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09:24\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"1\",\"isRequired\":\"0\",\"javaField\":\"serviceItemName\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":true,\"queryType\":\"LIKE\",\"required\":false,\"sort\":3,\"superColumn\":false,\"tableId\":5,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"ServiceItemInfo\",\"columnComment\":\"服务单项备注\",\"columnId\":44,\"columnName\":\"service_item_info\",\"columnType\":\"varchar(255)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09:24\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncre', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:13:02', 128);
+INSERT INTO `sys_oper_log` VALUES (196, '字典类型', 1, 'cn.wolfcode.web.controller.system.SysDictTypeController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/type', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"dictName\":\"套餐审核状态\",\"dictType\":\"pck_audit_status\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:13:33', 24);
+INSERT INTO `sys_oper_log` VALUES (197, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"审核中\",\"dictSort\":0,\"dictType\":\"pck_audit_status\",\"dictValue\":\"0\",\"listClass\":\"info\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:13:55', 15);
+INSERT INTO `sys_oper_log` VALUES (198, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"审核拒绝\",\"dictSort\":1,\"dictType\":\"pck_audit_status\",\"dictValue\":\"1\",\"listClass\":\"danger\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:14:07', 13);
+INSERT INTO `sys_oper_log` VALUES (199, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"审核通过\",\"dictSort\":2,\"dictType\":\"pck_audit_status\",\"dictValue\":\"2\",\"listClass\":\"success\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:14:17', 19);
+INSERT INTO `sys_oper_log` VALUES (200, '字典数据', 1, 'cn.wolfcode.web.controller.system.SysDictDataController.add()', 'POST', 1, 'admin', '研发部门', '/system/dict/data', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"default\":false,\"dictLabel\":\"审核撤销\",\"dictSort\":3,\"dictType\":\"pck_audit_status\",\"dictValue\":\"3\",\"listClass\":\"warning\",\"params\":{},\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:14:26', 10);
+INSERT INTO `sys_oper_log` VALUES (201, '代码生成', 2, 'cn.wolfcode.generator.controller.GenController.editSave()', 'PUT', 1, 'admin', '研发部门', '/tool/gen', '127.0.0.1', '内网IP', '{\"businessName\":\"carPackageAudit\",\"className\":\"BusCarPackageAudit\",\"columns\":[{\"capJavaField\":\"Id\",\"columnComment\":\"主键\",\"columnId\":41,\"columnName\":\"id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09:24\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":true,\"insert\":false,\"isIncrement\":\"1\",\"isInsert\":\"0\",\"isPk\":\"1\",\"isRequired\":\"0\",\"javaField\":\"id\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":true,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":1,\"superColumn\":false,\"tableId\":5,\"updateBy\":\"\",\"updateTime\":\"2026-05-20 16:13:02\",\"usableColumn\":false},{\"capJavaField\":\"ServiceItemId\",\"columnComment\":\"服务单项id\",\"columnId\":42,\"columnName\":\"service_item_id\",\"columnType\":\"bigint(20)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09:24\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"0\",\"isPk\":\"0\",\"isQuery\":\"1\",\"isRequired\":\"0\",\"javaField\":\"serviceItemId\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":false,\"query\":true,\"queryType\":\"EQ\",\"required\":false,\"sort\":2,\"superColumn\":false,\"tableId\":5,\"updateBy\":\"\",\"updateTime\":\"2026-05-20 16:13:02\",\"usableColumn\":false},{\"capJavaField\":\"ServiceItemName\",\"columnComment\":\"服务项名称\",\"columnId\":43,\"columnName\":\"service_item_name\",\"columnType\":\"varchar(100)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09:24\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":false,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"0\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"1\",\"isRequired\":\"0\",\"javaField\":\"serviceItemName\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":true,\"queryType\":\"LIKE\",\"required\":false,\"sort\":3,\"superColumn\":false,\"tableId\":5,\"updateBy\":\"\",\"updateTime\":\"2026-05-20 16:13:02\",\"usableColumn\":false},{\"capJavaField\":\"ServiceItemInfo\",\"columnComment\":\"服务单项备注\",\"columnId\":44,\"columnName\":\"service_item_info\",\"columnType\":\"varchar(255)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:09', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:14:55', 42);
+INSERT INTO `sys_oper_log` VALUES (202, '代码生成', 8, 'cn.wolfcode.generator.controller.GenController.batchGenCode()', 'GET', 1, 'admin', '研发部门', '/tool/gen/batchGenCode', '127.0.0.1', '内网IP', '{\"tables\":\"bus_car_package_audit\"}', NULL, 0, NULL, '2026-05-20 16:15:01', 573);
+INSERT INTO `sys_oper_log` VALUES (203, '角色管理', 1, 'cn.wolfcode.web.controller.system.SysRoleController.add()', 'POST', 1, 'admin', '研发部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createBy\":\"admin\",\"deptCheckStrictly\":true,\"deptIds\":[],\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[1,104,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,1020,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027],\"params\":{},\"roleId\":3,\"roleKey\":\"shopOwner\",\"roleName\":\"店长\",\"roleSort\":3,\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:44:17', 654);
+INSERT INTO `sys_oper_log` VALUES (204, '角色管理', 1, 'cn.wolfcode.web.controller.system.SysRoleController.add()', 'POST', 1, 'admin', '研发部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createBy\":\"admin\",\"deptCheckStrictly\":true,\"deptIds\":[],\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[1,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,102,1012,1013,1014,1015,103,1016,1017,1018,1019,104,1020,1021,1022,1023,1024,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034,107,1035,1036,1037,1038,108,500,1039,1040,1041,501,1042,1043,1044,1045,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2,109,1046,1047,1048,110,1049,1050,1051,1052,1053,1054,111,112,113,114,3,115,116,1055,1056,1057,1058,1059,1060,117,4],\"params\":{},\"roleId\":4,\"roleKey\":\"finance\",\"roleName\":\"财务\",\"roleSort\":4,\"status\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:44:36', 40);
+INSERT INTO `sys_oper_log` VALUES (205, '角色管理', 2, 'cn.wolfcode.web.controller.system.SysRoleController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createTime\":\"2026-05-20 16:44:36\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":true,\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[1,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,102,1012,1013,1014,1015,103,1016,1017,1018,1019,104,1020,1021,1022,1023,1024,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034,107,1035,1036,1037,1038,108,500,1039,1040,1041,501,1042,1043,1044,1045,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2,109,1046,1047,1048,110,1049,1050,1051,1052,1053,1054,111,112,113,114],\"params\":{},\"roleId\":4,\"roleKey\":\"finance\",\"roleName\":\"财务\",\"roleSort\":4,\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:44:48', 44);
+INSERT INTO `sys_oper_log` VALUES (206, '用户管理', 1, 'cn.wolfcode.web.controller.system.SysUserController.add()', 'POST', 1, 'admin', '研发部门', '/system/user', '127.0.0.1', '内网IP', '{\"admin\":false,\"createBy\":\"admin\",\"deptId\":104,\"nickName\":\"小明\",\"params\":{},\"phonenumber\":\"13699996666\",\"postIds\":[],\"roleIds\":[3],\"sex\":\"1\",\"status\":\"0\",\"userId\":3,\"userName\":\"xm\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:45:40', 208);
+INSERT INTO `sys_oper_log` VALUES (207, '用户管理', 1, 'cn.wolfcode.web.controller.system.SysUserController.add()', 'POST', 1, 'admin', '研发部门', '/system/user', '127.0.0.1', '内网IP', '{\"admin\":false,\"createBy\":\"admin\",\"nickName\":\"小李\",\"params\":{},\"postIds\":[],\"roleIds\":[3],\"sex\":\"1\",\"status\":\"0\",\"userId\":4,\"userName\":\"xl\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:46:07', 198);
+INSERT INTO `sys_oper_log` VALUES (208, '用户管理', 1, 'cn.wolfcode.web.controller.system.SysUserController.add()', 'POST', 1, 'admin', '研发部门', '/system/user', '127.0.0.1', '内网IP', '{\"admin\":false,\"createBy\":\"admin\",\"nickName\":\"张飞\",\"params\":{},\"postIds\":[],\"roleIds\":[4],\"sex\":\"1\",\"status\":\"0\",\"userId\":5,\"userName\":\"zf\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:46:20', 220);
+INSERT INTO `sys_oper_log` VALUES (209, '用户管理', 1, 'cn.wolfcode.web.controller.system.SysUserController.add()', 'POST', 1, 'admin', '研发部门', '/system/user', '127.0.0.1', '内网IP', '{\"admin\":false,\"createBy\":\"admin\",\"nickName\":\"李逵\",\"params\":{},\"postIds\":[],\"roleIds\":[4],\"sex\":\"1\",\"status\":\"0\",\"userId\":6,\"userName\":\"lk\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:46:41', 175);
+INSERT INTO `sys_oper_log` VALUES (210, '参数管理', 1, 'cn.wolfcode.web.controller.system.SysConfigController.add()', 'POST', 1, 'admin', '研发部门', '/system/config', '127.0.0.1', '内网IP', '{\"configKey\":\"discountPriceLimit\",\"configName\":\"审批阈值\",\"configType\":\"Y\",\"configValue\":\"3000\",\"createBy\":\"admin\",\"params\":{}} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:49:43', 20);
+INSERT INTO `sys_oper_log` VALUES (211, '参数管理', 2, 'cn.wolfcode.web.controller.system.SysConfigController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/config', '127.0.0.1', '内网IP', '{\"configId\":9,\"configKey\":\"discountPriceLimit\",\"configName\":\"套餐审批-审批阈值\",\"configType\":\"Y\",\"configValue\":\"3000\",\"createBy\":\"admin\",\"createTime\":\"2026-05-20 16:49:43\",\"params\":{},\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-20 16:49:55', 16);
+INSERT INTO `sys_oper_log` VALUES (212, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-21 09:52:38\",\"discountPrice\":2666,\"id\":12,\"info\":\"我是备注\",\"name\":\"test小于3000\",\"originalPrice\":2999,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":1} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-21 09:52:39', 409);
+INSERT INTO `sys_oper_log` VALUES (213, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"business/carPackageAudit/todo\",\"createBy\":\"admin\",\"icon\":\"time\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"我的代办\",\"menuType\":\"C\",\"orderNum\":2,\"params\":{},\"parentId\":2021,\"path\":\"todo\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 08:51:58', 34);
+INSERT INTO `sys_oper_log` VALUES (214, '菜单管理', 2, 'cn.wolfcode.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"business/carPackageAudit/index\",\"createTime\":\"2026-05-20 16:18:20\",\"icon\":\"nested\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2022,\"menuName\":\"审核列表\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2021,\"path\":\"carPackageAudit\",\"perms\":\"business:carPackageAudit:list\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 08:52:29', 17);
+INSERT INTO `sys_oper_log` VALUES (215, '角色管理', 2, 'cn.wolfcode.web.controller.system.SysRoleController.edit()', 'PUT', 1, 'xm', '市场部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createTime\":\"2026-05-20 16:44:16\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":true,\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[2014,2015,2016,2017,2018,2019,2020,2000,2008,2009,2010,2011,2012,2013,2001,2002,2003,2004,2005,2006,2007,2021,2022,2023,2024,2025,2026,2027,1,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,104,1020,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034],\"params\":{},\"roleId\":3,\"roleKey\":\"shopOwner\",\"roleName\":\"店长\",\"roleSort\":3,\"status\":\"0\",\"updateBy\":\"xm\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 09:56:41', 75);
+INSERT INTO `sys_oper_log` VALUES (216, '个人信息', 2, 'cn.wolfcode.web.controller.system.SysProfileController.updatePwd()', 'PUT', 1, 'xm', '市场部门', '/system/user/profile/updatePwd', '127.0.0.1', '内网IP', '{} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 09:57:29', 724);
+INSERT INTO `sys_oper_log` VALUES (217, '角色管理', 2, 'cn.wolfcode.web.controller.system.SysRoleController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createTime\":\"2026-05-20 16:44:16\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":true,\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[1,104,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,1020,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028],\"params\":{},\"roleId\":3,\"roleKey\":\"shopOwner\",\"roleName\":\"店长\",\"roleSort\":3,\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 09:58:16', 33);
+INSERT INTO `sys_oper_log` VALUES (218, '角色管理', 2, 'cn.wolfcode.web.controller.system.SysRoleController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createTime\":\"2026-05-20 16:44:36\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":true,\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[1,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,102,1012,1013,1014,1015,103,1016,1017,1018,1019,104,1020,1021,1022,1023,1024,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034,107,1035,1036,1037,1038,108,500,1039,1040,1041,501,1042,1043,1044,1045,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2,109,1046,1047,1048,110,1049,1050,1051,1052,1053,1054,111,112,113,114],\"params\":{},\"roleId\":4,\"roleKey\":\"finance\",\"roleName\":\"财务\",\"roleSort\":4,\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 09:58:21', 42);
+INSERT INTO `sys_oper_log` VALUES (219, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"business/carPackageAudit/done\",\"createBy\":\"admin\",\"icon\":\"star\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"我的已办\",\"menuType\":\"C\",\"orderNum\":3,\"params\":{},\"parentId\":2021,\"path\":\"done\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 14:48:17', 35);
+INSERT INTO `sys_oper_log` VALUES (220, '角色管理', 2, 'cn.wolfcode.web.controller.system.SysRoleController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createTime\":\"2026-05-20 16:44:16\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":true,\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[1,104,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,1020,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029],\"params\":{},\"roleId\":3,\"roleKey\":\"shopOwner\",\"roleName\":\"店长\",\"roleSort\":3,\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 14:54:37', 54);
+INSERT INTO `sys_oper_log` VALUES (221, '角色管理', 2, 'cn.wolfcode.web.controller.system.SysRoleController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/role', '127.0.0.1', '内网IP', '{\"admin\":false,\"createTime\":\"2026-05-20 16:44:36\",\"dataScope\":\"1\",\"delFlag\":\"0\",\"deptCheckStrictly\":true,\"flag\":false,\"menuCheckStrictly\":true,\"menuIds\":[1,100,1000,1001,1002,1003,1004,1005,1006,101,1007,1008,1009,1010,1011,102,1012,1013,1014,1015,103,1016,1017,1018,1019,104,1020,1021,1022,1023,1024,105,1025,1026,1027,1028,1029,106,1030,1031,1032,1033,1034,107,1035,1036,1037,1038,108,500,1039,1040,1041,501,1042,1043,1044,1045,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029,2,109,1046,1047,1048,110,1049,1050,1051,1052,1053,1054,111,112,113,114],\"params\":{},\"roleId\":4,\"roleKey\":\"finance\",\"roleName\":\"财务\",\"roleSort\":4,\"status\":\"0\",\"updateBy\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 14:54:43', 40);
+INSERT INTO `sys_oper_log` VALUES (222, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-05-22 15:00:41\",\"discountPrice\":3333,\"id\":13,\"info\":\"111\",\"name\":\"testBug\",\"originalPrice\":6666,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-22 15:00:41', 35);
+INSERT INTO `sys_oper_log` VALUES (223, '代码生成', 6, 'cn.wolfcode.generator.controller.GenController.importTableSave()', 'POST', 1, 'admin', '研发部门', '/tool/gen/importTable', '127.0.0.1', '内网IP', '{\"tables\":\"test_drive_info\",\"tplWebType\":\"element-ui\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:19:25', 72);
+INSERT INTO `sys_oper_log` VALUES (224, '代码生成', 3, 'cn.wolfcode.generator.controller.GenController.remove()', 'DELETE', 1, 'admin', '研发部门', '/tool/gen/6', '127.0.0.1', '内网IP', '[6] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:20:40', 10);
+INSERT INTO `sys_oper_log` VALUES (225, '代码生成', 6, 'cn.wolfcode.generator.controller.GenController.importTableSave()', 'POST', 1, 'admin', '研发部门', '/tool/gen/importTable', '127.0.0.1', '内网IP', '{\"tables\":\"test_drive_info\",\"tplWebType\":\"element-ui\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:20:44', 31);
+INSERT INTO `sys_oper_log` VALUES (226, '代码生成', 2, 'cn.wolfcode.generator.controller.GenController.editSave()', 'PUT', 1, 'admin', '研发部门', '/tool/gen', '127.0.0.1', '内网IP', '{\"businessName\":\"driverInfo\",\"className\":\"TestDriveInfo\",\"columns\":[{\"capJavaField\":\"ID\",\"columnId\":62,\"columnName\":\"ID\",\"columnType\":\"int(11)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-26 21:20:44\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":true,\"insert\":false,\"isIncrement\":\"1\",\"isInsert\":\"0\",\"isPk\":\"1\",\"isRequired\":\"0\",\"javaField\":\"ID\",\"javaType\":\"Long\",\"list\":false,\"params\":{},\"pk\":true,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":1,\"superColumn\":false,\"tableId\":7,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"CustomerName\",\"columnComment\":\"客户名称\",\"columnId\":63,\"columnName\":\"customer_name\",\"columnType\":\"varchar(255)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-26 21:20:44\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"0\",\"javaField\":\"customerName\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":false,\"queryType\":\"LIKE\",\"required\":false,\"sort\":2,\"superColumn\":false,\"tableId\":7,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"CustomerContact\",\"columnComment\":\"联系方式\",\"columnId\":64,\"columnName\":\"customer_contact\",\"columnType\":\"varchar(255)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-26 21:20:44\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isPk\":\"0\",\"isQuery\":\"0\",\"isRequired\":\"0\",\"javaField\":\"customerContact\",\"javaType\":\"String\",\"list\":true,\"params\":{},\"pk\":false,\"query\":false,\"queryType\":\"EQ\",\"required\":false,\"sort\":3,\"superColumn\":false,\"tableId\":7,\"updateBy\":\"\",\"usableColumn\":false},{\"capJavaField\":\"AppointmentModel\",\"columnComment\":\"试驾车型[字典]\",\"columnId\":65,\"columnName\":\"appointment_model\",\"columnType\":\"int(11)\",\"createBy\":\"admin\",\"createTime\":\"2026-05-26 21:20:44\",\"dictType\":\"\",\"edit\":false,\"htmlType\":\"input\",\"increment\":false,\"insert\":true,\"isEdit\":\"0\",\"isIncrement\":\"0\",\"isInsert\":\"1\",\"isList\":\"1\",\"isP', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:29:05', 48);
+INSERT INTO `sys_oper_log` VALUES (227, '代码生成', 8, 'cn.wolfcode.generator.controller.GenController.batchGenCode()', 'GET', 1, 'admin', '研发部门', '/tool/gen/batchGenCode', '127.0.0.1', '内网IP', '{\"tables\":\"test_drive_info\"}', NULL, 0, NULL, '2026-05-26 21:29:08', 171);
+INSERT INTO `sys_oper_log` VALUES (228, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"bussiness/driverInfo/index\",\"createBy\":\"admin\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"预约试驾\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2000,\"path\":\"driverInfo\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:33:14', 16);
+INSERT INTO `sys_oper_log` VALUES (229, '菜单管理', 2, 'cn.wolfcode.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"business/driverInfo/index\",\"createTime\":\"2026-05-26 21:33:14\",\"icon\":\"#\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2030,\"menuName\":\"预约试驾\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2000,\"path\":\"driverInfo\",\"perms\":\"\",\"routeName\":\"\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:36:54', 12);
+INSERT INTO `sys_oper_log` VALUES (230, '菜单管理', 3, 'cn.wolfcode.web.controller.system.SysMenuController.remove()', 'DELETE', 1, 'admin', '研发部门', '/system/menu/2030', '127.0.0.1', '内网IP', '2030 ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:50:09', 14);
+INSERT INTO `sys_oper_log` VALUES (231, '字典类型', 3, 'cn.wolfcode.web.controller.system.SysDictTypeController.remove()', 'DELETE', 1, 'admin', '研发部门', '/system/dict/type/200', '127.0.0.1', '内网IP', '[200] ', NULL, 1, '试驾状态已分配,不能删除', '2026-05-26 21:51:48', 6);
+INSERT INTO `sys_oper_log` VALUES (232, '代码生成', 3, 'cn.wolfcode.generator.controller.GenController.remove()', 'DELETE', 1, 'admin', '研发部门', '/tool/gen/7', '127.0.0.1', '内网IP', '[7] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:52:07', 11);
+INSERT INTO `sys_oper_log` VALUES (233, '字典类型', 3, 'cn.wolfcode.web.controller.system.SysDictDataController.remove()', 'DELETE', 1, 'admin', '研发部门', '/system/dict/data/203', '127.0.0.1', '内网IP', '[203] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:52:19', 9);
+INSERT INTO `sys_oper_log` VALUES (234, '字典类型', 3, 'cn.wolfcode.web.controller.system.SysDictDataController.remove()', 'DELETE', 1, 'admin', '研发部门', '/system/dict/data/202', '127.0.0.1', '内网IP', '[202] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:52:21', 10);
+INSERT INTO `sys_oper_log` VALUES (235, '字典类型', 3, 'cn.wolfcode.web.controller.system.SysDictDataController.remove()', 'DELETE', 1, 'admin', '研发部门', '/system/dict/data/201', '127.0.0.1', '内网IP', '[201] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:52:23', 8);
+INSERT INTO `sys_oper_log` VALUES (236, '字典类型', 3, 'cn.wolfcode.web.controller.system.SysDictTypeController.remove()', 'DELETE', 1, 'admin', '研发部门', '/system/dict/type/200', '127.0.0.1', '内网IP', '[200] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-26 21:52:32', 8);
+INSERT INTO `sys_oper_log` VALUES (237, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"createBy\":\"admin\",\"icon\":\"dashboard\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"试驾预约\",\"menuType\":\"M\",\"orderNum\":1,\"params\":{},\"parentId\":0,\"path\":\"test\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-27 10:07:02', 21);
+INSERT INTO `sys_oper_log` VALUES (238, '菜单管理', 1, 'cn.wolfcode.web.controller.system.SysMenuController.add()', 'POST', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"test/driverInfo/index\",\"createBy\":\"admin\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuName\":\"试驾预约信息\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2031,\"path\":\"driverInfo\",\"status\":\"0\",\"visible\":\"0\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-05-27 10:08:42', 8);
+INSERT INTO `sys_oper_log` VALUES (239, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-07-02 10:24:35\",\"discountPrice\":5299,\"id\":14,\"info\":\"测试审批\",\"name\":\"testActiviti7\",\"originalPrice\":6666,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-02 10:24:35', 45);
+INSERT INTO `sys_oper_log` VALUES (240, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-07-10 08:56:46\",\"discountPrice\":3333,\"id\":15,\"info\":\"1\",\"name\":\"testJava73\",\"originalPrice\":6666,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-10 08:56:46', 41);
+INSERT INTO `sys_oper_log` VALUES (241, '用户管理', 2, 'cn.wolfcode.web.controller.system.SysUserController.resetPwd()', 'PUT', 1, 'admin', '研发部门', '/system/user/resetPwd', '127.0.0.1', '内网IP', '{\"admin\":false,\"params\":{},\"updateBy\":\"admin\",\"userId\":3} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-10 09:01:10', 276);
+INSERT INTO `sys_oper_log` VALUES (242, '用户管理', 2, 'cn.wolfcode.web.controller.system.SysUserController.resetPwd()', 'PUT', 1, 'admin', '研发部门', '/system/user/resetPwd', '127.0.0.1', '内网IP', '{\"admin\":false,\"params\":{},\"updateBy\":\"admin\",\"userId\":4} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-10 09:02:27', 1996);
+INSERT INTO `sys_oper_log` VALUES (243, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '192.168.16.20', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-07-21 14:27:59\",\"discountPrice\":88,\"id\":16,\"info\":\"123123\",\"name\":\"233333\",\"originalPrice\":1888,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-21 14:27:59', 155);
+INSERT INTO `sys_oper_log` VALUES (244, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-07-22 09:56:14\",\"discountPrice\":2333,\"id\":17,\"info\":\"777777\",\"name\":\"66666666\",\"originalPrice\":123123,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":1} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-22 09:56:14', 35);
+INSERT INTO `sys_oper_log` VALUES (245, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-07-22 09:58:26\",\"discountPrice\":66666,\"id\":18,\"info\":\"q\'q\'q\'q\'q\",\"name\":\"oooooo\",\"originalPrice\":8888888,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-22 09:58:26', 15);
+INSERT INTO `sys_oper_log` VALUES (246, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-07-22 10:38:48\",\"discountPrice\":3333,\"id\":19,\"info\":\"1\",\"name\":\"888888\",\"originalPrice\":45454,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-22 10:38:48', 7);
+INSERT INTO `sys_oper_log` VALUES (247, '服务项', 1, 'cn.wolfcode.business.controller.BusServiceItemController.add()', 'POST', 1, 'admin', '研发部门', '/business/serviceItem', '127.0.0.1', '内网IP', '{\"auditStatus\":0,\"carPackage\":1,\"createTime\":\"2026-07-22 15:36:48\",\"discountPrice\":33333,\"id\":20,\"info\":\"1231231\",\"name\":\"test2333\",\"originalPrice\":666666,\"params\":{},\"saleStatus\":0,\"serviceCatalog\":0} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-22 15:36:48', 31);
+INSERT INTO `sys_oper_log` VALUES (248, '病假单', 1, 'cn.wolfcode.business.controller.BusSickLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-26 15:22:22\",\"endTime\":\"2026-07-25 00:00\",\"id\":1,\"leaveDays\":4,\"params\":{},\"reason\":\"拉了\",\"startTime\":\"2026-07-22 00:00\",\"status\":\"INIT\",\"userId\":1,\"userName\":\"管理员\"} ', NULL, 1, 'no processes deployed with key \'bus_sick_leave\'', '2026-07-26 15:22:22', 54);
+INSERT INTO `sys_oper_log` VALUES (249, '病假单', 1, 'cn.wolfcode.business.controller.BusSickLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-26 15:22:24\",\"endTime\":\"2026-07-25 00:00\",\"id\":2,\"leaveDays\":4,\"params\":{},\"reason\":\"拉了\",\"startTime\":\"2026-07-22 00:00\",\"status\":\"INIT\",\"userId\":1,\"userName\":\"管理员\"} ', NULL, 1, 'no processes deployed with key \'bus_sick_leave\'', '2026-07-26 15:22:24', 15);
+INSERT INTO `sys_oper_log` VALUES (250, '病假单', 1, 'cn.wolfcode.business.controller.BusSickLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-26 15:22:27\",\"endTime\":\"2026-07-25 00:00\",\"id\":3,\"leaveDays\":4,\"params\":{},\"reason\":\"拉了\",\"startTime\":\"2026-07-22 00:00\",\"status\":\"INIT\",\"userId\":1,\"userName\":\"管理员\"} ', NULL, 1, 'no processes deployed with key \'bus_sick_leave\'', '2026-07-26 15:22:27', 14);
+INSERT INTO `sys_oper_log` VALUES (251, '病假单', 1, 'cn.wolfcode.business.controller.BusSickLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-26 15:25:41\",\"endTime\":\"2026-07-25 00:00\",\"id\":4,\"leaveDays\":6,\"params\":{},\"reason\":\"拉了\\n\",\"startTime\":\"2026-07-20 00:00\",\"status\":\"INIT\",\"userId\":1,\"userName\":\"管理员\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-26 15:25:41', 191);
+INSERT INTO `sys_oper_log` VALUES (252, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"111\",\"sickLeaveId\":4} ', NULL, 1, 'Task id is null', '2026-07-26 15:26:51', 4);
+INSERT INTO `sys_oper_log` VALUES (253, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"111\",\"sickLeaveId\":4} ', NULL, 1, 'Task id is null', '2026-07-26 15:26:54', 0);
+INSERT INTO `sys_oper_log` VALUES (254, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"1\",\"sickLeaveId\":4} ', NULL, 1, 'Task id is null', '2026-07-26 15:49:16', 11);
+INSERT INTO `sys_oper_log` VALUES (255, '病假单', 1, 'cn.wolfcode.business.controller.BusSickLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-27 18:00:08\",\"endTime\":\"2026-07-29 00:00\",\"id\":5,\"leaveDays\":2,\"params\":{},\"reason\":\"ooo\",\"startTime\":\"2026-07-28 00:00\",\"status\":\"INIT\",\"userId\":1,\"userName\":\"管理员\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-27 18:00:08', 210);
+INSERT INTO `sys_oper_log` VALUES (256, '病假单', 1, 'cn.wolfcode.business.controller.BusSickLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-27 18:29:43\",\"endTime\":\"2026-07-31 00:00\",\"id\":6,\"leaveDays\":3,\"params\":{},\"reason\":\"666\",\"startTime\":\"2026-07-29 00:00\",\"status\":\"INIT\",\"userId\":1,\"userName\":\"管理员\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-27 18:29:43', 62);
+INSERT INTO `sys_oper_log` VALUES (257, '病假单-发起审核', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.startProcess()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/5/startProcess', '127.0.0.1', '内网IP', '5 ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-27 18:30:07', 25);
+INSERT INTO `sys_oper_log` VALUES (258, '病假单', 1, 'cn.wolfcode.business.controller.BusSickLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-27 18:50:16\",\"endTime\":\"2026-07-31 00:00\",\"id\":7,\"leaveDays\":4,\"params\":{},\"reason\":\"777\",\"startTime\":\"2026-07-27 18:50\",\"status\":\"INIT\",\"userId\":1,\"userName\":\"管理员\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-27 18:50:16', 178);
+INSERT INTO `sys_oper_log` VALUES (259, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"111\",\"sickLeaveId\":5} ', NULL, 1, 'Task id is null', '2026-07-27 19:20:07', 10);
+INSERT INTO `sys_oper_log` VALUES (260, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"111\",\"sickLeaveId\":5} ', NULL, 1, 'Task id is null', '2026-07-27 19:22:58', 1);
+INSERT INTO `sys_oper_log` VALUES (261, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"111\",\"sickLeaveId\":5} ', NULL, 1, 'Task id is null', '2026-07-27 19:22:59', 0);
+INSERT INTO `sys_oper_log` VALUES (262, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"111\",\"sickLeaveId\":5} ', NULL, 1, 'Task id is null', '2026-07-27 19:23:07', 0);
+INSERT INTO `sys_oper_log` VALUES (263, '病假单-审批', 2, 'cn.wolfcode.business.controller.BusSickLeaveController.audit()', 'POST', 1, 'admin', '研发部门', '/business/sickLeave/audit', '127.0.0.1', '内网IP', '{\"auditStatus\":2,\"comment\":\"111\",\"sickLeaveId\":6} ', NULL, 1, '任务ID不能为空', '2026-07-27 19:26:32', 12);
+INSERT INTO `sys_oper_log` VALUES (264, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-28 13:19:59\",\"endDate\":\"2026-07-30\",\"id\":1,\"info\":\"222\",\"leaveDays\":2,\"params\":{},\"reason\":\"999\",\"startDate\":\"2026-07-29\",\"status\":0,\"title\":\"111\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-28 13:19:59', 140);
+INSERT INTO `sys_oper_log` VALUES (265, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":1,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 11:22:25', 41);
+INSERT INTO `sys_oper_log` VALUES (266, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":1,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 11:22:27', 14);
+INSERT INTO `sys_oper_log` VALUES (267, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":1,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 11:22:29', 12);
+INSERT INTO `sys_oper_log` VALUES (268, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":1,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 11:22:47', 10);
+INSERT INTO `sys_oper_log` VALUES (269, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":1,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 11:22:56', 8);
+INSERT INTO `sys_oper_log` VALUES (270, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"222\",\"leaveId\":1,\"managerId\":3} ', NULL, 1, 'nested exception is org.apache.ibatis.exceptions.TooManyResultsException: Expected one result (or null) to be returned by selectOne(), but found: 2', '2026-07-29 13:01:25', 38);
+INSERT INTO `sys_oper_log` VALUES (271, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"222\",\"leaveId\":1,\"managerId\":3} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 13:02:30', 141);
+INSERT INTO `sys_oper_log` VALUES (272, 'Sick Leave Audit', 2, 'cn.wolfcode.business.controller.BusLeaveAuditController.processCancel()', 'PATCH', 1, 'admin', '研发部门', '/business/leaveAudit/cancel/7', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 13:45:09', 39);
+INSERT INTO `sys_oper_log` VALUES (273, 'Sick Leave', 3, 'cn.wolfcode.business.controller.BusLeaveController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/leave/1', '127.0.0.1', '内网IP', '[1] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 13:45:24', 11);
+INSERT INTO `sys_oper_log` VALUES (274, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-29 13:45:52\",\"endDate\":\"2026-08-01\",\"id\":2,\"info\":\"123123\",\"leaveDays\":3,\"params\":{},\"reason\":\"uuuu\",\"startDate\":\"2026-07-30\",\"status\":0,\"title\":\"1212\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 13:45:52', 14);
+INSERT INTO `sys_oper_log` VALUES (275, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"123\",\"leaveId\":2,\"managerId\":3} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 13:46:02', 120);
+INSERT INTO `sys_oper_log` VALUES (276, '个人信息', 2, 'cn.wolfcode.web.controller.system.SysProfileController.updatePwd()', 'PUT', 1, 'zf', NULL, '/system/user/profile/updatePwd', '127.0.0.1', '内网IP', '{} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 14:01:38', 239);
+INSERT INTO `sys_oper_log` VALUES (277, 'Sick Leave Audit', 2, 'cn.wolfcode.business.controller.BusLeaveAuditController.processCancel()', 'PATCH', 1, 'admin', '研发部门', '/business/leaveAudit/cancel/8', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 14:27:00', 122);
+INSERT INTO `sys_oper_log` VALUES (278, 'Sick Leave', 3, 'cn.wolfcode.business.controller.BusLeaveController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/leave/2', '127.0.0.1', '内网IP', '[2] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 14:27:05', 10);
+INSERT INTO `sys_oper_log` VALUES (279, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-29 15:50:26\",\"endDate\":\"2026-08-01\",\"id\":3,\"info\":\"111\",\"leaveDays\":3,\"params\":{},\"reason\":\"拉了\\n\",\"startDate\":\"2026-07-30\",\"status\":0,\"title\":\"病假1\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 15:50:26', 20);
+INSERT INTO `sys_oper_log` VALUES (280, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":3,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 15:50:36', 18);
+INSERT INTO `sys_oper_log` VALUES (281, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":3,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 15:50:39', 15);
+INSERT INTO `sys_oper_log` VALUES (282, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"111\",\"leaveId\":3,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 15:50:42', 8);
+INSERT INTO `sys_oper_log` VALUES (283, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"999\",\"leaveId\":3,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 15:54:04', 20);
+INSERT INTO `sys_oper_log` VALUES (284, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"999\",\"leaveId\":3,\"managerId\":3} ', NULL, 1, 'Leave process definition not found', '2026-07-29 15:55:10', 11);
+INSERT INTO `sys_oper_log` VALUES (285, 'Sick Leave', 3, 'cn.wolfcode.business.controller.BusLeaveController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/leave/3', '127.0.0.1', '内网IP', '[3] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 16:16:31', 38);
+INSERT INTO `sys_oper_log` VALUES (286, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-29 16:28:16\",\"endDate\":\"2026-08-01\",\"id\":4,\"info\":\"666\",\"leaveDays\":3,\"params\":{},\"reason\":\"555\",\"startDate\":\"2026-07-30\",\"status\":0,\"title\":\"6565\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 16:28:16', 13);
+INSERT INTO `sys_oper_log` VALUES (287, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"hrId\":5,\"info\":\"yy\",\"leaveId\":4,\"managerId\":3} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 16:28:27', 137);
+INSERT INTO `sys_oper_log` VALUES (288, 'Sick Leave Audit', 2, 'cn.wolfcode.business.controller.BusLeaveAuditController.audit()', 'PATCH', 1, 'zf', NULL, '/business/leaveAudit/audit', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 16:28:59', 60);
+INSERT INTO `sys_oper_log` VALUES (289, 'Sick Leave Audit', 2, 'cn.wolfcode.business.controller.BusLeaveAuditController.audit()', 'PATCH', 1, 'xm', '市场部门', '/business/leaveAudit/audit', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 16:29:36', 71);
+INSERT INTO `sys_oper_log` VALUES (290, 'Sick Leave Audit', 2, 'cn.wolfcode.business.controller.BusLeaveAuditController.audit()', 'PATCH', 1, 'xm', '市场部门', '/business/leaveAudit/audit', '127.0.0.1', '内网IP', '{}', NULL, 1, 'Only processes in audit can be approved', '2026-07-29 16:29:36', 12);
+INSERT INTO `sys_oper_log` VALUES (291, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-29 18:38:49\",\"endDate\":\"2026-07-30\",\"id\":5,\"info\":\"111111\",\"leaveDays\":1,\"params\":{},\"reason\":\"222\",\"startDate\":\"2026-07-30\",\"status\":0,\"title\":\"111\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:38:49', 19);
+INSERT INTO `sys_oper_log` VALUES (292, 'Sick Leave', 3, 'cn.wolfcode.business.controller.BusLeaveController.remove()', 'DELETE', 1, 'admin', '研发部门', '/business/leave/5', '127.0.0.1', '内网IP', '[5] ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:48:55', 26);
+INSERT INTO `sys_oper_log` VALUES (293, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-29 18:49:47\",\"endDate\":\"2026-07-29\",\"id\":6,\"info\":\"111\",\"leaveDays\":1,\"params\":{},\"reason\":\"111\",\"startDate\":\"2026-07-29\",\"status\":0,\"title\":\"1天\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:49:47', 11);
+INSERT INTO `sys_oper_log` VALUES (294, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"info\":\"ok\",\"leaveId\":6} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:50:00', 17);
+INSERT INTO `sys_oper_log` VALUES (295, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-29 18:50:40\",\"endDate\":\"2026-07-31\",\"id\":7,\"info\":\"333\",\"leaveDays\":3,\"params\":{},\"reason\":\"333\",\"startDate\":\"2026-07-29\",\"status\":0,\"title\":\"3天\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:50:40', 4);
+INSERT INTO `sys_oper_log` VALUES (296, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"info\":\"333\",\"leaveId\":7,\"managerId\":3} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:50:54', 101);
+INSERT INTO `sys_oper_log` VALUES (297, 'Sick Leave Audit', 2, 'cn.wolfcode.business.controller.BusLeaveAuditController.audit()', 'PATCH', 1, 'xm', '市场部门', '/business/leaveAudit/audit', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:51:45', 71);
+INSERT INTO `sys_oper_log` VALUES (298, 'Sick Leave', 1, 'cn.wolfcode.business.controller.BusLeaveController.add()', 'POST', 1, 'admin', '研发部门', '/business/leave', '127.0.0.1', '内网IP', '{\"createTime\":\"2026-07-29 18:52:31\",\"endDate\":\"2026-07-31\",\"id\":8,\"info\":\"3333\",\"leaveDays\":3,\"params\":{},\"reason\":\"333\",\"startDate\":\"2026-07-29\",\"status\":0,\"title\":\"不行\",\"userId\":1,\"userName\":\"admin\"} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:52:31', 5);
+INSERT INTO `sys_oper_log` VALUES (299, 'Sick Leave', 2, 'cn.wolfcode.business.controller.BusLeaveController.startAudit()', 'POST', 1, 'admin', '研发部门', '/business/leave/startAudit', '127.0.0.1', '内网IP', '{\"info\":\"xxx\",\"leaveId\":8,\"managerId\":3} ', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:52:44', 39);
+INSERT INTO `sys_oper_log` VALUES (300, 'Sick Leave Audit', 2, 'cn.wolfcode.business.controller.BusLeaveAuditController.audit()', 'PATCH', 1, 'xm', '市场部门', '/business/leaveAudit/audit', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2026-07-29 18:53:20', 44);
+
+-- ----------------------------
+-- Table structure for sys_post
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_post`;
+CREATE TABLE `sys_post`  (
+  `post_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
+  `post_code` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '岗位编码',
+  `post_name` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '岗位名称',
+  `post_sort` int(4) NOT NULL COMMENT '显示顺序',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '状态（0正常 1停用）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`post_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '岗位信息表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_post
+-- ----------------------------
+INSERT INTO `sys_post` VALUES (1, 'ceo', '董事长', 1, '0', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_post` VALUES (2, 'se', '项目经理', 2, '0', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_post` VALUES (3, 'hr', '人力资源', 3, '0', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+INSERT INTO `sys_post` VALUES (4, 'user', '普通员工', 4, '0', 'admin', '2026-05-12 13:53:49', '', NULL, '');
+
+-- ----------------------------
+-- Table structure for sys_role
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_role`;
+CREATE TABLE `sys_role`  (
+  `role_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '角色ID',
+  `role_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色名称',
+  `role_key` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色权限字符串',
+  `role_sort` int(4) NOT NULL COMMENT '显示顺序',
+  `data_scope` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '1' COMMENT '数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限）',
+  `menu_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '菜单树选择项是否关联显示',
+  `dept_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '部门树选择项是否关联显示',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '角色状态（0正常 1停用）',
+  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`role_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '角色信息表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_role
+-- ----------------------------
+INSERT INTO `sys_role` VALUES (1, '超级管理员', 'admin', 1, '1', 1, 1, '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '超级管理员');
+INSERT INTO `sys_role` VALUES (2, '普通角色', 'common', 2, '2', 1, 1, '0', '0', 'admin', '2026-05-12 13:53:49', '', NULL, '普通角色');
+INSERT INTO `sys_role` VALUES (3, '店长', 'shopOwner', 3, '1', 1, 1, '0', '0', 'admin', '2026-05-20 16:44:16', 'admin', '2026-05-22 14:54:37', NULL);
+INSERT INTO `sys_role` VALUES (4, '财务', 'finance', 4, '1', 1, 1, '0', '0', 'admin', '2026-05-20 16:44:36', 'admin', '2026-05-22 14:54:43', NULL);
+INSERT INTO `sys_role` VALUES (5, 'HR', 'hr', 3, '5', 1, 1, '0', '0', 'admin', '2026-07-29 10:11:41', '', NULL, 'HR审批角色');
+INSERT INTO `sys_role` VALUES (6, '主管', 'manager', 4, '5', 1, 1, '0', '0', 'admin', '2026-07-29 10:11:41', '', NULL, '主管审批角色');
+
+-- ----------------------------
+-- Table structure for sys_role_dept
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_role_dept`;
+CREATE TABLE `sys_role_dept`  (
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
+  PRIMARY KEY (`role_id`, `dept_id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '角色和部门关联表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_role_dept
+-- ----------------------------
+INSERT INTO `sys_role_dept` VALUES (2, 100);
+INSERT INTO `sys_role_dept` VALUES (2, 101);
+INSERT INTO `sys_role_dept` VALUES (2, 105);
+
+-- ----------------------------
+-- Table structure for sys_role_menu
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_role_menu`;
+CREATE TABLE `sys_role_menu`  (
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
+  PRIMARY KEY (`role_id`, `menu_id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '角色和菜单关联表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_role_menu
+-- ----------------------------
+INSERT INTO `sys_role_menu` VALUES (2, 1);
+INSERT INTO `sys_role_menu` VALUES (2, 2);
+INSERT INTO `sys_role_menu` VALUES (2, 3);
+INSERT INTO `sys_role_menu` VALUES (2, 4);
+INSERT INTO `sys_role_menu` VALUES (2, 100);
+INSERT INTO `sys_role_menu` VALUES (2, 101);
+INSERT INTO `sys_role_menu` VALUES (2, 102);
+INSERT INTO `sys_role_menu` VALUES (2, 103);
+INSERT INTO `sys_role_menu` VALUES (2, 104);
+INSERT INTO `sys_role_menu` VALUES (2, 105);
+INSERT INTO `sys_role_menu` VALUES (2, 106);
+INSERT INTO `sys_role_menu` VALUES (2, 107);
+INSERT INTO `sys_role_menu` VALUES (2, 108);
+INSERT INTO `sys_role_menu` VALUES (2, 109);
+INSERT INTO `sys_role_menu` VALUES (2, 110);
+INSERT INTO `sys_role_menu` VALUES (2, 111);
+INSERT INTO `sys_role_menu` VALUES (2, 112);
+INSERT INTO `sys_role_menu` VALUES (2, 113);
+INSERT INTO `sys_role_menu` VALUES (2, 114);
+INSERT INTO `sys_role_menu` VALUES (2, 115);
+INSERT INTO `sys_role_menu` VALUES (2, 116);
+INSERT INTO `sys_role_menu` VALUES (2, 117);
+INSERT INTO `sys_role_menu` VALUES (2, 500);
+INSERT INTO `sys_role_menu` VALUES (2, 501);
+INSERT INTO `sys_role_menu` VALUES (2, 1000);
+INSERT INTO `sys_role_menu` VALUES (2, 1001);
+INSERT INTO `sys_role_menu` VALUES (2, 1002);
+INSERT INTO `sys_role_menu` VALUES (2, 1003);
+INSERT INTO `sys_role_menu` VALUES (2, 1004);
+INSERT INTO `sys_role_menu` VALUES (2, 1005);
+INSERT INTO `sys_role_menu` VALUES (2, 1006);
+INSERT INTO `sys_role_menu` VALUES (2, 1007);
+INSERT INTO `sys_role_menu` VALUES (2, 1008);
+INSERT INTO `sys_role_menu` VALUES (2, 1009);
+INSERT INTO `sys_role_menu` VALUES (2, 1010);
+INSERT INTO `sys_role_menu` VALUES (2, 1011);
+INSERT INTO `sys_role_menu` VALUES (2, 1012);
+INSERT INTO `sys_role_menu` VALUES (2, 1013);
+INSERT INTO `sys_role_menu` VALUES (2, 1014);
+INSERT INTO `sys_role_menu` VALUES (2, 1015);
+INSERT INTO `sys_role_menu` VALUES (2, 1016);
+INSERT INTO `sys_role_menu` VALUES (2, 1017);
+INSERT INTO `sys_role_menu` VALUES (2, 1018);
+INSERT INTO `sys_role_menu` VALUES (2, 1019);
+INSERT INTO `sys_role_menu` VALUES (2, 1020);
+INSERT INTO `sys_role_menu` VALUES (2, 1021);
+INSERT INTO `sys_role_menu` VALUES (2, 1022);
+INSERT INTO `sys_role_menu` VALUES (2, 1023);
+INSERT INTO `sys_role_menu` VALUES (2, 1024);
+INSERT INTO `sys_role_menu` VALUES (2, 1025);
+INSERT INTO `sys_role_menu` VALUES (2, 1026);
+INSERT INTO `sys_role_menu` VALUES (2, 1027);
+INSERT INTO `sys_role_menu` VALUES (2, 1028);
+INSERT INTO `sys_role_menu` VALUES (2, 1029);
+INSERT INTO `sys_role_menu` VALUES (2, 1030);
+INSERT INTO `sys_role_menu` VALUES (2, 1031);
+INSERT INTO `sys_role_menu` VALUES (2, 1032);
+INSERT INTO `sys_role_menu` VALUES (2, 1033);
+INSERT INTO `sys_role_menu` VALUES (2, 1034);
+INSERT INTO `sys_role_menu` VALUES (2, 1035);
+INSERT INTO `sys_role_menu` VALUES (2, 1036);
+INSERT INTO `sys_role_menu` VALUES (2, 1037);
+INSERT INTO `sys_role_menu` VALUES (2, 1038);
+INSERT INTO `sys_role_menu` VALUES (2, 1039);
+INSERT INTO `sys_role_menu` VALUES (2, 1040);
+INSERT INTO `sys_role_menu` VALUES (2, 1041);
+INSERT INTO `sys_role_menu` VALUES (2, 1042);
+INSERT INTO `sys_role_menu` VALUES (2, 1043);
+INSERT INTO `sys_role_menu` VALUES (2, 1044);
+INSERT INTO `sys_role_menu` VALUES (2, 1045);
+INSERT INTO `sys_role_menu` VALUES (2, 1046);
+INSERT INTO `sys_role_menu` VALUES (2, 1047);
+INSERT INTO `sys_role_menu` VALUES (2, 1048);
+INSERT INTO `sys_role_menu` VALUES (2, 1049);
+INSERT INTO `sys_role_menu` VALUES (2, 1050);
+INSERT INTO `sys_role_menu` VALUES (2, 1051);
+INSERT INTO `sys_role_menu` VALUES (2, 1052);
+INSERT INTO `sys_role_menu` VALUES (2, 1053);
+INSERT INTO `sys_role_menu` VALUES (2, 1054);
+INSERT INTO `sys_role_menu` VALUES (2, 1055);
+INSERT INTO `sys_role_menu` VALUES (2, 1056);
+INSERT INTO `sys_role_menu` VALUES (2, 1057);
+INSERT INTO `sys_role_menu` VALUES (2, 1058);
+INSERT INTO `sys_role_menu` VALUES (2, 1059);
+INSERT INTO `sys_role_menu` VALUES (2, 1060);
+INSERT INTO `sys_role_menu` VALUES (3, 1);
+INSERT INTO `sys_role_menu` VALUES (3, 100);
+INSERT INTO `sys_role_menu` VALUES (3, 101);
+INSERT INTO `sys_role_menu` VALUES (3, 104);
+INSERT INTO `sys_role_menu` VALUES (3, 105);
+INSERT INTO `sys_role_menu` VALUES (3, 106);
+INSERT INTO `sys_role_menu` VALUES (3, 1000);
+INSERT INTO `sys_role_menu` VALUES (3, 1001);
+INSERT INTO `sys_role_menu` VALUES (3, 1002);
+INSERT INTO `sys_role_menu` VALUES (3, 1003);
+INSERT INTO `sys_role_menu` VALUES (3, 1004);
+INSERT INTO `sys_role_menu` VALUES (3, 1005);
+INSERT INTO `sys_role_menu` VALUES (3, 1006);
+INSERT INTO `sys_role_menu` VALUES (3, 1007);
+INSERT INTO `sys_role_menu` VALUES (3, 1008);
+INSERT INTO `sys_role_menu` VALUES (3, 1009);
+INSERT INTO `sys_role_menu` VALUES (3, 1010);
+INSERT INTO `sys_role_menu` VALUES (3, 1011);
+INSERT INTO `sys_role_menu` VALUES (3, 1020);
+INSERT INTO `sys_role_menu` VALUES (3, 1025);
+INSERT INTO `sys_role_menu` VALUES (3, 1026);
+INSERT INTO `sys_role_menu` VALUES (3, 1027);
+INSERT INTO `sys_role_menu` VALUES (3, 1028);
+INSERT INTO `sys_role_menu` VALUES (3, 1029);
+INSERT INTO `sys_role_menu` VALUES (3, 1030);
+INSERT INTO `sys_role_menu` VALUES (3, 1031);
+INSERT INTO `sys_role_menu` VALUES (3, 1032);
+INSERT INTO `sys_role_menu` VALUES (3, 1033);
+INSERT INTO `sys_role_menu` VALUES (3, 1034);
+INSERT INTO `sys_role_menu` VALUES (3, 2000);
+INSERT INTO `sys_role_menu` VALUES (3, 2001);
+INSERT INTO `sys_role_menu` VALUES (3, 2002);
+INSERT INTO `sys_role_menu` VALUES (3, 2003);
+INSERT INTO `sys_role_menu` VALUES (3, 2004);
+INSERT INTO `sys_role_menu` VALUES (3, 2005);
+INSERT INTO `sys_role_menu` VALUES (3, 2006);
+INSERT INTO `sys_role_menu` VALUES (3, 2007);
+INSERT INTO `sys_role_menu` VALUES (3, 2008);
+INSERT INTO `sys_role_menu` VALUES (3, 2009);
+INSERT INTO `sys_role_menu` VALUES (3, 2010);
+INSERT INTO `sys_role_menu` VALUES (3, 2011);
+INSERT INTO `sys_role_menu` VALUES (3, 2012);
+INSERT INTO `sys_role_menu` VALUES (3, 2013);
+INSERT INTO `sys_role_menu` VALUES (3, 2014);
+INSERT INTO `sys_role_menu` VALUES (3, 2015);
+INSERT INTO `sys_role_menu` VALUES (3, 2016);
+INSERT INTO `sys_role_menu` VALUES (3, 2017);
+INSERT INTO `sys_role_menu` VALUES (3, 2018);
+INSERT INTO `sys_role_menu` VALUES (3, 2019);
+INSERT INTO `sys_role_menu` VALUES (3, 2020);
+INSERT INTO `sys_role_menu` VALUES (3, 2021);
+INSERT INTO `sys_role_menu` VALUES (3, 2022);
+INSERT INTO `sys_role_menu` VALUES (3, 2023);
+INSERT INTO `sys_role_menu` VALUES (3, 2024);
+INSERT INTO `sys_role_menu` VALUES (3, 2025);
+INSERT INTO `sys_role_menu` VALUES (3, 2026);
+INSERT INTO `sys_role_menu` VALUES (3, 2027);
+INSERT INTO `sys_role_menu` VALUES (3, 2028);
+INSERT INTO `sys_role_menu` VALUES (3, 2029);
+INSERT INTO `sys_role_menu` VALUES (4, 1);
+INSERT INTO `sys_role_menu` VALUES (4, 2);
+INSERT INTO `sys_role_menu` VALUES (4, 100);
+INSERT INTO `sys_role_menu` VALUES (4, 101);
+INSERT INTO `sys_role_menu` VALUES (4, 102);
+INSERT INTO `sys_role_menu` VALUES (4, 103);
+INSERT INTO `sys_role_menu` VALUES (4, 104);
+INSERT INTO `sys_role_menu` VALUES (4, 105);
+INSERT INTO `sys_role_menu` VALUES (4, 106);
+INSERT INTO `sys_role_menu` VALUES (4, 107);
+INSERT INTO `sys_role_menu` VALUES (4, 108);
+INSERT INTO `sys_role_menu` VALUES (4, 109);
+INSERT INTO `sys_role_menu` VALUES (4, 110);
+INSERT INTO `sys_role_menu` VALUES (4, 111);
+INSERT INTO `sys_role_menu` VALUES (4, 112);
+INSERT INTO `sys_role_menu` VALUES (4, 113);
+INSERT INTO `sys_role_menu` VALUES (4, 114);
+INSERT INTO `sys_role_menu` VALUES (4, 500);
+INSERT INTO `sys_role_menu` VALUES (4, 501);
+INSERT INTO `sys_role_menu` VALUES (4, 1000);
+INSERT INTO `sys_role_menu` VALUES (4, 1001);
+INSERT INTO `sys_role_menu` VALUES (4, 1002);
+INSERT INTO `sys_role_menu` VALUES (4, 1003);
+INSERT INTO `sys_role_menu` VALUES (4, 1004);
+INSERT INTO `sys_role_menu` VALUES (4, 1005);
+INSERT INTO `sys_role_menu` VALUES (4, 1006);
+INSERT INTO `sys_role_menu` VALUES (4, 1007);
+INSERT INTO `sys_role_menu` VALUES (4, 1008);
+INSERT INTO `sys_role_menu` VALUES (4, 1009);
+INSERT INTO `sys_role_menu` VALUES (4, 1010);
+INSERT INTO `sys_role_menu` VALUES (4, 1011);
+INSERT INTO `sys_role_menu` VALUES (4, 1012);
+INSERT INTO `sys_role_menu` VALUES (4, 1013);
+INSERT INTO `sys_role_menu` VALUES (4, 1014);
+INSERT INTO `sys_role_menu` VALUES (4, 1015);
+INSERT INTO `sys_role_menu` VALUES (4, 1016);
+INSERT INTO `sys_role_menu` VALUES (4, 1017);
+INSERT INTO `sys_role_menu` VALUES (4, 1018);
+INSERT INTO `sys_role_menu` VALUES (4, 1019);
+INSERT INTO `sys_role_menu` VALUES (4, 1020);
+INSERT INTO `sys_role_menu` VALUES (4, 1021);
+INSERT INTO `sys_role_menu` VALUES (4, 1022);
+INSERT INTO `sys_role_menu` VALUES (4, 1023);
+INSERT INTO `sys_role_menu` VALUES (4, 1024);
+INSERT INTO `sys_role_menu` VALUES (4, 1025);
+INSERT INTO `sys_role_menu` VALUES (4, 1026);
+INSERT INTO `sys_role_menu` VALUES (4, 1027);
+INSERT INTO `sys_role_menu` VALUES (4, 1028);
+INSERT INTO `sys_role_menu` VALUES (4, 1029);
+INSERT INTO `sys_role_menu` VALUES (4, 1030);
+INSERT INTO `sys_role_menu` VALUES (4, 1031);
+INSERT INTO `sys_role_menu` VALUES (4, 1032);
+INSERT INTO `sys_role_menu` VALUES (4, 1033);
+INSERT INTO `sys_role_menu` VALUES (4, 1034);
+INSERT INTO `sys_role_menu` VALUES (4, 1035);
+INSERT INTO `sys_role_menu` VALUES (4, 1036);
+INSERT INTO `sys_role_menu` VALUES (4, 1037);
+INSERT INTO `sys_role_menu` VALUES (4, 1038);
+INSERT INTO `sys_role_menu` VALUES (4, 1039);
+INSERT INTO `sys_role_menu` VALUES (4, 1040);
+INSERT INTO `sys_role_menu` VALUES (4, 1041);
+INSERT INTO `sys_role_menu` VALUES (4, 1042);
+INSERT INTO `sys_role_menu` VALUES (4, 1043);
+INSERT INTO `sys_role_menu` VALUES (4, 1044);
+INSERT INTO `sys_role_menu` VALUES (4, 1045);
+INSERT INTO `sys_role_menu` VALUES (4, 1046);
+INSERT INTO `sys_role_menu` VALUES (4, 1047);
+INSERT INTO `sys_role_menu` VALUES (4, 1048);
+INSERT INTO `sys_role_menu` VALUES (4, 1049);
+INSERT INTO `sys_role_menu` VALUES (4, 1050);
+INSERT INTO `sys_role_menu` VALUES (4, 1051);
+INSERT INTO `sys_role_menu` VALUES (4, 1052);
+INSERT INTO `sys_role_menu` VALUES (4, 1053);
+INSERT INTO `sys_role_menu` VALUES (4, 1054);
+INSERT INTO `sys_role_menu` VALUES (4, 2000);
+INSERT INTO `sys_role_menu` VALUES (4, 2001);
+INSERT INTO `sys_role_menu` VALUES (4, 2002);
+INSERT INTO `sys_role_menu` VALUES (4, 2003);
+INSERT INTO `sys_role_menu` VALUES (4, 2004);
+INSERT INTO `sys_role_menu` VALUES (4, 2005);
+INSERT INTO `sys_role_menu` VALUES (4, 2006);
+INSERT INTO `sys_role_menu` VALUES (4, 2007);
+INSERT INTO `sys_role_menu` VALUES (4, 2008);
+INSERT INTO `sys_role_menu` VALUES (4, 2009);
+INSERT INTO `sys_role_menu` VALUES (4, 2010);
+INSERT INTO `sys_role_menu` VALUES (4, 2011);
+INSERT INTO `sys_role_menu` VALUES (4, 2012);
+INSERT INTO `sys_role_menu` VALUES (4, 2013);
+INSERT INTO `sys_role_menu` VALUES (4, 2014);
+INSERT INTO `sys_role_menu` VALUES (4, 2015);
+INSERT INTO `sys_role_menu` VALUES (4, 2016);
+INSERT INTO `sys_role_menu` VALUES (4, 2017);
+INSERT INTO `sys_role_menu` VALUES (4, 2018);
+INSERT INTO `sys_role_menu` VALUES (4, 2019);
+INSERT INTO `sys_role_menu` VALUES (4, 2020);
+INSERT INTO `sys_role_menu` VALUES (4, 2021);
+INSERT INTO `sys_role_menu` VALUES (4, 2022);
+INSERT INTO `sys_role_menu` VALUES (4, 2023);
+INSERT INTO `sys_role_menu` VALUES (4, 2024);
+INSERT INTO `sys_role_menu` VALUES (4, 2025);
+INSERT INTO `sys_role_menu` VALUES (4, 2026);
+INSERT INTO `sys_role_menu` VALUES (4, 2027);
+INSERT INTO `sys_role_menu` VALUES (4, 2028);
+INSERT INTO `sys_role_menu` VALUES (4, 2029);
+INSERT INTO `sys_role_menu` VALUES (5, 2041);
+INSERT INTO `sys_role_menu` VALUES (5, 2048);
+INSERT INTO `sys_role_menu` VALUES (5, 2051);
+INSERT INTO `sys_role_menu` VALUES (5, 2052);
+INSERT INTO `sys_role_menu` VALUES (5, 2053);
+INSERT INTO `sys_role_menu` VALUES (6, 2041);
+INSERT INTO `sys_role_menu` VALUES (6, 2048);
+INSERT INTO `sys_role_menu` VALUES (6, 2051);
+INSERT INTO `sys_role_menu` VALUES (6, 2052);
+INSERT INTO `sys_role_menu` VALUES (6, 2053);
+
+-- ----------------------------
+-- Table structure for sys_user
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_user`;
+CREATE TABLE `sys_user`  (
+  `user_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  `dept_id` bigint(20) NULL DEFAULT NULL COMMENT '部门ID',
+  `user_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '用户账号',
+  `nick_name` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL COMMENT '用户昵称',
+  `user_type` varchar(2) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '00' COMMENT '用户类型（00系统用户）',
+  `email` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '用户邮箱',
+  `phonenumber` varchar(11) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '手机号码',
+  `sex` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '用户性别（0男 1女 2未知）',
+  `avatar` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '头像地址',
+  `password` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '密码',
+  `status` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '账号状态（0正常 1停用）',
+  `del_flag` char(1) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `login_ip` varchar(128) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '最后登录IP',
+  `login_date` datetime NULL DEFAULT NULL COMMENT '最后登录时间',
+  `pwd_update_date` datetime NULL DEFAULT NULL COMMENT '密码最后更新时间',
+  `create_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`user_id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户信息表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_user
+-- ----------------------------
+INSERT INTO `sys_user` VALUES (1, 103, 'admin', '管理员', '00', 'ry@163.com', '15888888888', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2026-07-29 19:07:09', '2026-05-12 13:53:49', 'admin', '2026-05-12 13:53:49', '', NULL, '管理员');
+INSERT INTO `sys_user` VALUES (2, 105, 'hh', '涵涵', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2026-05-12 14:14:17', '2026-05-12 13:53:49', 'admin', '2026-05-12 13:53:49', '', NULL, '测试员');
+INSERT INTO `sys_user` VALUES (3, 104, 'xm', '小明', '00', '', '13699996666', '1', '', '$2a$10$ABgHwhfKh1RszGnMmrWSSeONbeyAAPxhGRr0nO2Yje0CWBVXBKdcS', '0', '0', '127.0.0.1', '2026-07-29 18:52:59', '2026-07-10 09:01:10', 'admin', '2026-05-20 16:45:40', '', '2026-07-10 09:01:10', NULL);
+INSERT INTO `sys_user` VALUES (4, NULL, 'xl', '小李', '00', '', '', '1', '', '$2a$10$UpPhFrX5Hegk8IL9qkitz.5iiKx4rJ2skkGgkFVF5jYO5mYkNUNpy', '0', '0', '127.0.0.1', '2026-07-10 09:02:42', '2026-07-10 09:02:27', 'admin', '2026-05-20 16:46:07', '', '2026-07-10 09:02:27', NULL);
+INSERT INTO `sys_user` VALUES (5, NULL, 'zf', '张飞', '00', '', '', '1', '', '$2a$10$9t6Gb4BYCF6L.hNi.KQG3uGF/Ca02ePyR56hU76vHioRxTfQ4P1Ni', '0', '0', '127.0.0.1', '2026-07-29 16:28:45', '2026-07-29 14:01:38', 'admin', '2026-05-20 16:46:20', '', '2026-07-29 14:01:38', NULL);
+INSERT INTO `sys_user` VALUES (6, NULL, 'lk', '李逵', '00', '', '', '1', '', '$2a$10$8fvv9hlJKtuW7CROM9dNvuUZIddPF9UjrDcUDbJT1ciOv7w13pGTa', '0', '0', '127.0.0.1', '2026-07-29 13:48:36', NULL, 'admin', '2026-05-20 16:46:41', '', NULL, NULL);
+
+-- ----------------------------
+-- Table structure for sys_user_post
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_user_post`;
+CREATE TABLE `sys_user_post`  (
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
+  PRIMARY KEY (`user_id`, `post_id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户与岗位关联表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_user_post
+-- ----------------------------
+INSERT INTO `sys_user_post` VALUES (1, 1);
+INSERT INTO `sys_user_post` VALUES (2, 2);
+
+-- ----------------------------
+-- Table structure for sys_user_role
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_user_role`;
+CREATE TABLE `sys_user_role`  (
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  PRIMARY KEY (`user_id`, `role_id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = '用户和角色关联表' ROW_FORMAT = COMPACT;
+
+-- ----------------------------
+-- Records of sys_user_role
+-- ----------------------------
+INSERT INTO `sys_user_role` VALUES (1, 1);
+INSERT INTO `sys_user_role` VALUES (2, 2);
+INSERT INTO `sys_user_role` VALUES (3, 3);
+INSERT INTO `sys_user_role` VALUES (3, 6);
+INSERT INTO `sys_user_role` VALUES (4, 3);
+INSERT INTO `sys_user_role` VALUES (4, 6);
+INSERT INTO `sys_user_role` VALUES (5, 4);
+INSERT INTO `sys_user_role` VALUES (5, 5);
+INSERT INTO `sys_user_role` VALUES (6, 4);
+INSERT INTO `sys_user_role` VALUES (6, 5);
+
+-- ----------------------------
+-- Table structure for test_drive_info
+-- ----------------------------
+DROP TABLE IF EXISTS `test_drive_info`;
+CREATE TABLE `test_drive_info`  (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `customer_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '客户名称',
+  `customer_contact` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '联系方式',
+  `appointment_model` int(11) NULL DEFAULT NULL COMMENT '试驾车型[字典]',
+  `appointment_date` datetime NULL DEFAULT NULL COMMENT '预约时间',
+  `created_at` datetime NULL DEFAULT NULL COMMENT '创建时间',
+  `actual_start_time` datetime NULL DEFAULT NULL COMMENT '试驾开始时间',
+  `actual_end_time` datetime NULL DEFAULT NULL COMMENT '试驾结束时间',
+  `license_plate` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '试驾车牌',
+  `customer_rating` int(11) NULL DEFAULT NULL COMMENT '客户评分',
+  `customer_feedback` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL COMMENT '客户反馈',
+  `is_delete` int(11) NULL DEFAULT NULL COMMENT '是否试驾',
+  PRIMARY KEY (`ID`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of test_drive_info
+-- ----------------------------
+INSERT INTO `test_drive_info` VALUES (1, 'xia', '13620000000', 0, '2026-05-28 15:56:22', '2026-05-27 15:56:29', '2026-05-26 16:07:01', '2026-05-27 16:07:20', '辽A12345', 10, '啊哈', 0);
+INSERT INTO `test_drive_info` VALUES (2, 'xia', '13620000000', 0, '2026-05-28 00:00:00', '2026-05-27 15:57:17', NULL, NULL, NULL, NULL, NULL, 0);
+INSERT INTO `test_drive_info` VALUES (3, 'shi', '13632332003', 0, '2026-05-29 00:00:00', '2026-05-27 17:38:05', NULL, NULL, NULL, NULL, NULL, 0);
+INSERT INTO `test_drive_info` VALUES (4, '123', '15140780503', 0, '2026-05-30 02:02:02', '2026-05-27 18:37:26', '2026-05-30 15:00:00', '2026-05-30 23:50:59', '辽H12342', 1, '1', 0);
+
+SET FOREIGN_KEY_CHECKS = 1;

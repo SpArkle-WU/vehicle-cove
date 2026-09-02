@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.wolfcode.business.mapper.BusSickLeaveMapper">
+
+    <resultMap id="BusSickLeaveResult" type="BusSickLeave">
+        <result property="id" column="id"></result>
+        <result property="userId" column="user_id"></result>
+        <result property="userName" column="user_name"></result>
+        <result property="startDate" column="start_date"></result>
+        <result property="endDate" column="end_date"></result>
+        <result property="days" column="days"></result>
+        <result property="reason" column="reason"></result>
+        <result property="status" column="status"></result>
+        <result property="isDelete" column="is_delete"></result>
+        <result property="createBy" column="create_by"></result>
+        <result property="createTime" column="create_time"></result>
+        <result property="updateBy" column="update_by"></result>
+        <result property="updateTime" column="update_time"></result>
+        <result property="remark" column="remark"></result>
+    </resultMap>
+
+    <sql id="BusSickLeaveVo">
+        select id,
+               user_id,
+               user_name,
+               start_date,
+               end_date,
+               days,
+               reason,
+               status,
+               is_delete,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark
+        from bus_sick_leave
+    </sql>
+
+    <!-- 批量逻辑删除（更新 is_delete 字段） -->
+    <update id="deleteSickLeaveByIds">
+        update bus_sick_leave
+        set is_delete = 1,
+            update_time = now()
+        where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <!-- 根据审批人昵称查询我的已办病假单（关联审核记录备注） -->
+    <select id="selectSickLeaveDoneListByNickName" resultMap="BusSickLeaveResult">
+        select distinct sl.id,
+                        sl.user_id,
+                        sl.user_name,
+                        sl.start_date,
+                        sl.end_date,
+                        sl.days,
+                        sl.reason,
+                        sl.status,
+                        sl.is_delete,
+                        sl.create_by,
+                        sl.create_time,
+                        sl.update_by,
+                        sl.update_time,
+                        sl.remark
+        from bus_sick_leave sl
+                 left join bus_sick_leave_audit sla on sl.id = sla.sick_leave_id
+        where sla.remark like concat('%', #{userNickName}, '%')
+    </select>
+
+</mapper>

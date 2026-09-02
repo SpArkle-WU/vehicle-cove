@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wolfcode.business.mapper.BusCustomerMapper">
+
+    <!-- MP版本：基础CRUD由BaseMapper自动实现，XML中只需要自定义复杂查询 -->
+
+</mapper>
